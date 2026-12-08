@@ -13,3 +13,9 @@ The [exact draft delivery/receipt encoding and whole-original mapping](invoice-d
 The [manual invoice/credit-note approval proposal](invoice-approval-proposal.md) adds a separate proposed business review layer: pending, approved, rejected and conflict. It leaves technical delivery/receipt v1 unchanged. Independent QA/security accepted the corrected design only; twelve scenarios remain NOT_EXECUTED and exact operational authority remains open.
 
 The [combined conformance plan](invoice-conformance-plan.md), [20 symbolic descriptions](invoice-conformance-descriptions.json) and [local adapter contracts](invoice-local-adapters.md) now have independent QA/security design-input acceptance. They specify proposed permissions, durability, release/recovery and fault observations for future independent implementations. All cases remain NOT_EXECUTED; no prototype/runtime release follows.
+
+**Publication scope (2026-12-08).** By Product Owner decision `invoice-delivery-mvp.md` and
+the evidence under `docs/decisions/evidence/g0-*` are retained in the coordinator workspace
+and not published; links to them do not resolve in this repository. The delivery objective
+is restated in the [project state](../PROJECT_STATE.md) and specified by the
+[minimal delivery contract](invoice-delivery-contract.md).

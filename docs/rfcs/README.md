@@ -24,3 +24,14 @@ drafting and recipient remediation. All eight candidates are now present with in
 provisional reviews. Exact normative contracts and implementation/evidence gates remain
 open; a complete candidate inventory is not an adopted series. Current next work is
 recorded in [project state](../PROJECT_STATE.md) and [roadmap](../ROADMAP.md).
+
+## Publication scope
+
+By Product Owner decision of 2026-12-08 this directory is published without its evidence
+and without the R03 adoption decision records. Not published, and retained unchanged in
+the coordinator workspace: everything under `docs/rfcs/evidence/`, the linked files under
+`experiments/remediations/r03-*/`, and `R03-scoped-adoption-decision.md`,
+`R03-scoped-adoption-decision.json` and `R03-tag-minimum-adoption.md`. Relative links to
+those paths in the R03 documents therefore do not resolve in this repository. The
+published documents are otherwise byte-for-byte as reviewed; recorded hashes of
+unpublished files cannot be checked from this repository.

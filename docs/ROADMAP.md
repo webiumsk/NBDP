@@ -1,90 +1,78 @@
 # NBDP roadmap
 
-Updated 2026-11-06. [Project state](PROJECT_STATE.md), the [action board](research/transport-gate-readiness-2026-10-23.md) and [preserved previous documents](decisions/evidence/transport-runtime-current-state-r2/preserved-current-documents.json) distinguish current work from history.
+Updated 2026-12-08 with the coordinator handoff. The previous roadmap text is preserved
+byte-for-byte as local, unpublished history file `docs/ROADMAP.history-20261208-r7.md` (SHA-256
+`bc045c13e6314602868e1064d92d31a09d47d0694858f0a0ce7eca9adcf23f17`). Current facts and the
+authority behind each item are in the [project state](PROJECT_STATE.md).
 
-## Active transport milestone
+## Milestones
 
-## Current accepted consumer checkpoint — 2026-11-06
-
-Current consumer Source has independent QA/security and Root acceptance:37 Code files,16 runtime modules and450 definitions. One full fresh batch passed all450 named controls in13 groups with38 complete native API frames and byte-identical1601-input snapshots; paired actual DATA review and Root acceptance are complete. See the [evidence guide](decisions/evidence/e02-current450-publication-20261106/README.md), [current Source receipt](decisions/evidence/e02-consumer-eose-basis-successor-20261105/review-coupled-r1/acceptance.json) and [current DATA receipt](decisions/evidence/e02-consumer450-model-review-20261106/r1/acceptance.json).
-
-Current admission42, ordinary-producer286 and the separate original helper266/R10 evidence are accepted. The completed helper component basis establishes Source equality/mode/import/environment declarations, not a new live helper observation. Accepted batches are not repeated or promoted to ordinary-client results.
-
-E02 remains PARTIAL22: one qualified helper run, zero qualified ordinary windows and zero exports. Completion/wrapper correction remains under independent review and its active Source3 code is excluded. Its final Source/current models/graph, two genuine role windows, five exports, whole consumption, original primary22, independently reviewed candidate/finalize and final integration remain required. The publication is a text evidence checkpoint, not a portable execution environment. Q01/Q08/Q13/Q15/Q27, conditional Option B, baseline NIP-44 limits, parallel devices, Satflux independence and all SDK/deployment/merge restrictions remain unchanged.
-
-The following older published checkpoints preserve history and are superseded where they describe pending prerequisites completed above.
-
-Current producer260 and controller104 actual pure/mock DATA both have independent QA/security and Root acceptance (43ff44b9/f9aed9db). Genuinehelperprobe still0. Consumer6 SOURCE1 three MEDIUM HOLDs →boundedSOURCE2; collectorR2 inputtransport MEDIUM/ACK LOW HOLDs →boundedR3; all failed attempts preserved. Reviewable progress publication is being prepared, excluding active successors and allbinary/privateinputs. Next: accepted collector controls/concreteinputs and one actualhelperprobe, then currentconsumer/completion/two genuineclientwindows.
-
-Producer260 actual DATA is independently accepted and Root24 acceptance3709/43ff44b9 issued. Probe-controller mock attempts remain unqualified: R2 75/74/1 plus29notexecuted; R3 104/103/1 with a disclosed Rootcwd mismatch. R4 test-only correction is reviewing; runtime3+guest8 unchanged/no result transfer. ExternalRootcollector R1 MEDIUM history/status HOLD is preserved, R2 correction active. Consumer6 current-source/wholefixture preparation continues. Next remains qualified current104+collectorcontrols/currentconcrete inputs, one realhelperprobe, currentconsumer/completion and two genuineclientwindows. No actualprobe or qualifiedordinary row exists yet.
-
-Current producer260 terminal0/PASS260 in266.264669315s; all expected inputs unchanged. Assembled3350/7381d62a and77exactcopies are frozen for independent DATA QA/security; RootDATAacceptance pending. Next: accepted pureDATA, corrected controller/externalRootwriter SOURCE+actualcontrols, one concrete-reviewed helperprobe, then consumer6/completion/currentordinarywindows. Helper/probe/qualifiedordinary still0.
-
-Current producer260 pure batch is ACTIVE foreground34695 after both concrete READY decisions and one Root release; terminal/DATA pending, no retry. Probe controller-r1 HOLDs for opaque-tool16MiBcap mismatch are preserved; narrow RAWstreaming controller-r2 correction and consumer6 SOURCE-only preparation proceed in parallel. No helper/probe/ordinary qualification yet.
-
-Current captureSOURCE4 accepted1332/59e8cf81; actual mocked admission21/21 PASS once, unchanged20inputs, APIterminal0. Canonical metadata-only DATA subject2462/87257012 resolves preserved LOW CAP21-SEC-01; both issued independent positive verdicts and Root17-field DATA acceptance recorded. Next: current acyclic producer260 concrete bindings/reviews and one Rootrelease; finite helper-probe controller SOURCE is parallel preparation. Producer260/helper/probe/ordinary executions remain0; no new qualified ordinary row.
-
-Latest producer4 SOURCE4 metadata-r1: exact30532/34802f70 has independent QA/security and Root SOURCE-only acceptance1143/b1ab95f2.260 definitions/22workers unchanged,0executions. Capture final SOURCE/admission/current-input preparation is active; no target run or grant yet.
-
-Latest producer4 SOURCE4: frozen30508/44e2db3e,61source/22workers/260definitions/88copies,0executions. All473 predecessors preserved. Both fresh reviews HOLD only LOW stale historical audit pin; substantive260 paths source-consistent. Minimal metadata-r1 overlay active, with all code/tests/configs reused. Capture260 remains blocked from execution pending exact source/capture/admission/current-input acceptance and RootACK.
-
-Latest producer4 SOURCE3: frozen28588/48af8c49,59source/22workers/244definitions/83copies,0executions. All304 predecessors preserved. Final QA plus additive security HOLD: oversized-control cleanup precedes original global fence;18 labels lack actual callback-path coverage. Original security ACCEPT preserved with reversal. SOURCE4 bounded remediation and NULL-bound capture source3 implementation are active, all unexecuted.
-
-Latest producer4 SOURCE2: frozen26425/e5f564bc,56source/22workers/206definitions/77copies,0executions. All147 SOURCE1 original pins preserved. Both genuinely fresh QA/security reviews are HOLD for remaining exchange first-fault precedence and closed normal/fatal observer mismatch. SOURCE3 remediation is active; capture206 draft remains unready/unexecuted with no review/grant/runtime acceptance.
-
-Latest producer4 SOURCE1: frozen22workers/54source/200definitions,0executions. Fresh QA/security both HOLD for proxy socket first-fault precedence, two deterministic test assertions and stale closed DTO/export contracts. Versioned SOURCE2 remediation and separate successor control-capture preparation are active; no current producer4 SOURCE/DATA/runtime acceptance.
-
-Latest collection: incoming9d8bad6/session8907 is terminal2/FAILED_UNQUALIFIED, command0394 owned-queryRELAY_TIMEOUT, zero exports/windowresult/qualified rows. Both independent reviews accept exact4-CIDcleanup. The20.173612s query trace contains20.090694s synchronousguard occupancy; backendcauseUNKNOWN. All14 attempts stay unqualified. Root/security conditionally adopt the finite nonblocking fresh-check method for producer4 SOURCE only, with unchanged original limits and direct pre-effect deadline/failure fences; implementation is in preparation, no new runtime grant. Independent review found a controller-audit16MiB accounting gap; Root/security conditionally adopted the SOURCE pre-reservation addendum (8MiBservice+64x128KiBcontroller slots, same16MiBtotal). Material remediation/controls and finalSOURCE review remain pending. WrapperR5 SOURCE2 has MEDIUM M1 history13-vs14 HOLD; versionedSOURCE3 CODEd73bedea/92 definitions has independent MEDIUM M2 HOLD for rejecting fresh successful outcomes; SOURCE4 authority-traversal candidate CODE9aed768e/98 definitions is frozen unreviewed/unexecuted, explicitly oldproducer3/consumer5. Final successor binding/review/models await actualproducer4/consumer6 DATA. Completion typed-raw-r3 stages59/67/17/29 definitions,0actual/pending currentanchors. Two genuine roles/five exports/full consumption/current primary/final integration remain mandatory.
-
-Latest publication: current artifact/bindings evidence is in draft/open/unmerged PR4 at33a7c74f, reviewedtreeb541f9cf (867textfiles/101,446,461bytes). Accepted APK/currentproducer38/consumer139/capture-lifecycle9 are retained with failures and methodv2 SOURCE-only decisions. Active R5/completionSource4 code is excluded/local; ordinary0 and canonical E02 PARTIAL22 remain unchanged.
-
-**Current recovery checkpoint (2026-10-28):** Clock-only evidence is published in draft/open/unmerged PR4 at8b1bc8a, reviewed tree0d1fbea8, with R7 negative DATA and R8 ACTIVE checkpoint. SDK/build evidence at690655b and compiler checkpoint041dcff remain immutable. R5 is terminal/unqualified: container124/OOMtrue/outer2, exact-CID cleanup, noAPK; original sources and fullSDK/JDK unchanged, private debug key local0600. Negative DATA has independent QA/security acceptance. Compiler namespace research and architecture assessment support a new r6 SOURCE proposal: correct project properties, in-process/one-worker compilation and a finite60-minute artifact job within unchanged6GiB/4CPU/512PID. This changes no canonical E02 or ordinary-client1800 timing gate. R6 stays frozen/unrun. R7/source2 SOURCE, six actual pure models and the concrete current-input method have independent acceptance. R7 is terminal124/OOMfalse/outer2, with exact cleanup and independent negative DATA acceptance. Eight Kotlin compilations finished but DEX/whole artifact did not; noAPK. Its58.032666s postcheck preserves11085 originals/62283 rows/no unplannedfiles/unchangedinputs/emptykeyscan. State-seeded completion was assessed and deferred without copy/implementation/runtime. R8 SOURCE preparation changes only the cold-artifact ceiling to90minutes with coherent finite controller/lease/outer clocks; compiler command, fresh inputs/cache/key and hard container/source/privacy guards stay unchanged. Independent SOURCE, actual3clockDATA and current fullinput/concrete QA/security are accepted. Cold run978303f73985a2f540bf6367ded5428a is terminal0/OOMfalse/outer0, exactcleanup, with one built/signature-validatedAPK and unchangedsource/fullinputs/privatekeylocal0600. QA+SEC independentlyacceptartifactDATAonly androotacceptance1539/SHA5368b400…issuesexactfourproducerpins. Sessions91356/48470 terminal, no restart. One acceptedAPKinput exists; client qualification remains0. ProducerfinalSOURCE/config/controlpreparation isactive. Qualified ordinary rows remain0; subsequent accepted artifact bindings, two genuine role windows/five exports/whole consumption/current final-profile primary/integration remain required. No additional user decision is needed.
-
-Current local follow-up: SOURCE4 actual20/8/7 and separate3 DATA are independently accepted; foreground40904/17019 terminal0. SOURCE3 invocation-mismatch HOLD is preserved. Consumer5 SOURCE2 and current actual86/36/8/9 DATA have independent acceptance: session62628 terminal0,22.636748531s,68 unchanged inputs,26 raw references and24 copies. Nine actual capture-lifecycle controls are independently accepted. R4 wrapper CODE/46 definitions separate mutable plans, but46 execution is deferred: independent architecture/security found blind recursive DAG traversal incompatible with current guest/archive/opaque metadata. Root and independent security conditionally adopt typed current-custody methodv2 for versioned R5 SOURCE preparation only, preserving2GiB raw/16MiB parsed bounds; completionSource4 binding preparation is separate and unexecuted. No current ordinary-client row is qualified; two genuine role windows/five exports/full consumption/current primary integration remain the milestone.
-
-**Superseding SDK decision (2026-10-27):** Product Owner`true` approves the exact2019 android-sdk-license for isolated tooling/Amethyst artifact building. Earlier pending statements below are historical. Next: pinned supported SDKmanager/install preparation and independent technical review in a new ownedSDKroot; other licences stop. Actual SDKmanager attempts are preserved:81aa… failed during live tree inspection after one approved licence response. The narrow pinned forward-link LIVE correction received independent SOURCE and actual19+8 DATA acceptance; one fresh concrete-reviewed attempt2b5f… completed natural0/reaped189.062613s with completeEOF, exact-owned cleanup and generated3package.xml files. Whole quiescent SDK/archive/metadata DATA is now independently accepted:24590members/all21686officialpayloads/39links, exact generated extras and restrictiveUID1000 mode dispositions. Final SDK/Amethyst SOURCE and actual7 targeted pure models nowhave independent acceptance. Artifactattemptac42a… is terminal/unqualified after root guardedstop: actual new.git/hooks outputs violated the frozen source guard; originalcontroller returned143/outer2 and exactCIDcleanup completed. No APK accepted. Preserve AGP failedplatform-tools preparation warning. Next is fullpostsource/SDK/JDK/archive/keyprivacy negativeDATA review and a separately reviewed command-only exclusion correction, then a fresh bounded build; ordinary qualified rows remain0. [Decision](decisions/evidence/e02-android37-license-authorized-20261027/decision.json).
-
-**2026-10-27 continuation:** PR#3 merged; verified main`5c039abb5ec098e309804f2e44c2a692667b84c1`. Producer2 actual20/8/7, corrected consumer4 actual86/36/8/9 and completion2 actual59/41 DATA scopes have independent acceptance; consumer3 SOURCE HOLD is preserved. Rebuilt native4ce385 has an independently accepted fresh E01 PASS140 replay with unchanged19 canonical source pins; no historical prerequisite transfer. Runtime image/guard522 and exact runtime SDK434 are restored. Pinned clean Amethyst source/archive and all four buildtool archives/trees have independent actual DATA acceptance. Failed platform SOURCE1 expectation is preserved; strict SOURCE2 corrected raw37.0 and has actual20+24 model acceptance. Supervisor46/dispatch14/helper19 actual models are accepted. Actual helper rebuild succeeded with new16787-byte APK589031...; independent actual artifact acceptance is recorded. First actual Amethyst attempt failed beforeGradle on inherited`/work/source` working-directory collision; exactCID removed, no APK. Versioned explicit`--workdir /work`/owned-config check/fresh writable-root correction and actual52/16 models/exacttemplate are accepted; corrected finite artifact attempt reached Gradle then failed on reported unaccepted SDK37.0 license. Sources unchanged, exactCID removed, no Amethyst APK. Exact2019license/package binding is independently verified; scoped Product Owner question is pending. No consent/license-file/SDKmanager operation occurred. Supported installation/metadata preparation remains separate and NOT_READY. Original failed method/result remain preserved. No Android runtime yet. Accept corrected failure/cleanup DATA and resolve the explicit SDK license/metadata boundary before another artifact proposal, then versioned source/config/native bindings before fullconsume/currentprimary22/two real client windows/fiveexports. See [current state](PROJECT_STATE.md#current-continuation--2026-10-27).
-
-**Post-publication follow-up:** PR4 was verified draft/unmerged at`d18d924…`; main5c039 is unchanged. The exact-commit official APK lookup found only a mismatching benchmark build; no APK substitution or licence consent. The direct unchanged canonical E02 primary component is complete and independently accepted: fresh native/E01/source/dependency inputs,27 actual pure models passed, one concrete-reviewed finite relay/proxy attempt produced raw PARTIAL22/0 failures with the literal mandatory ordinary skip. Actual outer11.075161s/report2718ms;45 CLI receipt groups and both exact-owned container/network removals are retained. Current ordinary windows/five exports/final-profile primary and integration remain required; the licence decision is pending. See [accepted component](decisions/evidence/e02-primary22-runtime-20261027/acceptance.json) and [follow-up state](PROJECT_STATE.md#follow-up-after-pr4-publication--2026-10-27).
-
-The retained table and2026-10-24 publication/next-step paragraphs below are historical where superseded by this continuation. Capability2 SOURCE is now accepted for models only (42 defined/0 executed); no capability or seven-case grant.
-
-No further Product Owner input is needed for authorized isolated E01–E06 work. The source2 noAndroid diagnostic and actual51 DATA controls are independently accepted; its actual PUB/query baseline returned ACK and exactEVENT+EOSE in2.21s/2.07s with all three owned containers removed. It does not repair or explain the failed Amethyst window. Next is versioned minimum producer2 SOURCE, then sequential strict consumer3/completion2 bindings before fresh client observations. All thirteen prior ordinary attempts remain unqualified. Fresh ordinary admission still requires8GiB disk/12GiB MemAvailable/eight affinity CPUs/KVM; guest4CPU/4096MiB/container8GiB/1800s lease remain. The diagnostic-only scoped memory floor never changes these Android prerequisites.
-
-| Order | Owner / executable task | Prerequisites | Completion evidence |
-| --- | --- | --- | --- |
-| Now | Implementer/root + independent QA/security: producer2 observer SOURCE, then sequential consumer3/completion2 | Accepted noAndroid baseline/source2/51; preserve failed whole window, original method and all authority/timing/UI criteria | Reviewed changed controls/pins, proxy+exchange phase capture/shared budget/checked writer/exact dependencies; then two complete fresh client windows with five exports, current primary22 and reviewed integration |
-| After producer2 SOURCE freeze; before client qualification | Implementer + QA/security: sequential strict consumer3/completion2 bindings | New frozen producer/config/observer pins, unchanged minimum method and older frozen consumer2/completion1 evidence | Actual selected notes/exports and complete histories/roles/replays/dispatch remain mandatory; current primary TS/Rust both-direction/both-relay22 and reviewed integration follow; old eight-cell profile remains incomplete |
-| Independent E06 diagnostic | Implementer + QA/security: capability SOURCE2 exact-CID absence correction | Adopted SOURCE-only private PID/cgroup proposal; capabilitySOURCE1 HOLD/34 unrun, original failures preserved | Strict closed final-inspect receipt/error recognition plus negative models; new SOURCE review, one model batch/result review, separate capability grant before any seven-case or native work |
-| Before E06 TARGET | Implementer + separate QA: genuine JS/Rust LOCAL observations and custody regression | Justified reviewed remediation, current controls/source/config, exact current E01/E02/E05 or eligible named-policy route | Whole13-field replies, exact original/owned custody, natural lifecycle/EOF/empty stderr and independently accepted aggregate |
-| Eligible E04/E06 | Performance/interoperability implementers + QA/security: remaining mandatory matrices | Complete canonical prerequisites or exact existing named-candidate gate/release | E04 complete frames/relay/Unicode/multifile/named-process resources; E06 validated received tuple/exact originals/negatives/order/replay/conflicts/revisions/measured no-effects |
-| Eventual profile decision | Architect + security + Product Owner | Actual producer/consumer12/16-byte evidence and remaining G1 criteria | Explicit reviewed profile/limits decision; no automatic SDK authorization |
-
-Canonical records remain E01PASS140/E02PARTIAL22/E03PASS19/E04NOT_EXECUTED0/E05PASS25/E06NOT_EXECUTED0. Existing limited overlays do not promote them. E06 depends on E01/E02/E05, not E04 PASS. `transport-sub-evidence-v1` covers only its exact named-candidate E02 edge. Missing ordinary-client invoice semantics alone is not NBDP conformance failure.
-
-E06 current14/10/21 controls, positive primitive and PRIMARY76/separateQA76 pair remain accepted primitive scopes. Two actual LOCAL failures and skipped Rust remain; initialized noEffects zeros are not measurements. SOURCE5/6/7 actual50/59/64 pure/model controls have independent acceptance. Their three real-seven suites remain incomplete:1qualified/1failed/5unrun;0qualified/1failed/6unrun;1qualified/1failed/5unrun. Latest diagnostics retain a failed post-open proc read, not an authenticated terminal identity. Independent assessment rejects an ENOENT/ESRCH waiver and atomic-closure claims from unfrozen proc samples. Private Docker PID/cgroup method is adopted for SOURCE only; capabilitySOURCE1 is HOLD and v2 correction is next, with no runtime grant. Node/LOCAL stays unreleased. RC01–07/11–14 remain NOT_EXECUTED, RC08–10 NOT_READY and19LAB-N unqualified.
-
-## Subsequent milestones and retained gates
-
-| Milestone | Missing evidence / next owner task | Exit gate |
+| # | Milestone | Status |
 | --- | --- | --- |
-| Q01 BLOCKER / G0 | Architect/security: current endpoint/signer/recipient trust, metadata/compromise consequences and allowed invoice exclusions | Independent threat assessment; Product Owner decision only on genuinely unresolved product risk |
-| Q08/Q27 BLOCKER | Attachment architect/implementer + QA/security: explicit tuple, safe received-metadata consumption and actual producer/consumer comparison | Independent vectors/runtime and ambiguity disposition, without nonce truncation or silent profile widening |
-| Q13 BLOCKER | Storage/operations + QA: prepare E07/E10/E11 surviving-copy/skew/grace/H7/R10 schedules | Later authorized runtime; accelerated versus real-duration evidence and all-copy-loss limits explicit |
-| Q15 BLOCKER | Authority architect + QA/security: freeze partition/rejoin/restore/crash/grant/revocation/conflict vectors | Later E08/E09/E12/E13/E14 evidence; parallel decisions converge or expose conflict without timestamp winner |
-| Normative RFC/G1 | R01–R08 owners: close explicit normative gaps using qualified provisional drafts | Adopted contract distinct from drafting/runtime qualification |
-| SDK/G3 | Coordinator + Product Owner/security | Required G0/G1/G2 and separate G3 authorization; currently unauthorized |
+| M1 | Research, ADR 0001 and Product Owner decisions PO-001–PO-006 | Done (initial commits and PR #1) |
+| M2 | Canonical experiments E01, E03, E05 | PASS (PR #1) |
+| M3 | RFC candidates R01–R08, provisional reviews, R03 laboratory clause parts | Drafted 2026-10-15/17; included in the handoff PR |
+| M4 | Invoice and credit-note delivery requirements; G0 assessment target B selected | Design input reviewed 2026-10-17; included in the handoff PR |
+| M5 | Transport evidence gate: E02 complete, E04 and E06 executed | **Stalled**: E02 ordinary-client control paused; E04/E06 full matrices incomplete |
+| M6 | G0: threat model, permitted-use suitability, Q01 | Open; target selected only |
+| M7 | G1: normative RFC contracts with independent security review | Not started |
+| M8 | G2 evidence beyond E01–E06 (E07–E15) for Q13/Q15 and privacy/storage gates | Not started |
+| M9 | G3: SDK implementation authorization | Not authorized |
 
-Later E07–E15 runs, production deployment/integration, new NIP/kind and automatic merge remain unauthorized. Baseline static NIP44 provides no FS/PCS. Invoice/credit-note delivery, IBAN/contacts, parallel devices and Satflux independence are already selected.
+## Decision required: E02 ordinary-client control
 
-## Publication
+The canonical E02 plan requires an observation of how an existing ordinary chat client
+(pinned Amethyst) renders NBDP kind 14 fixtures and whether it retains content and private
+tags. That observation has not been obtained after six weeks and more than twenty attempts;
+see the [project state](PROJECT_STATE.md#e02-ordinary-client-control-paused-decision-required).
 
-PRs #1/#2/#3 are merged. The current extension is based on verified merged main`5c039abb5ec098e309804f2e44c2a692667b84c1`. The independent review worktree `/tmp/nbdp-review-20261027` holds branch`evidence/e02-rebuild-20261027`; the [publication control record](decisions/evidence/e02-progress-publication-20261027/publication-record.json) records checkpoint/PR status. The shared workspace's `.git` remains unavailable; no unrelated working files were moved or reset. Only explicitly selected and independently reviewed source/evidence/current-document paths may be copied and published. No automatic merge.
+What depends on it:
 
-Historical PR#3 checkpoint`6cc549cba3be1a0c95e71bcba4afd5ce577b67f6` followedd2ef309/62b13d8/a59b1f4. Its [reviewed extension](decisions/evidence/transport-runtime-current-state-r4/README.md), P5 snapshots and prior query/baseline evidence remain preserved.
+- **Canonical E02 PASS**, and with it the carrier questions Q06, Q07, Q09 and Q24.
+- **E08, E09, E10, E13, E14 and E15**, which list E02 as a dependency. The existing
+  `transport-sub-evidence-v1` policy grants them nothing.
+- **Not E04 and E06 by themselves.** E04 does not use Amethyst. E06 uses it only as an
+  optional, separately reported compatibility control. Under `transport-sub-evidence-v1`
+  named E04/E06 candidates may already satisfy their E02 edge with accepted current-source
+  transport sub-evidence, and scoped overlays were accepted that way in late October. Their
+  full matrices stalled on their own gaps, not on Amethyst.
 
-The [coordinator minimum-method decision](decisions/evidence/e02-ordinary-minimum-profile-proposal-r1/coordinator-adoption.json) refines coverage only after actual same-subject QA/security confirmed all original criteria/gates intact. It does not waive an eight-row consumer requirement, approve implementation or grant a run. A contrary actual adoption or mandatory reduction requires a specific Product Owner decision.
+The options below are for the Product Owner. The coordinator does not select one, and none
+turns PARTIAL into PASS by relabeling.
 
-The working-tree extension after6cc549c contains independently accepted querySOURCE2/51 and the actual noAndroid baseline, with original source1 HOLD preserved. Producer2 SOURCE is being prepared; consumer3/completion2 and actual client windows remain subsequent steps. E06 capabilitySOURCE1 is HOLD for uncertain Docker absence recognition; v2 SOURCE/model correction is being prepared, no capability or seven-case run. Exact evidence and current owners are in project state. No Product Owner input is currently needed for this bounded scope.
+| Option | What it means | Cost and risk |
+| --- | --- | --- |
+| **1 — park the control, finish E04/E06 under the existing policy** | E02 stays PARTIAL and the ordinary-client observation stays an open, tracked item. Effort moves to the E04 and E06 full matrices under `transport-sub-evidence-v1`, keeping every technical condition of that policy: current-source E01 provenance, an independent QA repeat, a versioned fail-closed gate and no launcher bypass. The canonical runner keeps refusing E04/E06; results are overlay evidence until E02 passes. | No scope revision is needed. Q06/Q07/Q09/Q24 stay open on ordinary-client compatibility and E08–E15 stay gated. If the control later shows harmful kind 14 behaviour, E04/E06 measurements on that carrier may need redoing. The E04/E06 matrices have their own unresolved gaps and unknown effort. |
+| **2 — one simplified, time-boxed control** | Replace the guard, lease and export-helper stack with a plain procedure: isolated emulator, one local relay, pinned Amethyst, fixtures published after login, screenshots plus the client's own raw-JSON copy compared with the frozen rumor. The procedure, its acceptance checks and a fixed attempt budget are reviewed by independent QA/security before the first run. It must state whether the previous completion criteria (two roles, five client exports, current primary 22) are kept or reduced, and it must keep network egress isolation; a relay setting alone does not prove isolation. | Needs about 8 GiB free disk and the volatile `/tmp` assets. Eight of the last ten failures came from the stack this option removes, but no attempt has reached fixture rendering, so the UI path beyond relay setup is untested. Custody evidence would be weaker than the previous method aimed for. E02 can be re-run for PASS only if independent QA/security accept that the simplified control meets the canonical criterion. |
+| 3 — continue the previous method | Another guard/consumer generation and another attempt. | The loop has not converged in ten consecutive attempts and each iteration costs a full re-qualification. |
 
+Options 1 and 2 are compatible. **Coordinator recommendation: 1 now, 2 as a separate
+bounded item afterwards; not 3.** This recommendation is the coordinator's opinion at
+handoff. It has no recorded architect or security review, which the project rules require
+before a material protocol or security change is adopted.
+
+A stronger variant, removing E02 from the canonical E04/E06 dependencies altogether, is not
+proposed: it would replace reviewed technical conditions with a scope waiver.
+
+## Next bounded work
+
+1. **Now:** Product Owner reviews the handoff PR (specification core, 64 files). No merge
+   without approval.
+2. **After the E02 decision**, each item below still needs Product Owner task selection:
+   - Option 1: rebuild the Rust adapter, re-establish current-source E01/E02 transport
+     sub-evidence, then close the recorded E04 gaps (actual relay caps, broader fixtures,
+     resource ceilings) before returning to E06.
+   - Option 2: free disk, confirm the `/tmp` assets, write the control procedure and
+     acceptance checks, obtain independent review, then run within the agreed budget.
+3. **Independent of E02, subject to task selection:** G1 review preparation for R01, R02,
+   R06, R07 and R08; reconciliation of the invoice delivery wire proposal with the R03
+   laboratory clause parts; G0 threat-model work for target B.
+4. **Housekeeping decision:** disposition of the local-only evidence sets (about 3.1 GiB)
+   and of the system-disk shortage.
+
+## Unchanged gates
+
+Q01, Q08, Q13, Q15 and Q27 remain BLOCKER. Option B (transport architecture) remains
+conditionally approved, direction only. No production SDK, deployment, real user data,
+production keys, automatic merge, new NIP or new event kind. R03 laboratory clause parts
+are local experimental contracts, not G1 approval.
