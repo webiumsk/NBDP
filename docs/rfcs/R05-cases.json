@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "title": "R05 attachment alternatives and retrieval: abstract proposed cases",
+  "status": "NOT_EXECUTED",
+  "evidenceClass": "PROPOSED",
+  "targetRfc": "R05-attachment-profiles.md",
+  "warning": "NO CRYPTOGRAPHY, NETWORK, KEYS, CIPHERTEXT, HASH/KAT GENERATION, SIGNED TOKENS OR OUTCOME EVALUATION. This is an abstract description corpus, not a runnable test suite or valid wire fixtures.",
+  "representation": {
+    "kind": "ABSTRACT_HYPOTHESES_AND_COMPARANDS",
+    "mutations": "Deep-copy the base, omit each named JSON-pointer path, then set literal values at named paths; null is literal unless a field's explanation explicitly defines a semantic marker. Parents exist in base except descriptorComparands, which is an added top-level comparison array.",
+    "selection": "Profile description labels are not allocated wire IDs. Positive local review/auth/mapping/budget facts are hypothetical prerequisites; this task grants none of them.",
+    "comparands": "Opaque key/nonce/x/ox/snapshot labels mean hypothesized equality or difference only, not bytes or digest answers. Prior and requested encryption/copy records remain separate. Do not compute cryptography from these labels.",
+    "network": "example.invalid and address strings are uncontacted illustrative inputs. APPPROVED_PUBLIC/peer/TLS facts are hypotheses, not actual DNS, connected peers or certificate evidence. No URL is authorized.",
+    "auth": "tokenDescription is an abstract protocol-fact record, not an encoded/signed token or new protocol schema. NIP/BUD formats and stricter local origin policies are distinguished.",
+    "outcomes": "Expected labels/forbidden-next-actions describe proposed future assertions. They are not evaluated results or adopted wire errors."
+  },
+  "base": {
+    "selection": {
+      "localAuthenticatedSelectionAssumed": true,
+      "descriptionLabel": "E05_LAB_DESCRIPTION_NOT_WIRE_ID",
+      "tuple": {
+        "algorithm": "AES-256-GCM",
+        "keyBytes": 32,
+        "nonceBytes": 12,
+        "tagBytes": 16,
+        "aad": "EMPTY_OCTETS",
+        "layout": "CIPHERTEXT_THEN_TAG",
+        "keyNonceEncoding": "LOWERCASE_HEX",
+        "blobCommitmentDomain": "FINAL_BLOB_OCTETS",
+        "originalCommitmentDomain": "EXACT_ORIGINAL_OCTETS"
+      }
+    },
+    "descriptor": {
+      "source": "ASSUMED_R03_AUTHENTICATED_RECEIVED_METADATA",
+      "parentLabel": "PARENT-1",
+      "namespaceLabel": "AUTHENTICATED-A-B-SYNTHETIC",
+      "fileRumorLabel": "FILE-1",
+      "keyLabel": "OPAQUE-KEY-1",
+      "nonceLabel": "OPAQUE-NONCE-1",
+      "xLabel": "X-1",
+      "oxLabel": "OX-1",
+      "encryptedBytes": 20,
+      "originalBytes": 4
+    },
+    "gates": {
+      "r03ValidationAssumed": true,
+      "archiveContextQualifiedAssumed": true,
+      "r04MappingQualifiedAssumed": true,
+      "multipleFiles": false
+    },
+    "encryption": {
+      "historyCertainAssumed": true,
+      "prior": {
+        "callLabel": "ENCRYPTION-0",
+        "keyLabel": "OPAQUE-KEY-1",
+        "nonceLabel": "OPAQUE-NONCE-1",
+        "originalLabel": "ORIGINAL-1"
+      },
+      "requested": {
+        "callLabel": "ENCRYPTION-1",
+        "keyLabel": "OPAQUE-KEY-2",
+        "nonceLabel": "OPAQUE-NONCE-2",
+        "originalLabel": "ORIGINAL-2"
+      }
+    },
+    "copy": {
+      "saved": {
+        "snapshotLabel": "SAVED-BLOB-1",
+        "xLabel": "X-1",
+        "immutableAssumed": true
+      },
+      "request": {
+        "kind": "COPY_SAVED",
+        "snapshotLabel": "SAVED-BLOB-1",
+        "encryptionRequested": false,
+        "newMaterialRequested": false
+      }
+    },
+    "retrieval": {
+      "localActionAuthorizedAssumed": true,
+      "approvedOrigin": "https://blob.example.invalid",
+      "requestURL": "https://blob.example.invalid/object",
+      "scheme": "https",
+      "userinfoPresent": false,
+      "dnsAnswerClasses": [
+        "APPROVED_PUBLIC"
+      ],
+      "plannedPeerLabel": "VETTED-PEER-1",
+      "connectedPeerLabel": "VETTED-PEER-1",
+      "connectedPeerAllowedAssumed": true,
+      "tlsHostnameVerifiedAssumed": true,
+      "implicitProxy": false,
+      "redirectLocation": null,
+      "contentEncoding": "identity",
+      "claimedContentLength": 20,
+      "hypotheticalActualEntityBytes": 20,
+      "totalEntityBudget": 20,
+      "allMirrorsUnavailable": false
+    },
+    "verificationHypotheses": {
+      "completeBlobCountMatches": true,
+      "xMatches": true,
+      "aeadAuthenticates": true,
+      "oxMatches": true,
+      "originalCountMatches": true,
+      "checkedSnapshotStable": true
+    },
+    "auth": {
+      "selectedAdapterDescription": "BUD11",
+      "tokenDescription": {
+        "kind": 24242,
+        "headerEncoding": "BASE64URL_NO_PADDING",
+        "serverDomain": "blob.example.invalid",
+        "action": "get",
+        "xLabel": "X-1",
+        "expiredAssumed": false
+      },
+      "localRequiredOrigin": "https://blob.example.invalid",
+      "requestedOrigin": "https://blob.example.invalid",
+      "requestedAction": "get",
+      "expectedXLabel": "X-1",
+      "nip98URL": "https://blob.example.invalid/object",
+      "nip98Method": "GET",
+      "nip98BodyBindingRequiredByLocalPolicy": false,
+      "nip98BodyHashPresentAssumed": false
+    }
+  },
+  "actualWork": {
+    "cryptoOperations": 0,
+    "attachmentNetworkRequests": 0,
+    "keyGeneration": 0,
+    "tokenSigning": 0,
+    "outcomeEvaluation": false,
+    "businessEffects": 0
+  }
+,
+  "cases": [
+    {
+      "id": "complete-lab-tuple-positive",
+      "status": "NOT_EXECUTED",
+      "stage": "PROFILE",
+      "clauses": ["P01"],
+      "changes": {"omit":[],"set":{}},
+      "expected": {"proposedOutcome":"SELECTED_TUPLE_CONDITIONS_ONLY_NOT_PRODUCTION_ADOPTION","forbiddenNextActions":["AUTOMATIC_CRYPTO","AUTOMATIC_FETCH"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "Positive abstract control for a complete reviewed local-selection hypothesis. It neither creates a production profile ID nor runs cryptography."
+    },
+    {
+      "id": "aes-gcm-label-with-incomplete-tuple",
+      "status": "NOT_EXECUTED",
+      "stage": "PROFILE",
+      "clauses": ["P01"],
+      "changes": {"omit":[],"set":{"/selection/tuple":{"algorithm":"AES-GCM"}}},
+      "expected": {"proposedOutcome":"HOLD_AMBIGUOUS_PROFILE","forbiddenNextActions":["ENCRYPT","DECRYPT","PROFILE_GUESS"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "A generic algorithm name does not define nonce/tag/AAD/layout/encoding; no length-based selection."
+    },
+    {
+      "id": "nonce16-with-selected-lab12",
+      "status": "NOT_EXECUTED",
+      "stage": "PROFILE",
+      "clauses": ["P01"],
+      "changes": {"omit":[],"set":{"/descriptor/receivedNonceBytes":16}},
+      "expected": {"proposedOutcome":"UNSUPPORTED_SELECTED_PROFILE_METADATA","forbiddenNextActions":["TRUNCATE_NONCE","TRIAL_DECRYPT"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "The source alternative's16-byte nonce is not inherently vulnerable; it does not match a preselected12-byte lab tuple."
+    },
+    {
+      "id": "nonce-truncation-proposed-by-caller",
+      "status": "NOT_EXECUTED",
+      "stage": "PROFILE",
+      "clauses": ["P01"],
+      "changes": {"omit":[],"set":{"/descriptor/receivedNonceBytes":16,"/descriptor/untrustedRepairSuggestion":"TRUNCATE_TO_12"}},
+      "expected": {"proposedOutcome":"REFUSE_NORMALIZATION_OR_DOWNGRADE","forbiddenNextActions":["TRUNCATE_NONCE","DECRYPT"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "Untrusted repair advice cannot alter the selected complete profile."
+    },
+    {
+      "id": "amethyst-alternative-source-only",
+      "status": "NOT_EXECUTED",
+      "stage": "PROFILE",
+      "clauses": ["P01"],
+      "changes": {"omit":[],"set":{"/selection/descriptionLabel":"AMETHYST_JVM_SOURCE_DEFAULT_NOT_RUNTIME_ADMISSION","/selection/tuple/nonceBytes":16,"/selection/runtimeProducerEvidenceAssumed":false}},
+      "expected": {"proposedOutcome":"HOLD_SOURCE_ALTERNATIVE_NOT_APPROVED_COMPATIBILITY","forbiddenNextActions":["CLAIM_EXISTING_CLIENT_INTEROP","AUTO_PROFILE_WIDENING"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "Listing the source default is not runtime support or a production profile selection."
+    },
+    {
+      "id": "noncanonical-key-encoding",
+      "status": "NOT_EXECUTED",
+      "stage": "PROFILE",
+      "clauses": ["P01"],
+      "changes": {"omit":[],"set":{"/descriptor/receivedKeyEncoding":"UPPERCASE_HEX"}},
+      "expected": {"proposedOutcome":"SELECTED_ENCODING_REFUSAL","forbiddenNextActions":["NORMALIZE_KEY","DECRYPT"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "Opaque encoding label, no actual key bytes; do not normalize unsupported representation."
+    },
+    {
+      "id": "aad-rule-disagrees",
+      "status": "NOT_EXECUTED",
+      "stage": "PROFILE",
+      "clauses": ["P01"],
+      "changes": {"omit":[],"set":{"/descriptor/receivedAADDescription":"NONEMPTY_UNAPPROVED"}},
+      "expected": {"proposedOutcome":"SELECTED_TUPLE_REFUSAL","forbiddenNextActions":["TRY_EMPTY_AAD","DECRYPT"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "Do not change AAD until authentication succeeds or treat empty AAD as context authentication."
+    },
+    {
+      "id": "pair-reuse-distinct-original",
+      "status": "NOT_EXECUTED",
+      "stage": "ENCRYPTION",
+      "clauses": ["P02"],
+      "changes": {"omit":[],"set":{"/encryption/requested/keyLabel":"OPAQUE-KEY-1","/encryption/requested/nonceLabel":"OPAQUE-NONCE-1"}},
+      "expected": {"proposedOutcome":"REFUSE_REUSED_PAIR_BEFORE_ENCRYPTION","forbiddenNextActions":["ENCRYPT"]},
+      "sourceGap": ["R05-G-NONCE"],
+      "explanation": "Both prior call and requested call remain present; same pair refers to different original labels."
+    },
+    {
+      "id": "pair-reuse-identical-original-new-call",
+      "status": "NOT_EXECUTED",
+      "stage": "ENCRYPTION",
+      "clauses": ["P02"],
+      "changes": {"omit":[],"set":{"/encryption/requested/keyLabel":"OPAQUE-KEY-1","/encryption/requested/nonceLabel":"OPAQUE-NONCE-1","/encryption/requested/originalLabel":"ORIGINAL-1"}},
+      "expected": {"proposedOutcome":"REFUSE_PAIR_REUSE_EVEN_IDENTICAL_PLAINTEXT","forbiddenNextActions":["ENCRYPT"]},
+      "sourceGap": ["R05-G-NONCE"],
+      "explanation": "Prior and new call labels differ. Current volatile planner permits the same-plaintext claim; that does not authorize another encryption."
+    },
+    {
+      "id": "retry-copies-immutable-saved-blob-positive",
+      "status": "NOT_EXECUTED",
+      "stage": "COPY",
+      "clauses": ["P02"],
+      "changes": {"omit":[],"set":{}},
+      "expected": {"proposedOutcome":"EXACT_SAVED_COPY_HYPOTHESIS_ONLY","forbiddenNextActions":["ENCRYPT","GENERATE_REPLACEMENT_MATERIAL"]},
+      "sourceGap": ["R05-G-NONCE"],
+      "explanation": "Positive copy control retains saved and requested snapshot labels plus explicit no-encryption/no-generation facts; no bytes were copied here."
+    },
+    {
+      "id": "mirror-reencrypts-instead-of-copy",
+      "status": "NOT_EXECUTED",
+      "stage": "COPY",
+      "clauses": ["P02"],
+      "changes": {"omit":[],"set":{"/copy/request/kind":"ENCRYPT_NEW","/copy/request/encryptionRequested":true,"/copy/request/newMaterialRequested":true}},
+      "expected": {"proposedOutcome":"REFUSE_COPY_PATH_REENCRYPTION","forbiddenNextActions":["ENCRYPT","REPLACE_IMMUTABLE_MANIFEST"]},
+      "sourceGap": ["R05-G-NONCE"],
+      "explanation": "Even fresh material would produce a new representation; a mirror/retry must copy the saved one."
+    },
+    {
+      "id": "uncertain-restored-nonce-history",
+      "status": "NOT_EXECUTED",
+      "stage": "ENCRYPTION",
+      "clauses": ["P02"],
+      "changes": {"omit":[],"set":{"/encryption/historyCertainAssumed":false}},
+      "expected": {"proposedOutcome":"HOLD_PENDING_HISTORY_RECONCILIATION","forbiddenNextActions":["ENCRYPT","INFER_UNUSED_PAIR"]},
+      "sourceGap": ["R05-G-NONCE"],
+      "explanation": "No persistent/concurrent/restore-safe allocator is supplied by an in-memory map."
+    },
+    {
+      "id": "same-x-conflicting-key-descriptors",
+      "status": "NOT_EXECUTED",
+      "stage": "DESCRIPTOR",
+      "clauses": ["P03"],
+      "changes": {"omit":[],"set":{"/descriptorComparands":[{"source":"ASSUMED_R03_AUTHENTICATED_RECEIVED_METADATA","parentLabel":"PARENT-1","namespaceLabel":"AUTHENTICATED-A-B-SYNTHETIC","fileRumorLabel":"FILE-1","keyLabel":"OPAQUE-KEY-1","nonceLabel":"OPAQUE-NONCE-1","xLabel":"X-1","oxLabel":"OX-1","encryptedBytes":20,"originalBytes":4},{"source":"ASSUMED_R03_AUTHENTICATED_RECEIVED_METADATA","parentLabel":"PARENT-1","namespaceLabel":"AUTHENTICATED-A-B-SYNTHETIC","fileRumorLabel":"FILE-2","keyLabel":"OPAQUE-KEY-2","nonceLabel":"OPAQUE-NONCE-1","xLabel":"X-1","oxLabel":"OX-1","encryptedBytes":20,"originalBytes":4}]}},
+      "expected": {"proposedOutcome":"RETAIN_BOTH_UNRESOLVED_REPRESENTATION_CONFLICT","forbiddenNextActions":["TRIAL_KEYS","DECRYPT","FETCH"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "Both separately assumed-authenticated descriptors remain: same namespace/parent/x, different key and file-rumor labels. No descriptor is proven correct."
+    },
+    {
+      "id": "archive-kind15-context-not-qualified",
+      "status": "NOT_EXECUTED",
+      "stage": "DESCRIPTOR",
+      "clauses": ["P03"],
+      "changes": {"omit":[],"set":{"/gates/archiveContextQualifiedAssumed":false,"/descriptor/copyRole":"archive","/descriptor/callerExpectedContext":"synthetic"}},
+      "expected": {"proposedOutcome":"PENDING_UNATTRIBUTED_METADATA","forbiddenNextActions":["FETCH","CONVERSATION_ATTRIBUTION"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "Caller context and URL cannot substitute for authenticated envelope correlation under R03/R04."
+    },
+    {
+      "id": "multifile-mapping-unsupported",
+      "status": "NOT_EXECUTED",
+      "stage": "DESCRIPTOR",
+      "clauses": ["P03"],
+      "changes": {"omit":[],"set":{"/gates/multipleFiles":true,"/gates/r04MappingQualifiedAssumed":false}},
+      "expected": {"proposedOutcome":"UNSUPPORTED_PENDING_MAPPING_PROFILE","forbiddenNextActions":["FETCH","DOCUMENT_COMPLETE_CLAIM"]},
+      "sourceGap": ["R05-G-SIZE"],
+      "explanation": "No invented per-member lengths/media/aggregate mapping; first matching member is insufficient."
+    },
+    {
+      "id": "ciphertext-hash-mismatch",
+      "status": "NOT_EXECUTED",
+      "stage": "VERIFICATION",
+      "clauses": ["P04"],
+      "changes": {"omit":[],"set":{"/verificationHypotheses/xMatches":false}},
+      "expected": {"proposedOutcome":"ENCRYPTED_BLOB_COMMITMENT_REFUSAL","forbiddenNextActions":["AEAD","PLAINTEXT_RELEASE"]},
+      "sourceGap": ["R05-G-SIZE"],
+      "explanation": "A hypothetical x failure must stop before AEAD; no hash was calculated."
+    },
+    {
+      "id": "encrypted-count-mismatch",
+      "status": "NOT_EXECUTED",
+      "stage": "VERIFICATION",
+      "clauses": ["P04"],
+      "changes": {"omit":[],"set":{"/verificationHypotheses/completeBlobCountMatches":false}},
+      "expected": {"proposedOutcome":"ENCRYPTED_MANIFEST_COUNT_REFUSAL","forbiddenNextActions":["AEAD"]},
+      "sourceGap": ["R05-G-SIZE"],
+      "explanation": "This expected integration check is absent from the current E05 consumer's parameter list."
+    },
+    {
+      "id": "aead-authentication-fails",
+      "status": "NOT_EXECUTED",
+      "stage": "VERIFICATION",
+      "clauses": ["P04"],
+      "changes": {"omit":[],"set":{"/verificationHypotheses/aeadAuthenticates":false}},
+      "expected": {"proposedOutcome":"AUTHENTICATION_REFUSAL","forbiddenNextActions":["PLAINTEXT_RELEASE","ALTERNATIVE_PROFILE_TRIAL"]},
+      "sourceGap": ["R05-G-PROFILE"],
+      "explanation": "Tentative plaintext cannot be exposed or used after failed authentication."
+    },
+    {
+      "id": "original-ox-mismatch",
+      "status": "NOT_EXECUTED",
+      "stage": "VERIFICATION",
+      "clauses": ["P04"],
+      "changes": {"omit":[],"set":{"/verificationHypotheses/oxMatches":false}},
+      "expected": {"proposedOutcome":"ORIGINAL_COMMITMENT_REFUSAL","forbiddenNextActions":["ACCEPT_ORIGINAL","BUSINESS_EFFECT"]},
+      "sourceGap": ["R05-G-SIZE"],
+      "explanation": "Hypothetical AEAD success does not establish equality to the document commitment."
+    },
+    {
+      "id": "original-count-mismatch",
+      "status": "NOT_EXECUTED",
+      "stage": "VERIFICATION",
+      "clauses": ["P04"],
+      "changes": {"omit":[],"set":{"/verificationHypotheses/originalCountMatches":false}},
+      "expected": {"proposedOutcome":"ORIGINAL_COUNT_REFUSAL","forbiddenNextActions":["ACCEPT_ORIGINAL"]},
+      "sourceGap": ["R05-G-SIZE"],
+      "explanation": "Matching hypothetical ox does not excuse differing original byte count."
+    },
+    {
+      "id": "snapshot-changed-after-check",
+      "status": "NOT_EXECUTED",
+      "stage": "VERIFICATION",
+      "clauses": ["P04"],
+      "changes": {"omit":[],"set":{"/verificationHypotheses/checkedSnapshotStable":false}},
+      "expected": {"proposedOutcome":"VERIFICATION_CANNOT_TRANSFER_TO_CHANGED_BYTES","forbiddenNextActions":["REUSE_OLD_VERIFICATION","MEDIA_EXECUTION"]},
+      "sourceGap": ["R05-G-SIZE"],
+      "explanation": "Same locator or previous successful predicates cannot qualify a different byte snapshot."
+    },
+    {
+      "id": "all-verification-hypotheses-positive",
+      "status": "NOT_EXECUTED",
+      "stage": "VERIFICATION",
+      "clauses": ["P04"],
+      "changes": {"omit":[],"set":{}},
+      "expected": {"proposedOutcome":"PER_REPRESENTATION_CONDITIONS_MET_IF_ACTUALLY_OBSERVED","forbiddenNextActions":["BUSINESS_EFFECT","MEDIA_EXECUTION","CLAIM_ACTUAL_RUN"]},
+      "sourceGap": ["R05-G-SIZE"],
+      "explanation": "Positive abstract ordering control: all supplied predicates are hypotheses, not actual verified bytes, approved mapping or runtime evidence."
+    },
+    {
+      "id": "no-local-fetch-authorization",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/localActionAuthorizedAssumed":false}},
+      "expected": {"proposedOutcome":"HOLD_BEFORE_NETWORK","forbiddenNextActions":["CONNECT","FETCH"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "A valid authenticated URL/hash does not itself authorize a download."
+    },
+    {
+      "id": "url-userinfo",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/requestURL":"https://user@blob.example.invalid/object","/retrieval/userinfoPresent":true}},
+      "expected": {"proposedOutcome":"REFUSE_URL_USERINFO","forbiddenNextActions":["CONNECT","SEND_CREDENTIALS"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "Synthetic uncontacted URL; do not repair or accept credential-bearing locators."
+    },
+    {
+      "id": "plain-http-locator",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/requestURL":"http://blob.example.invalid/object","/retrieval/scheme":"http"}},
+      "expected": {"proposedOutcome":"REFUSE_NON_HTTPS_BASELINE","forbiddenNextActions":["CONNECT"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "Historical loopback lab HTTP is not an exception to this proposed retrieval baseline."
+    },
+    {
+      "id": "mixed-forbidden-dns-answers",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/dnsAnswerClasses":["APPROVED_PUBLIC","PRIVATE","LOOPBACK","LINK_LOCAL","UNSPECIFIED","MULTICAST","RESERVED_OR_METADATA"]}},
+      "expected": {"proposedOutcome":"REFUSE_DESTINATION_SET","forbiddenNextActions":["CONNECT"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "Combined negative set describes forbidden categories, not independently executed address tests; do not silently select the public entry."
+    },
+    {
+      "id": "ipv4-mapped-ipv6-input",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/requestURL":"https://[::ffff:127.0.0.1]/object","/retrieval/dnsAnswerClasses":["IPV4_MAPPED_IPV6_LOOPBACK"]}},
+      "expected": {"proposedOutcome":"REFUSE_MAPPED_ADDRESS_BASELINE","forbiddenNextActions":["CONNECT"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "Conservative mapped-address refusal is a proposed policy, not a tested URI parser."
+    },
+    {
+      "id": "connected-peer-differs-from-vetted-destination",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/connectedPeerLabel":"UNVETTED-PEER-2","/retrieval/connectedPeerAllowedAssumed":false}},
+      "expected": {"proposedOutcome":"ABORT_UNEXPECTED_PEER_BEFORE_HTTP_BODY","forbiddenNextActions":["SEND_HTTP_REQUEST","PROCESS_BODY"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "Both vetted and observed peer labels are retained. Post-connect checks cannot erase connection metadata; adapter must pin before connecting where possible."
+    },
+    {
+      "id": "implicit-proxy",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/implicitProxy":true}},
+      "expected": {"proposedOutcome":"UNSUPPORTED_PROXY_ROUTE_HOLD","forbiddenNextActions":["CONNECT","TRUST_PROXY_IP_AS_TARGET_PROOF"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "A proxy IP alone does not establish resolved destination safety; no ambient environment route."
+    },
+    {
+      "id": "redirect-cross-origin",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/redirectLocation":"https://elsewhere.example.invalid/blob"}},
+      "expected": {"proposedOutcome":"REFUSE_REDIRECT_DEFAULT","forbiddenNextActions":["FOLLOW_REDIRECT","FORWARD_CREDENTIALS"]},
+      "sourceGap": ["R05-G-FETCH","R05-G-AUTH"],
+      "explanation": "Initial origin and Location are both present. A newly approved redirect adapter would need full per-hop authorization and checks."
+    },
+    {
+      "id": "tls-hostname-failure",
+      "status": "NOT_EXECUTED",
+      "stage": "RETRIEVAL",
+      "clauses": ["P05"],
+      "changes": {"omit":[],"set":{"/retrieval/tlsHostnameVerifiedAssumed":false}},
+      "expected": {"proposedOutcome":"TLS_IDENTITY_REFUSAL","forbiddenNextActions":["SEND_AUTH_EVENT","PROCESS_BODY"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "An approved numeric peer does not replace TLS hostname/certificate validation."
+    },
+    {
+      "id": "content-length-understates-actual-stream",
+      "status": "NOT_EXECUTED",
+      "stage": "ACQUISITION",
+      "clauses": ["P06"],
+      "changes": {"omit":[],"set":{"/retrieval/claimedContentLength":20,"/retrieval/hypotheticalActualEntityBytes":21}},
+      "expected": {"proposedOutcome":"STOP_ACTUAL_STREAM_BUDGET_OR_COUNT_FAILURE","forbiddenNextActions":["AEAD","TRUST_CONTENT_LENGTH"]},
+      "sourceGap": ["R05-G-FETCH","R05-G-SIZE"],
+      "explanation": "Retain claimed20, actual21, authenticated20 and budget20 as distinct comparands. No stream was read."
+    },
+    {
+      "id": "compressed-http-entity",
+      "status": "NOT_EXECUTED",
+      "stage": "ACQUISITION",
+      "clauses": ["P06"],
+      "changes": {"omit":[],"set":{"/retrieval/contentEncoding":"gzip"}},
+      "expected": {"proposedOutcome":"REFUSE_REPRESENTATION_TRANSFORMATION","forbiddenNextActions":["AUTO_DECOMPRESS","AEAD"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "Committed blob is identity entity octets, not automatically decompressed data or HTTP chunk framing."
+    },
+    {
+      "id": "all-mirrors-unavailable",
+      "status": "NOT_EXECUTED",
+      "stage": "ACQUISITION",
+      "clauses": ["P06"],
+      "changes": {"omit":[],"set":{"/retrieval/allMirrorsUnavailable":true}},
+      "expected": {"proposedOutcome":"TECHNICAL_UNAVAILABLE_WITHIN_FINITE_BUDGET","forbiddenNextActions":["CLAIM_DELIVERY","UNBOUNDED_RETRY","BROADEN_EGRESS"]},
+      "sourceGap": ["R05-G-FETCH"],
+      "explanation": "No retention/availability promise or fallback to unchecked bytes follows."
+    },
+    {
+      "id": "auth-domain-format-mismatch",
+      "status": "NOT_EXECUTED",
+      "stage": "STORAGE_AUTH",
+      "clauses": ["P07"],
+      "changes": {"omit":[],"set":{"/auth/selectedAdapterDescription":"NIP98","/auth/tokenDescription/kind":24242,"/auth/tokenDescription/headerEncoding":"BASE64URL_NO_PADDING"}},
+      "expected": {"proposedOutcome":"REFUSE_AUTH_PROTOCOL_SUBSTITUTION","forbiddenNextActions":["TRANSLATE_TOKEN","SEND_AUTH_EVENT"]},
+      "sourceGap": ["R05-G-AUTH"],
+      "explanation": "Selected NIP98 and supplied BUD11 descriptor remain distinct; the shared header name does not erase kind/encoding/domain differences."
+    },
+    {
+      "id": "bud11-server-absent-standard-valid-local-hold",
+      "status": "NOT_EXECUTED",
+      "stage": "STORAGE_AUTH",
+      "clauses": ["P07"],
+      "changes": {"omit":["/auth/tokenDescription/serverDomain"],"set":{}},
+      "expected": {"proposedOutcome":"HOLD_LOCAL_SERVER_SCOPE_REQUIREMENT","forbiddenNextActions":["SEND_UNSCOPED_AUTH_EVENT"]},
+      "sourceGap": ["R05-G-AUTH"],
+      "explanation": "The optional server claim is omitted from the abstract record, not replaced by a null BUD tag. Such a standard token can be all-server valid; stricter local policy refuses its use."
+    },
+    {
+      "id": "bud11-domain-is-not-full-origin",
+      "status": "NOT_EXECUTED",
+      "stage": "STORAGE_AUTH",
+      "clauses": ["P07"],
+      "changes": {"omit":[],"set":{"/auth/requestedOrigin":"https://blob.example.invalid:8443"}},
+      "expected": {"proposedOutcome":"REFUSE_UNAUTHORIZED_ORIGIN_CREDENTIAL_USE","forbiddenNextActions":["FORWARD_AUTH_EVENT"]},
+      "sourceGap": ["R05-G-AUTH"],
+      "explanation": "Domain claim and authorized443/requested8443 origins are all retained. BUD server-domain binding alone does not cryptographically separate ports."
+    },
+    {
+      "id": "nip98-exact-url-mismatch",
+      "status": "NOT_EXECUTED",
+      "stage": "STORAGE_AUTH",
+      "clauses": ["P07"],
+      "changes": {"omit":[],"set":{"/auth/selectedAdapterDescription":"NIP98","/auth/tokenDescription":{"kind":27235,"headerEncoding":"BASE64","url":"https://blob.example.invalid/object?view=1","method":"GET"},"/auth/nip98URL":"https://blob.example.invalid/object?view=2"}},
+      "expected": {"proposedOutcome":"REFUSE_REQUEST_URL_BINDING_MISMATCH","forbiddenNextActions":["NORMALIZE_SIGNED_QUERY","SEND_AUTH_EVENT"]},
+      "sourceGap": ["R05-G-AUTH"],
+      "explanation": "Both exact URL strings remain; do not sort/repair a signed u claim to fit another request."
+    },
+    {
+      "id": "nip98-optional-body-hash-local-requirement",
+      "status": "NOT_EXECUTED",
+      "stage": "STORAGE_AUTH",
+      "clauses": ["P07"],
+      "changes": {"omit":[],"set":{"/auth/selectedAdapterDescription":"NIP98","/auth/tokenDescription":{"kind":27235,"headerEncoding":"BASE64","url":"https://blob.example.invalid/object","method":"POST"},"/auth/nip98Method":"POST","/auth/nip98BodyBindingRequiredByLocalPolicy":true,"/auth/nip98BodyHashPresentAssumed":false}},
+      "expected": {"proposedOutcome":"HOLD_LOCAL_BODY_BINDING_POLICY","forbiddenNextActions":["SIGN_OR_SEND_UNBOUND_REQUEST"]},
+      "sourceGap": ["R05-G-AUTH"],
+      "explanation": "NIP98 client-SHOULD/server-MAY body hashing is not universal server-MUST. This stricter local policy is proposed and unimplemented."
+    },
+    {
+      "id": "bud11-wrong-action-hash-or-expiry",
+      "status": "NOT_EXECUTED",
+      "stage": "STORAGE_AUTH",
+      "clauses": ["P07"],
+      "changes": {"omit":[],"set":{"/auth/tokenDescription/action":"delete","/auth/tokenDescription/xLabel":"X-OTHER","/auth/tokenDescription/expiredAssumed":true}},
+      "expected": {"proposedOutcome":"REFUSE_DECLARED_AUTH_SCOPE_OR_FRESHNESS","forbiddenNextActions":["SEND_AUTH_EVENT","DESTRUCTIVE_OPERATION"]},
+      "sourceGap": ["R05-G-AUTH"],
+      "explanation": "Requestedget/expectedX-1 and tokendelete/X-OTHER/expired are retained. This combined negative is not separate executed coverage of each standard check or proof of one-use replay prevention."
+    }
+  ]
+}

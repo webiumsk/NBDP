@@ -1,0 +1,1102 @@
+{
+  "descriptionSchemaVersion": 1,
+  "status": "NOT_EXECUTED",
+  "documentPurpose": "Descriptive combined delivery/manual-review conformance input only; not executable classifier, model, vectors, adapter results or experiment evidence.",
+  "idNamespace": "IC is local to these descriptions; no canonical E/Q IDs, wire statuses or pooled coverage count are allocated.",
+  "scenarioMaterial": "All angle-bracket tokens, P/Q/R/H/X/Y, bytes, identities, times and graph facts are symbolic hypothetical facts. No scenario contains valid keys, computed commitments, signatures or ciphertext. sourcePins hash documentation bytes only.",
+  "plannedDescriptionCount": 20,
+  "executedDescriptionCount": 0,
+  "actualResults": null,
+  "sourcePins": [
+    {
+      "name": "wire",
+      "path": "docs/requirements/invoice-delivery-wire-proposal.md",
+      "bytes": 23819,
+      "sha256": "6280d27c3def7c06994d9591aaacb6777300041c79ed262264bec3e93980dfd2"
+    },
+    {
+      "name": "contract",
+      "path": "docs/requirements/invoice-delivery-contract.md",
+      "bytes": 21751,
+      "sha256": "50e8fb505035bfdfb3c68c62013c066ce785465e643b71d18ae07614ae02485f"
+    },
+    {
+      "name": "approval",
+      "path": "docs/requirements/invoice-approval-proposal.md",
+      "bytes": 16239,
+      "sha256": "64c78f8bc1bca3c478b0ec3685140178da625104fd3c0085efe77fadc5df158d"
+    }
+  ],
+  "sourceClauseReferences": {
+    "W1": "wire#1-explicit-bootstrap-strict-encoding-and-local-identity",
+    "W2": "wire#2-closed-kind14-delivery-and-receipt-schemas",
+    "W3": "wire#3-whole-original-bytes-kind15-and-exact-parent-correlation",
+    "W4": "wire#4-persistence-immutability-and-finite-local-policy",
+    "W6": "wire#6-concrete-acceptance-matrix--not_executed",
+    "Dsender": "contract#sender-durable-intent-routes-and-retry",
+    "Dreceive": "contract#receiver-staged-verification-and-local-durable-receive",
+    "Dcommit": "contract#proposed-local-atomicity-and-crash-recovery-contract",
+    "Dreceipt": "contract#technical-receipt-and-sender-admission",
+    "Dparallel": "contract#parallel-devices-and-explicit-limits",
+    "Amanual": "approval#orthogonal-local-views-and-manual-prerequisites",
+    "Aschema": "approval#separate-exact-draft-decision-message",
+    "Apermission": "approval#local-permission-versus-remote-assertion",
+    "Aheads": "approval#bounded-causal-heads-and-conflict-handling",
+    "Acommit": "approval#durable-manual-intent-signing-and-recovery"
+  },
+  "viewpointDefinitions": {
+    "localA": "A observes its own sender outbox, release attempts and admission of remote assertions. Remote B storage is never A-local byte evidence.",
+    "localB": "B observes its own qualified receive/review/audit and persistence domain. A positive claim is conditional on the explicitly stated local prerequisites.",
+    "remoteA_issuerReported": "A retains authenticated B endpoint reports for the exact subject. This supplies no independent employee/company/action authority.",
+    "remoteA_actionQualified": "Conditional A business projection only after explicit reviewed authority/history/policy evidence qualifies the graph. Direct transport keys alone never enable this viewpoint."
+  },
+  "hypothesisDefinitions": {
+    "H-DIRECT": "Hypothetically locally enabled exact delivery/review drafts, pinned actual A/B keys and exact context, qualified incoming/archive roles and local selector precedence. No alias or third-device delegation is inferred. All positive messages independently meet applicable authentication and strict schema bounds unless a case names the defect.",
+    "H-STORAGE": "Hypothetically qualified immutable blob barrier plus one named transaction/recovery domain for exact references, scoped comparisons, private audit/outbox where applicable, stable identities, anchors and counters. This is not an implemented durability claim or cross-database atomicity.",
+    "H-NETWORK": "Hypothetically separately authorized bounded R05 acquisition and local relay routes; matching URLs alone confer no request authority. No request is made by this corpus.",
+    "H-REVIEW": "Hypothetically explicit local reviewer principal, subject/action scope and current policy/evidence revision; review and resolution permissions are separately qualified and rechecked at commit/release. Human confirmation binds exact version and heads.",
+    "H-OBSERVER": "Hypothetically explicit independently reviewed authority/admin/grant/revocation/freshness/history policy and evidence qualify each node and complete ancestry under identical subject/action/bounds rules. It is not supplied by transport authentication, a role label, or this document."
+  },
+  "dependencyDefinitions": {
+    "G-PROFILE": "Exact provisional schemas, original/representation mapping and reviewed standard-library integrations must be implemented and source-bound independently; no wire/normative adoption follows here.",
+    "G-STORAGE": "Concrete blob barriers, transaction/CAS domain, serialization and crash evidence are missing.",
+    "G-NETWORK": "Qualified R05 origin/address/TLS/auth adapter and bounded relay/acquisition evidence are missing; no network is authorized.",
+    "G-AUTHORITY": "Exact R07 authority/admin/grant/revocation/freshness and independent-device mapping are open; symbolic positive assumptions are not actual grants.",
+    "G-UI": "Exact displayed-original/choice/heads/policy confirmation, safe rendering and CAS adapter evidence are missing.",
+    "G-SIGNER": "Selected signer consent, exact returned-event equality and current release-permission evidence are missing.",
+    "G-RESTORE": "Concrete backup/restore/prune/clock/anchor/recovery completeness evidence is missing.",
+    "G-LIMITS": "Suggested local quotas/budgets do not establish E04 resource safety or retention guarantees.",
+    "G-RUNTIME": "No execution release, implementation, valid fixtures or results exist for this corpus. Canonical E02 PARTIAL; E04/E06 and E08/E09/E12 prerequisites remain unchanged."
+  },
+  "caseInterpretation": "Read each branch independently; ordered steps are conceptual schedules, API names are descriptive interface references only. Expected observations are literal proposed statements for later independent review, not evaluated outcomes or wire error codes. Shared hypotheses apply only when explicitly named in that case; named fault facts override the relevant positive hypothesis.",
+  "cases": [
+    {
+      "id": "IC-01",
+      "title": "Complete opaque invoice and separate credit-note delivery",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localA",
+        "localB",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "Dreceive",
+        "Amanual"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Two separate hypothetical originals <INVOICE_BYTES> and <CREDIT_NOTE_BYTES> contain opaque IBAN and ordinary contacts. Each has its own <D>, <F>, full <SUBJECT>, scoped operation and document revision. None is a valid vector.",
+        "No receive commit or review decision is initially retained."
+      ],
+      "qualificationHypotheses": [
+        "Apply H-DIRECT, H-STORAGE and H-NETWORK independently to each subject; both inbox routes required by selected policy are ready. No reviewer permission is needed for technical receive."
+      ],
+      "orderedConceptualSteps": [
+        "snapshotOriginal and prepareDelivery conceptually freeze each original and D/F pair, including saved ciphertext, before publication.",
+        "Independently qualify D and F, authorize bounded acquisition, verify the complete immutable encrypted and original snapshots, then commitReceived.",
+        "B later releases its same saved technical receipt; A compares its issuer, entire subject, stage and configured domain policy."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Exact original octets, including IBAN/contacts, are durably retained for each distinct subject.",
+            "Technical receive is committed; business review remains pending."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "An admitted receipt is B’s authenticated verified-durable assertion about this exact subject and B’s declared local domain. It is not A-local byte verification or all-device storage."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Redact or transform the original.",
+        "Parse bank instructions into payment actions or link the credit note economically to another invoice.",
+        "Approve from successful receipt or infer legal delivery/retention."
+      ],
+      "unresolvedDependencies": [
+        "G-PROFILE",
+        "G-STORAGE",
+        "G-NETWORK",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-02",
+      "title": "Queued intent, relay OK and receipt are distinct evidence",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localA",
+        "localB",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "Dsender",
+        "W4",
+        "Dreceipt"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "A has an immutable original and candidate declaration, but initially no durable sender intent, attempt response or recipient receipt."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT applies. Sender storage is qualified only after its declared commit barrier; relay responses report the observed route only."
+      ],
+      "orderedConceptualSteps": [
+        "prepareDelivery reaches its durable outbox commit; inspect the queued evidence before any release.",
+        "releaseAttempt and recordAttempt conceptually record peer relay OK, with archive refusal as a separate branch; B remains offline.",
+        "Later, consider a separate admitted B receipt for the exact subject."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localA",
+          "observations": [
+            "Before commit there is no accepted queued send. After commit there is durable queued intent.",
+            "Peer relay OK is publication evidence for that route; archive refusal remains partial publication evidence. Recipient outcome remains unknown without an admitted receipt."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "Only the separately admitted receipt supplies B-reported complete-stage evidence; it does not rewrite relay observations."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Label relay OK as recipient receipt or business approval.",
+        "Hide archive refusal or silently drop a required route."
+      ],
+      "unresolvedDependencies": [
+        "G-STORAGE",
+        "G-NETWORK",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-03",
+      "title": "Offline, lost receipt, duplicate retries and archive copies",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localA",
+        "localB",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "W3",
+        "W4",
+        "Dsender",
+        "Dreceipt",
+        "Dparallel",
+        "Acommit"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "A retains exact D/F/ciphertext and its durable send anchor, consumed attempt slots and cumulative approved origins. B can later retain one receive record and one saved receipt intent."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT and H-STORAGE apply within each named local domain only. Required nonce/descriptor/history uncertainty is absent for the positive branch, present for the hold branch."
+      ],
+      "orderedConceptualSteps": [
+        "Keep B offline, lose a relay response, and later lose B’s receipt response. Recover the same durable outbox.",
+        "Deliver exact duplicates and fresh outer wraps concurrently with sender archive copies, preserving incoming/archive roles.",
+        "Resume only finite saved-stream slots; then consider exhausted slots, a third cumulative origin and uncertain clock/nonce/history branches."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Exact duplicates share one local receive admission and saved receipt identity. Eligible original duplicates may only schedule bounded retransmission of that same receipt.",
+            "An archive copy remains archive provenance and does not trigger an incoming acquisition, review or receipt."
+          ]
+        },
+        {
+          "viewpoint": "localA",
+          "observations": [
+            "Retries preserve D/F six unsigned fields and exact ciphertext/descriptor without encryption or new operation IDs.",
+            "Missing receipt remains unknown. Exhausted budget, unsupported routing or uncertain saved binding/clock/history holds further attempts; no automatic budget renewal."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Claim global exactly-once across disconnected databases.",
+        "Reset slots/origin counters on restart or route change, create hidden reconnect/AUTH loops or re-encrypt retries.",
+        "Treat silence as rejection or manufacture a new human decision from a duplicate."
+      ],
+      "unresolvedDependencies": [
+        "G-STORAGE",
+        "G-NETWORK",
+        "G-RESTORE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-04",
+      "title": "Missing or corrupt representation never becomes whole-byte receipt",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB"
+      ],
+      "sourceClauses": [
+        "W3",
+        "W4",
+        "Dreceive",
+        "Dcommit"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Qualified D/F bindings exist, but no receive commit. Separate symbolic branches are unavailable body, wrong encrypted count, wrong x, AEAD failure, wrong original count, wrong ox and post-check substitution."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT and H-NETWORK apply; each branch varies only its stated failure. A positive comparator retains the exact same immutable snapshot through commit."
+      ],
+      "orderedConceptualSteps": [
+        "Authorize acquisition only after full D/F qualification. Inspect each failure at its earliest applicable boundary.",
+        "For the substitution branch, replace a mutable path after verification but before commitReceived; the adapter must expose that it no longer names the verified snapshot."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Unavailable bytes remain pending/unavailable evidence. Incorrect count/hash or AEAD is a verification failure at that boundary, not verified original storage.",
+            "No branch admits a complete original or releases a verified-durable receipt. Blob metadata or a cached verification flag cannot satisfy the immutable commit boundary."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Expose tentative plaintext, try another tuple/key, transform bytes, use an old PASS flag or mark a complete receipt.",
+        "Use a different snapshot for original-hash verification and durable use."
+      ],
+      "unresolvedDependencies": [
+        "G-PROFILE",
+        "G-STORAGE",
+        "G-NETWORK",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-05",
+      "title": "Orphan F, wrong parent and second qualifying F identity",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "localA"
+      ],
+      "sourceClauses": [
+        "W2",
+        "W3",
+        "Dreceive",
+        "Dreceipt"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Three independent branches: <F> arrives before <D>; authenticated F has wrong e-parent/marker/descriptor; a distinct qualifying <F2> appears for the retained <D> after <F1>."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT applies; both F1 and F2 are individually authenticated in the second-F branch. A references only its own frozen canonical F."
+      ],
+      "orderedConceptualSteps": [
+        "Observe bounded orphan metadata before D, without inferred context.",
+        "After D becomes available, require exact parent, author, recipient and every descriptor/tag binding.",
+        "Introduce F2 with a distinct canonical rumor identity, even if its blob descriptor is equal; preserve any earlier receipt as evidence of its own snapshot."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Orphan metadata alone does not authorize fetch, context assertion or receipt. Wrong-parent/binding input does not qualify.",
+            "A distinct qualifying F identity creates ambiguity/conflict; it is not silently a mirror or first-arrival winner. No positive completion for the disputed new attribution is manufactured."
+          ]
+        },
+        {
+          "viewpoint": "localA",
+          "observations": [
+            "A completion claim names only the saved canonical F and full original subject. An earlier accepted claim does not certify an unseen future F2 or erase later conflict."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Fetch both files, choose first F, change URL/subject in place or apply an old receipt to F2.",
+        "Infer context from URL, e string or caller metadata."
+      ],
+      "unresolvedDependencies": [
+        "G-PROFILE",
+        "G-STORAGE",
+        "G-NETWORK",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-06",
+      "title": "Receipt issuer, whole subject and explicit domain policy",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localA",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "W1",
+        "W2",
+        "W4",
+        "Dreceipt",
+        "Apermission"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "A retains full original outbox subject and canonical D/F IDs. Symbolic branches vary actual receipt issuer, original A-to-B direction, D field, F ID, stage, claim identity or local expectedReceiptDomain presence/value."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT applies; expectedReceiptDomain absent, equal, unequal and malformed-present are separate branches. No organization/device mapping beyond the direct pinned endpoint is assumed."
+      ],
+      "orderedConceptualSteps": [
+        "First inspect malformed local expected-domain input before receipt parsing.",
+        "Compare actual issuer, complete nested delivery, both rumor IDs, profile/context/stage and domain against saved evidence.",
+        "Compare absent expectation with equal expectation, mismatch, foreign issuer using the same domain string, and changed claim under the same assertion identity."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localA",
+          "observations": [
+            "Malformed supplied local domain refuses before receipt parsing. Wrong issuer/subject/stage/context or a configured domain mismatch cannot mark this subject complete. Changed same-identity claim is conflict."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "With no local expected domain, a correctly bound receipt is only B’s assertion about its declared domain. Equal expectation qualifies that requested domain, without proving hardware, honesty or all-device durability.",
+            "The same domain string under another issuer is not B’s persistence domain."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Match a bare operation/hash or reverse the original pair to match reply routing.",
+        "Downgrade configured mismatch to success, replace pins or infer third-device/employee authority from keys."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-PROFILE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-07",
+      "title": "Sender crash before durable intent and uncertain released attempt",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localA"
+      ],
+      "sourceClauses": [
+        "Dsender",
+        "W3",
+        "W4"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Original and encrypted staging bytes may exist privately, but the initial sender-intent transaction is uncommitted. Separate later branch has a proven committed intent."
+      ],
+      "qualificationHypotheses": [
+        "H-STORAGE applies; the fault scheduler distinguishes precommit, durable commit and post-release response recording without assuming network/database atomicity."
+      ],
+      "orderedConceptualSteps": [
+        "Crash prepareDelivery immediately before durable intent commit; recoverLocal inspects retained staging and committed records.",
+        "In the committed branch, crash after releaseAttempt but before recordAttempt and recover without renewing the durable attempt budget."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localA",
+          "observations": [
+            "Precommit staging does not become accepted queued intent; no signer/network release preceded durable commit.",
+            "Post-release response loss is an uncertain attempt for the same operation; recovery preserves immutable intent, consumed slots and provenance."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Publish before intent, infer intent from orphan blobs, roll back an external send or mint a new logical operation to hide uncertainty."
+      ],
+      "unresolvedDependencies": [
+        "G-STORAGE",
+        "G-RESTORE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-08",
+      "title": "Receiver blob staging and transaction precommit crash",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB"
+      ],
+      "sourceClauses": [
+        "Dreceive",
+        "Dcommit",
+        "W4"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Qualified declarations and privately staged verified bytes exist; the transaction for immutable reference, full subject, dedup/conflict record and receipt intent has not committed."
+      ],
+      "qualificationHypotheses": [
+        "H-STORAGE explicitly includes a qualified blob durability barrier before the metadata transaction; staged and committed are distinct facts."
+      ],
+      "orderedConceptualSteps": [
+        "Crash before blob durability, after durable blob staging, and immediately before commitReceived transaction commit as distinct schedules.",
+        "recoverLocal inspects immutable handles, transaction outcome and bounded orphan cleanup without inventing receive metadata."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "None of the precommit schedules establishes durable receive or releases a positive receipt.",
+            "A durable orphan blob can remain or be removed under reviewed recovery policy; it alone does not prove a committed dedup/receipt intent."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Treat an outbox row or successful file write as the full durable-receive transaction.",
+        "Invent a receipt from incomplete recovery or silently merge separate stores into one atomic domain."
+      ],
+      "unresolvedDependencies": [
+        "G-STORAGE",
+        "G-RESTORE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-09",
+      "title": "Receive commit before acknowledgement publication",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "Dcommit",
+        "Dreceipt",
+        "W4"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "B has a proven receive transaction committing verified immutable original, full subject, unique comparison record and one saved technical-receipt intent with stable ID/domain."
+      ],
+      "qualificationHypotheses": [
+        "H-STORAGE applies; positive recovery proves the original/reference/transaction relationship. An uncertainty branch cannot prove it. B’s current receipt release permission remains required."
+      ],
+      "orderedConceptualSteps": [
+        "Crash after commitReceived but before signing/publication, then replay the same valid original.",
+        "Recover saved claim and byte reference; later release the same receipt using the receive-commit retry anchor.",
+        "In the uncertainty branch, remove reliable recovery evidence and inspect the hold."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Positive recovery retains one original and same saved receipt identity/claim; signing failure or lost send does not undo local receive.",
+            "Uncertain bytes/metadata/history relationship holds a new complete assertion pending reconciliation."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "Before receipt admission A still has unknown recipient outcome, even though B’s local commit may already exist."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Allocate another receipt ID, re-admit duplicate original or assert present/all-device storage from a historical saved receipt."
+      ],
+      "unresolvedDependencies": [
+        "G-STORAGE",
+        "G-AUTHORITY",
+        "G-RESTORE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-10",
+      "title": "Default pending and locally authorized explicit manual review",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "remoteA_issuerReported",
+        "remoteA_actionQualified"
+      ],
+      "sourceClauses": [
+        "Amanual",
+        "Apermission",
+        "Acommit",
+        "Aschema"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "B has a verified durable exact original. Technical receipt may be pending or already admitted by A; no manual decision exists. Branches contain explicit approve, explicit reject with private bounded reason or no choice."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT and H-STORAGE apply. H-REVIEW applies only to the positive manual branch. A separate remote action-qualified branch additionally requires H-OBSERVER; default remote A has only endpoint assertion evidence."
+      ],
+      "orderedConceptualSteps": [
+        "Inspect pending review after download, successful validation, receipt and receipt retry.",
+        "openReview shows exact subject. A qualified reviewer explicitly chooses approve or reject; commitReview rechecks and durably freezes that exact choice.",
+        "Compare an unqualified cached role/copied-key/session-only attempt; ordinary review permission is not resolver permission."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "With no explicit applicable manual decision, business view remains pending regardless of technical success.",
+            "A qualified explicit ordinary review with empty parents yields its chosen approved or rejected local business view; unqualified role/session-only input cannot do so."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "A may retain B reports approved/rejected for the exact subject, without employee/company proof."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_actionQualified",
+          "observations": [
+            "An action-qualified view is conditional on separately explicit H-OBSERVER evidence, not a transport signature."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Auto-approve from authentication/receipt/download or treat reject as cancellation, payment, refund, posting or legal notice.",
+        "Resolve nonempty parents with ordinary review permission alone."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-STORAGE",
+        "G-UI",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-11",
+      "title": "Version, heads, authority and signer substitution invalidate intent",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB"
+      ],
+      "sourceClauses": [
+        "Amanual",
+        "Apermission",
+        "Aheads",
+        "Acommit"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "openReview has displayed exact <SUBJECT>, current head set and local authority/policy revision; no durable decision yet. Separate branches change subject/version, heads, known revocation or signing return."
+      ],
+      "qualificationHypotheses": [
+        "H-REVIEW and H-STORAGE apply initially. CAS evidence must serialize subject, head and permission snapshots or provide reviewed equivalent recovery. No stale-authority duration is assumed."
+      ],
+      "orderedConceptualSteps": [
+        "Pause after explicit confirmation; change displayed subject/version or relevant heads before commitReview. The transaction compares the frozen pre-click subject, policy, authority, session and qualified-head versions.",
+        "Separately revoke/alter required local review permission before commit, and compare an ordinary reviewer attempting a resolution.",
+        "For a proven committed intent, use its postcommit release read-set, accounting for its own node insertion. prepareSigning, acceptSignedReturn and releaseAttempt inspect external changes, returned author/ID/embedded-field substitution and current release permission; do not rerun parent equality against heads after inserting the decision itself."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Changed subject/head/permission snapshots invalidate confirmation; require a fresh explicit review rather than transferring the click.",
+            "Known revoked or insufficient permissions hold admission/release. A substituted signing return holds publication despite any opaque signer success flag.",
+            "Emitter resolution must cover all then-known heads at confirmation/commit; an omitted known head prevents local release.",
+            "The decision’s own committed node insertion does not invalidate its release. External read-set changes hold/reconfirm without rewriting the frozen claim."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Rewrite parents/subject after confirmation, retry a click on new content or equate signer/session access with invoice-review authority."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-STORAGE",
+        "G-UI",
+        "G-SIGNER",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-12",
+      "title": "Durable decision commit, later manual notification and own retry anchor",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "Acommit",
+        "W4"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "B received the original at symbolic <RECEIVE_COMMIT_TIME>; much later the human makes a decision at <REVIEW_COMMIT_TIME>. The saved receive receipt and review notification are different immutable outbox streams."
+      ],
+      "qualificationHypotheses": [
+        "H-REVIEW and H-STORAGE apply; reviewer identity/private audit are local only. commitReview atomically commits intent, audit, canonical message and outbox, and returns a postcommit release read-set accounting for its own node insertion. The later review outbox uses its own durable manual-commit retry anchor; this is proposed local adapter policy, not a new wire field."
+      ],
+      "orderedConceptualSteps": [
+        "Crash before commitReview; separately crash after its immutable decision/audit/outbox commit but before prepareSigning or send.",
+        "recoverLocal resumes the same saved decision ID, rumor, parents and private audit; later releaseAttempt uses the decision-intent commit as that notification’s own anchor.",
+        "Observe a late manual commit after delivery/receipt retry slots have elapsed."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Precommit crash creates no decision. Postcommit recovery preserves the same explicit human choice and identity without another manual action or rewritten parents.",
+            "The later review notification has its own durable intent/consumed-slot accounting anchored at its later manual commit; it is neither silently expired by the original delivery anchor nor an automatic reset of any existing stream.",
+            "Missing/uncertain audit, signing result or retry history holds reconciliation."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "A later received review notification is one saved endpoint assertion; retries do not become another human decision."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Sign/send before decision commit, regenerate intent on restore, renew exhausted budget automatically or leak human identity/reason into public metadata."
+      ],
+      "unresolvedDependencies": [
+        "G-STORAGE",
+        "G-RESTORE",
+        "G-UI",
+        "G-SIGNER",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-13",
+      "title": "Business decision arrives before technical receipt",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localA",
+        "remoteA_issuerReported",
+        "remoteA_actionQualified"
+      ],
+      "sourceClauses": [
+        "Amanual",
+        "Apermission",
+        "Acommit",
+        "Dreceipt"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "A retains its full delivery outbox subject; no technical receipt has been admitted. B hypothetically committed receive and manual review, but its saved technical receipt is delayed."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT applies. Endpoint report admission and H-OBSERVER action qualification are distinct branches. Neither supplies a technical-receipt message by implication."
+      ],
+      "orderedConceptualSteps": [
+        "Deliver B’s correctly subject-bound decision notification before the saved technical receipt.",
+        "Inspect A’s separate technical evidence and business assertion/projection; then deliver the valid technical receipt separately."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localA",
+          "observations": [
+            "Technical receipt remains absent/recipient outcome unknown until an actual matching technical receipt is separately admitted. A decision is not substituted for it."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "B’s business assertion may be retained with its exact subject and provenance independently of technical-receipt arrival."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_actionQualified",
+          "observations": [
+            "Any qualified business projection additionally needs H-OBSERVER; it still cannot synthesize technical-receipt evidence."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Infer receipt or present availability from approve/reject, or require receipt publication success before B may manually review its locally committed original."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-14",
+      "title": "Correction, revision and representation changes inherit no approval",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "W2",
+        "W3",
+        "Dreceive",
+        "Aschema",
+        "Amanual"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "An old exact subject has a retained decision. Separate proposed subjects change operation ID, document revision, D/F identity, original count/commitment or representation. An independent credit note is not an economic graph edge."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT applies; new subjects require fresh full verification and H-REVIEW for any decision. Matching printed number, filename, amount or digest is not subject equality."
+      ],
+      "orderedConceptualSteps": [
+        "Introduce each changed subject separately and compare against the entire retained old subject.",
+        "Also introduce a changed authenticated declaration under the same scoped operation identity; preserve both comparands.",
+        "Open a new exact-original review only after its own qualified receive; inspect old history separately."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "A newly admitted distinct subject starts pending; no approval or privilege inherits from revision, operation or copied metadata.",
+            "Changed same-identity declaration is conflict, not an automatic latest revision. Old decision remains evidence only about its old full subject."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "A report about the old subject does not approve a corrected invoice or independent credit note."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Choose highest revision/timestamp, overwrite old comparands, infer refund/cancellation or transfer grants/approval to new bytes."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-PROFILE",
+        "G-STORAGE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-15",
+      "title": "P approval, R resolver rejection and H independent approval in both orders",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "remoteA_actionQualified",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "Apermission",
+        "Aheads",
+        "Acommit"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Symbolic P is approve with empty parents; R is reject with parents exactly [<P_RUMOR>]; H is independent approve with empty parents. P/R/H have the same full subject/action. No symbol is an actual ID or signed message."
+      ],
+      "qualificationHypotheses": [
+        "H-REVIEW, H-OBSERVER and identical complete authority/history/policy evidence qualify P and H review permissions and R’s separate resolution permission. R’s emitter confirmed when P alone was known; H was not known at that commit. Nodes/ancestry remain within all bounds."
+      ],
+      "orderedConceptualSteps": [
+        "Compare conceptual arrival orders P then R then H, and P then H then R, without changing any node/evidence/policy.",
+        "At each observer, qualify R by exact subject/action, complete qualified P ancestry, resolver permission and bounds; do not compare its parents to arrival-time observer heads.",
+        "Derive final maximal eligible heads from the complete same graph."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Both orders retain eligible R and independent H as maximal heads and show conflict. R supersedes referenced P only; H remains.",
+            "R is not disqualified in the second order because H was already observed there. Emitter all-known-head confirmation remains a separate obligation."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_actionQualified",
+          "observations": [
+            "With the identical H-OBSERVER evidence, both orders also yield maximal heads R,H and conflict; no arrival-order qualification difference."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "Without that authority evidence, A retains B-reported endpoint assertions only; transport authentication cannot produce an action-qualified conflict/approval claim."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Make observer eligibility depend on equality to current/arrival-time heads.",
+        "Choose timestamp, lexical ID, revision or first-arrival winner, or assert globally complete hidden-head knowledge."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-STORAGE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-16",
+      "title": "Missing parent and late qualification are re-evaluated consistently",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "remoteA_actionQualified",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "Apermission",
+        "Aheads"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Observer retains a structurally scoped resolution R referencing unavailable P; a separate branch retains H whose action qualification evidence is missing. Saved/local and remote nodes are labeled by provenance but not given different eligibility rules."
+      ],
+      "qualificationHypotheses": [
+        "H-OBSERVER applies only when all required authority/history evidence becomes available and qualified. No missing evidence is replaced by a timestamp or key possession."
+      ],
+      "orderedConceptualSteps": [
+        "Observe R before P and retain pending ancestry. Later obtain exactly referenced P plus qualified resolver/reviewer evidence.",
+        "Separately qualify late H with an opposing outcome; recompute saved/local and remote node eligibility under the same updated evidence/policy."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Missing-parent R is pending rather than positively interpreted; it is re-evaluated when its dependency becomes qualified.",
+            "Late eligible opposing H can reopen conflict without retroactively failing R merely for arrival order."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_actionQualified",
+          "observations": [
+            "The same complete graph and evidence yield the same qualified maximal heads across both provenances."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "Until action qualification is available, retain endpoint assertion/pending dependency evidence without promoting it to business authority."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Permanently reject solely for initially missing parent, freeze an early approval, truncate ancestry or trust unqualified remote resolution."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-STORAGE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-17",
+      "title": "Concurrent resolutions preserve both unreferenced heads",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "remoteA_actionQualified"
+      ],
+      "sourceClauses": [
+        "Aheads",
+        "Acommit"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Qualified opposing P,Q are known at both emitters. Two disconnected qualified resolver intents X=approve and Y=reject each reference exactly [<P_RUMOR>,<Q_RUMOR>] in required symbolic sorted order and do not reference each other."
+      ],
+      "qualificationHypotheses": [
+        "H-REVIEW and H-OBSERVER apply, including distinct resolver authorization evidence without assuming wire device delegation. Each emitter’s CAS covers its own then-known heads; no shared database/global atomicity is assumed."
+      ],
+      "orderedConceptualSteps": [
+        "Commit X and Y independently before learning the other decision.",
+        "Observe X/Y in both orders with the same ancestry, policy and authority evidence.",
+        "Consider later manual resolution only if it explicitly covers all then-known heads, has resolver permission and fits bounds."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Both eligible concurrent resolutions remain maximal heads X,Y; opposing outcomes yield conflict in either order. A later observed node does not silently invalidate the other emitter’s committed intent."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_actionQualified",
+          "observations": [
+            "Under identical qualified evidence the same X,Y conflict is derived; further resolution is another explicit authorized manual intent, not automatic conflict repair."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Treat two databases as one CAS domain, let one resolver win by timestamp, synthesize a new resolution or claim a completed independent-device authority grammar."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-STORAGE",
+        "G-UI",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-18",
+      "title": "Known revocation, authority update and stale restore",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "remoteA_actionQualified",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "Apermission",
+        "Aheads",
+        "Acommit",
+        "Dreceipt",
+        "W4"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "An earlier authenticated decision/receipt and audit provenance are retained. A newer known revocation/fork or required-freshness uncertainty affects the authority evidence; an older backup lacks it."
+      ],
+      "qualificationHypotheses": [
+        "H-OBSERVER must include the same explicit authority/history snapshot and policy at each comparison. Exact historical-validity treatment is supplied by that reviewed policy, not invented here. Restore completeness is not presumed."
+      ],
+      "orderedConceptualSteps": [
+        "Present a new/backdated decision and release request under known revoked or uncertain permission.",
+        "Recompute existing saved/local and remote node eligibility consistently when evidence/policy changes.",
+        "Restore stale state and detect incomplete required history/authority evidence before fresh positive admission or budget release."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Affected new admission/release is held; cached roles or backdating cannot bypass known revocation/forks/required freshness.",
+            "Recomputation retains provenance and follows the same explicit policy for saved and remote nodes; earlier effects are not automatically reversed. Incomplete restore stays uncertain."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_actionQualified",
+          "observations": [
+            "Action-qualified projection is recomputed only from nodes eligible under the same explicit current evidence/policy, without freezing old permissions."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "Historical endpoint assertions remain historical evidence; they are not proof of current permission or present availability."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Invent a safe stale-authority window, erase revocation on restore, renew retry budgets or automatically undo/pay/post earlier business effects."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-RESTORE",
+        "G-STORAGE",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-19",
+      "title": "Pruned history, graph bounds and capacity hold positive admission",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localB",
+        "localA",
+        "remoteA_actionQualified"
+      ],
+      "sourceClauses": [
+        "W4",
+        "Aheads",
+        "Dcommit",
+        "Dparallel"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Independent boundary descriptions: 17 parents, 65th node, 9-edge chain, self/cycle/duplicate/foreign parent, pruned comparisons, missing committed bytes, pending/committed/staging quota or exhausted retry slots. Inclusive 16-parent/64-node/8-edge controls remain subject to all other checks."
+      ],
+      "qualificationHypotheses": [
+        "H-STORAGE and H-OBSERVER apply only with complete bounded qualified history. Prototype capacity policy is explicitly selected: 128 pending, 1024 comparison/receipt records, 128 MiB staging/retention; it is not E04 certification."
+      ],
+      "orderedConceptualSteps": [
+        "Inspect graph bounds without truncating parents/heads or inventing missing ancestry; compare the inclusive controls.",
+        "Reach each selected quota before new admission and inspect recovery after comparison/history pruning or original-byte loss.",
+        "Inspect exhausted streams and uncertain anchor/consumption history without automatically allocating a replacement operation."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Graph/dependency violations produce held/refused/uncertain interpretation at the violated boundary, with no truncated positive approval. Inclusive controls require every other qualification.",
+            "Capacity holds new admission before overflow; no automatic pruning evicts replay evidence to manufacture a new operation. Missing committed bytes/history prevents a blind new complete assertion."
+          ]
+        },
+        {
+          "viewpoint": "localA",
+          "observations": [
+            "Historical claims retain their provenance; current storage/history uncertainty and exhausted attempts are separate, not recipient rejection."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_actionQualified",
+          "observations": [
+            "Incomplete ancestry/authority history cannot supply a new positive business projection."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Evict evidence and replay as new, pick a subset of heads, infer global latestness or claim resource/retention guarantees from the suggested numbers."
+      ],
+      "unresolvedDependencies": [
+        "G-AUTHORITY",
+        "G-STORAGE",
+        "G-RESTORE",
+        "G-LIMITS",
+        "G-RUNTIME"
+      ]
+    },
+    {
+      "id": "IC-20",
+      "title": "Strict refusal, private reasons and no response amplification",
+      "status": "NOT_EXECUTED",
+      "viewpoints": [
+        "localA",
+        "localB",
+        "remoteA_issuerReported"
+      ],
+      "sourceClauses": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "Aschema",
+        "Acommit"
+      ],
+      "initialHypotheticalRetainedFacts": [
+        "Separate symbolic inputs describe unknown protocol, unsupported recognized version/type/required feature, extra/missing/null/type field, decoded duplicate key, forbidden numeric token, invalid UTF8/scalar, invalid reason or wrong subject. Other inputs are receipts, review notifications, invalid duplicates and archive copies."
+      ],
+      "qualificationHypotheses": [
+        "H-DIRECT provides explicit local draft configuration; no probing or schema discovery is permitted. Ordinary original bytes remain arbitrary opaque octets; strict text rules apply only to the specified JSON boundaries."
+      ],
+      "orderedConceptualSteps": [
+        "Inspect recognition/strict-boundary behavior before downstream admission. Distinguish foreign non-dispatch from recognized malformed/unsupported refusal.",
+        "Inspect bounded reason text rendered as passive private text, never URL/markup/action instructions.",
+        "Replay unknown/invalid messages, technical receipts and review notifications; inspect any scheduled signing, fetch or publication work."
+      ],
+      "expectedObservations": [
+        {
+          "viewpoint": "localB",
+          "observations": [
+            "Unknown content remains non-dispatching; recognized malformed/unsupported draft content refuses without field repair, fallback or positive receive/review admission.",
+            "No receipt-for-receipt or automatic review/notification/reply follows these messages. Only an eligible duplicate original may schedule finite retransmission of its saved receipt.",
+            "Private reasons, reviewer audit, IBAN/contacts, file keys and subjects are absent from public tags, URLs and telemetry."
+          ]
+        },
+        {
+          "viewpoint": "localA",
+          "observations": [
+            "No inferred technical/business success follows silence or strict refusal; no automatic authorization/fetch/signing is created."
+          ]
+        },
+        {
+          "viewpoint": "remoteA_issuerReported",
+          "observations": [
+            "A retained private endpoint reason is explanation only, not authority, payment instruction or public disclosure permission."
+          ]
+        }
+      ],
+      "forbiddenActions": [
+        "Execute reason markup/instructions, send error probes, auto-negotiate/downgrade, amplify replies or expose confidential fields in public metadata."
+      ],
+      "unresolvedDependencies": [
+        "G-PROFILE",
+        "G-AUTHORITY",
+        "G-NETWORK",
+        "G-LIMITS",
+        "G-RUNTIME"
+      ]
+    }
+  ]
+}

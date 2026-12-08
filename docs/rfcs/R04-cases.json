@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "title": "R04 abstract proposed document/commitment cases",
+  "status": "NOT_EXECUTED",
+  "evidenceClass": "PROPOSED",
+  "targetRfc": "R04-document-commitments.md",
+  "warning": "ABSTRACT DESCRIPTION CORPUS ONLY. NOT WIRE VECTORS, COMPUTED HASHES, KATS OR EXECUTED CRYPTO/REPLAY RESULTS. No new keys, ciphertext or signed objects.",
+  "representation": {
+    "kind": "CONCEPTUAL_COMPARISON_AND_EVIDENCE_HYPOTHESES",
+    "mutations": "Choose a base, deep-copy it, omit the named JSON-pointer paths, then set literal JSON values at the specified pointers. Null is a literal unknown, not deletion. Existing parent objects/array members must exist.",
+    "labels": "OP/RUMOR/DOC/ORIGINAL/BLOB/descriptor strings are opaque symbolic labels, not valid wire IDs/digests/key material. Same label means hypothesized equality only. Do not calculate a digest over this conceptual record or infer new framing.",
+    "prefix": "Assume applicable prior R03 authentication/schema checks only where a case states no unmatched/missing-envelope condition. Abstract mutation does not preserve real hash/signature validity. A missing/unmatched envelope or archive remains unattributed.",
+    "verification": "Each boolean in hypotheses is a proposed future observation supplied hypothetically, never a result computed here. Even positive cases report actualVerificationPerformed=false. Literal octets illustrate byte-domain distinctions only.",
+    "stages": "ASSERTIONS, SCOPE_AND_ROLE, OPERATION_COMPARISON, DOCUMENT_VERSION_COMPARISON, BYTE_CONDITIONS, CORRELATION and MULTIFILE are descriptive review stages, not wire error/state codes.",
+    "authority": "Expected labels do not authorize file fetches, business effects, retention guarantees, semantic equivalence, latest-wins or global exactly-once behavior."
+  },
+  "identities": {
+    "A": {
+      "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "source": "../../experiments/fixtures/generated/E01-positive-rumor.json:pubkey"
+    },
+    "B": {
+      "pubkey": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "source": "../../experiments/fixtures/generated/E01-positive-rumor.json:tags[0][1]"
+    },
+    "C": {
+      "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "source": "../../experiments/e01-envelope/test.mjs:existing public scalar3 identity"
+    }
+  },
+  "sourceReferences": {
+    "rfc": "R04-document-commitments.md",
+    "r03": "R03-encrypted-envelope.md",
+    "correlator": "../../experiments/shared/correlation.mjs",
+    "consumer": "../../experiments/shared/attachment-crypto.mjs",
+    "e02": "../../experiments/results/E02.md",
+    "e05": "../../experiments/results/E05.md",
+    "e06": "../../experiments/results/E06.md"
+  },
+  "bases": {
+    "assertion": {
+      "declaration": {
+        "scope": {
+          "profile": "NBDP/experiment",
+          "version": 1,
+          "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "authenticatedContext": "synthetic"
+        },
+        "operationIdLabel": "OP-1",
+        "envelopeRumorIdLabel": "RUMOR-1",
+        "copyRole": "incoming",
+        "document": {
+          "idLabel": "DOC-1",
+          "revision": 1,
+          "originalDigestLabel": "ORIGINAL-H1",
+          "originalBytes": 4,
+          "media": "application/octet-stream"
+        },
+        "note": "public memo",
+        "orderedManifest": [
+          {
+            "position": 0,
+            "ciphertextDigestLabel": "BLOB-X1",
+            "originalDigestLabel": "ORIGINAL-H1",
+            "encryptedBytes": 20
+          }
+        ]
+      },
+      "actualBytesAvailable": false
+    },
+    "comparison": {
+      "left": {
+        "scope": {
+          "profile": "NBDP/experiment",
+          "version": 1,
+          "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "authenticatedContext": "synthetic"
+        },
+        "operationIdLabel": "OP-1",
+        "envelopeRumorIdLabel": "RUMOR-1",
+        "copyRole": "incoming",
+        "document": {
+          "idLabel": "DOC-1",
+          "revision": 1,
+          "originalDigestLabel": "ORIGINAL-H1",
+          "originalBytes": 4,
+          "media": "application/octet-stream"
+        },
+        "note": "public memo",
+        "orderedManifest": [
+          {
+            "position": 0,
+            "ciphertextDigestLabel": "BLOB-X1",
+            "originalDigestLabel": "ORIGINAL-H1",
+            "encryptedBytes": 20
+          }
+        ]
+      },
+      "right": {
+        "scope": {
+          "profile": "NBDP/experiment",
+          "version": 1,
+          "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "authenticatedContext": "synthetic"
+        },
+        "operationIdLabel": "OP-1",
+        "envelopeRumorIdLabel": "RUMOR-1",
+        "copyRole": "incoming",
+        "document": {
+          "idLabel": "DOC-1",
+          "revision": 1,
+          "originalDigestLabel": "ORIGINAL-H1",
+          "originalBytes": 4,
+          "media": "application/octet-stream"
+        },
+        "note": "public memo",
+        "orderedManifest": [
+          {
+            "position": 0,
+            "ciphertextDigestLabel": "BLOB-X1",
+            "originalDigestLabel": "ORIGINAL-H1",
+            "encryptedBytes": 20
+          }
+        ]
+      }
+    },
+    "verification": {
+      "declaration": {
+        "scope": {
+          "profile": "NBDP/experiment",
+          "version": 1,
+          "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "authenticatedContext": "synthetic"
+        },
+        "operationIdLabel": "OP-1",
+        "envelopeRumorIdLabel": "RUMOR-1",
+        "copyRole": "incoming",
+        "document": {
+          "idLabel": "DOC-1",
+          "revision": 1,
+          "originalDigestLabel": "ORIGINAL-H1",
+          "originalBytes": 4,
+          "media": "application/octet-stream"
+        },
+        "note": "public memo",
+        "orderedManifest": [
+          {
+            "position": 0,
+            "ciphertextDigestLabel": "BLOB-X1",
+            "originalDigestLabel": "ORIGINAL-H1",
+            "encryptedBytes": 20
+          }
+        ]
+      },
+      "fileCandidate": {
+        "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "parentEnvelopeRumorIdLabel": "RUMOR-1",
+        "fileRumorIdLabel": "FILE-RUMOR-1",
+        "ciphertextDigestLabel": "BLOB-X1",
+        "originalDigestLabel": "ORIGINAL-H1",
+        "encryptedBytes": 20,
+        "media": "application/octet-stream",
+        "cryptoDescriptorLabel": "REVIEW_REQUIRED_PROFILE",
+        "keyDescriptorLabel": "OPAQUE-KEY-DESCRIPTOR-1",
+        "nonceDescriptorLabel": "OPAQUE-NONCE-DESCRIPTOR-1",
+        "locator": "https://mirror-one.example.invalid/blob"
+      },
+      "publicOriginalOctets": {
+        "literalHex": "00ff8001",
+        "meaning": "Illustrative public octets only; no digest was computed."
+      },
+      "hypotheses": {
+        "blobDigestMatches": null,
+        "blobLengthMatchesManifest": null,
+        "decryptionAuthenticates": null,
+        "originalDigestMatches": null,
+        "originalLengthMatches": null,
+        "checkedSnapshotStable": null
+      },
+      "mappingStatus": "UNREVIEWED_WHOLE_DOCUMENT_ONE_BLOB_HYPOTHESIS"
+    },
+    "correlation": {
+      "declaration": {
+        "scope": {
+          "profile": "NBDP/experiment",
+          "version": 1,
+          "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "authenticatedContext": "synthetic"
+        },
+        "operationIdLabel": "OP-1",
+        "envelopeRumorIdLabel": "RUMOR-1",
+        "copyRole": "incoming",
+        "document": {
+          "idLabel": "DOC-1",
+          "revision": 1,
+          "originalDigestLabel": "ORIGINAL-H1",
+          "originalBytes": 4,
+          "media": "application/octet-stream"
+        },
+        "note": "public memo",
+        "orderedManifest": [
+          {
+            "position": 0,
+            "ciphertextDigestLabel": "BLOB-X1",
+            "originalDigestLabel": "ORIGINAL-H1",
+            "encryptedBytes": 20
+          }
+        ]
+      },
+      "fileCandidates": [
+        {
+          "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "parentEnvelopeRumorIdLabel": "RUMOR-1",
+          "fileRumorIdLabel": "FILE-RUMOR-1",
+          "ciphertextDigestLabel": "BLOB-X1",
+          "originalDigestLabel": "ORIGINAL-H1",
+          "encryptedBytes": 20,
+          "media": "application/octet-stream",
+          "cryptoDescriptorLabel": "REVIEW_REQUIRED_PROFILE",
+          "keyDescriptorLabel": "OPAQUE-KEY-DESCRIPTOR-1",
+          "nonceDescriptorLabel": "OPAQUE-NONCE-DESCRIPTOR-1",
+          "locator": "https://mirror-one.example.invalid/blob"
+        }
+      ],
+      "mappingStatus": "UNREVIEWED_WHOLE_DOCUMENT_ONE_BLOB_HYPOTHESIS",
+      "allDeclaredMembersObserved": false,
+      "r03ArchiveOutcome": "NOT_ARCHIVE"
+    }
+  }
+,
+  "cases": [
+    {
+      "id": "assertions-without-bytes",
+      "status": "NOT_EXECUTED",
+      "base": "assertion",
+      "stage": "ASSERTIONS",
+      "clauses": ["D01","D05"],
+      "changes": {"omit":[],"set":{}},
+      "expected": {"proposedOutcome":"AUTHENTICATED_ASSERTIONS_ONLY","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Positive classification control: authenticated descriptor does not make unavailable bytes verified."
+    },
+    {
+      "id": "all-byte-predicates-hypothetically-met",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D04","D05"],
+      "changes": {"omit":[],"set":{"/hypotheses/blobDigestMatches":true,"/hypotheses/blobLengthMatchesManifest":true,"/hypotheses/decryptionAuthenticates":true,"/hypotheses/originalDigestMatches":true,"/hypotheses/originalLengthMatches":true,"/hypotheses/checkedSnapshotStable":true}},
+      "expected": {"proposedOutcome":"PER_REPRESENTATION_AND_ORIGINAL_CONDITIONS_MET_IF_ACTUALLY_OBSERVED","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Positive abstract verification control, not a digest/KAT result. Document assembly and authority are still not established."
+    },
+    {
+      "id": "line-ending-normalization",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D04"],
+      "changes": {"omit":[],"set":{"/publicOriginalOctets/literalHex":"610a","/hypotheses/comparisonOctetsHex":"610d0a","/hypotheses/originalDigestMatches":false}},
+      "expected": {"proposedOutcome":"ORIGINAL_BYTE_COMMITMENT_REFUSAL","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "LF versus CRLF illustrates different public octets. The mismatch predicate is hypothetical; no digest is supplied or computed."
+    },
+    {
+      "id": "unicode-normalization",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D04"],
+      "changes": {"omit":[],"set":{"/publicOriginalOctets/literalHex":"c3a9","/hypotheses/comparisonOctetsHex":"65cc81","/hypotheses/originalDigestMatches":false}},
+      "expected": {"proposedOutcome":"ORIGINAL_BYTE_COMMITMENT_REFUSAL","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Composed and decomposed Unicode byte sequences must not be normalized into assumed transport equality."
+    },
+    {
+      "id": "original-length-mismatch",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D05"],
+      "changes": {"omit":[],"set":{"/hypotheses/blobDigestMatches":true,"/hypotheses/blobLengthMatchesManifest":true,"/hypotheses/decryptionAuthenticates":true,"/hypotheses/originalDigestMatches":true,"/hypotheses/originalLengthMatches":false,"/hypotheses/checkedSnapshotStable":true}},
+      "expected": {"proposedOutcome":"ORIGINAL_LENGTH_REFUSAL","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Even a hypothetical original-digest match cannot excuse a conflicting original byte count."
+    },
+    {
+      "id": "encrypted-manifest-length-mismatch",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D05"],
+      "changes": {"omit":[],"set":{"/hypotheses/blobDigestMatches":true,"/hypotheses/blobLengthMatchesManifest":false,"/hypotheses/decryptionAuthenticates":true,"/hypotheses/originalDigestMatches":true,"/hypotheses/originalLengthMatches":true,"/hypotheses/checkedSnapshotStable":true}},
+      "expected": {"proposedOutcome":"ENCRYPTED_LENGTH_INTEGRATION_REFUSAL","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Proposed actual-blob versus manifest-size check; current E05 consume API has no encrypted-size argument."
+    },
+    {
+      "id": "ciphertext-commitment-mismatch",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D01","D05"],
+      "changes": {"omit":[],"set":{"/hypotheses/blobDigestMatches":false,"/hypotheses/blobLengthMatchesManifest":true,"/hypotheses/decryptionAuthenticates":true,"/hypotheses/originalDigestMatches":true,"/hypotheses/originalLengthMatches":true,"/hypotheses/checkedSnapshotStable":true}},
+      "expected": {"proposedOutcome":"ENCRYPTED_BLOB_COMMITMENT_REFUSAL","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Do not continue using a mismatched representation merely because URL or alleged original is unchanged."
+    },
+    {
+      "id": "ciphertext-match-original-unavailable",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D05"],
+      "changes": {"omit":[],"set":{"/hypotheses/blobDigestMatches":true,"/hypotheses/blobLengthMatchesManifest":true}},
+      "expected": {"proposedOutcome":"ENCRYPTED_BYTE_CONDITIONS_ONLY","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "A blob digest/count match does not establish authenticated decryption or original-byte verification."
+    },
+    {
+      "id": "authenticated-decryption-failure",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D05"],
+      "changes": {"omit":[],"set":{"/hypotheses/blobDigestMatches":true,"/hypotheses/blobLengthMatchesManifest":true,"/hypotheses/decryptionAuthenticates":false,"/hypotheses/originalDigestMatches":true,"/hypotheses/originalLengthMatches":true,"/hypotheses/checkedSnapshotStable":true}},
+      "expected": {"proposedOutcome":"DECRYPTION_AUTHENTICATION_REFUSAL","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "No plaintext/effect release on a failed hypothetical AEAD-authentication predicate."
+    },
+    {
+      "id": "plaintext-digest-mismatch",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D05"],
+      "changes": {"omit":[],"set":{"/hypotheses/blobDigestMatches":true,"/hypotheses/blobLengthMatchesManifest":true,"/hypotheses/decryptionAuthenticates":true,"/hypotheses/originalDigestMatches":false,"/hypotheses/originalLengthMatches":true,"/hypotheses/checkedSnapshotStable":true}},
+      "expected": {"proposedOutcome":"ORIGINAL_BYTE_COMMITMENT_REFUSAL","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Hypothetical decryption success is not equality to the declared document commitment."
+    },
+    {
+      "id": "checked-bytes-changed-before-use",
+      "status": "NOT_EXECUTED",
+      "base": "verification",
+      "stage": "BYTE_CONDITIONS",
+      "clauses": ["D05"],
+      "changes": {"omit":[],"set":{"/hypotheses/blobDigestMatches":true,"/hypotheses/blobLengthMatchesManifest":true,"/hypotheses/decryptionAuthenticates":true,"/hypotheses/originalDigestMatches":true,"/hypotheses/originalLengthMatches":true,"/hypotheses/checkedSnapshotStable":false}},
+      "expected": {"proposedOutcome":"SNAPSHOT_VERIFICATION_NOT_REUSABLE","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Previously checked octets cannot qualify replaced/truncated/appended octets; no storage implementation is tested."
+    },
+    {
+      "id": "fresh-wrap-same-immutable-operation",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "OPERATION_COMPARISON",
+      "clauses": ["D01","D02","D03"],
+      "changes": {"omit":[],"set":{"/right/outerCopyObservationLabel":"FRESH-OUTER-COPY"}},
+      "expected": {"proposedOutcome":"SAME_DECLARATION_ADDITIONAL_COPY_ONLY","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-REPLAY"],
+      "explanation": "Positive control: fresh transport evidence is not another logical operation or proof of durable effect suppression."
+    },
+    {
+      "id": "sender-archive-same-operation",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "SCOPE_AND_ROLE",
+      "clauses": ["D02","D03"],
+      "changes": {"omit":[],"set":{"/right/copyRole":"archive","/right/r03ArchiveOutcome":"ASSUMED_MATCHED_REMOTE_AND_CONTEXT"}},
+      "expected": {"proposedOutcome":"SAME_DECLARATION_ARCHIVE_COPY_NO_INCOMING_EFFECT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-SCOPE","R04-G-REPLAY"],
+      "explanation": "Copy role does not replace intended peer B or create a new identity. Assumed R03 local attribution is not authority."
+    },
+    {
+      "id": "same-operation-changed-original-hash",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "OPERATION_COMPARISON",
+      "clauses": ["D03"],
+      "changes": {"omit":[],"set":{"/right/document/originalDigestLabel":"ORIGINAL-H2"}},
+      "expected": {"proposedOutcome":"RETAIN_BOTH_QUARANTINE_SAME_OPERATION_CONFLICT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CONFLICT"],
+      "explanation": "Same scoped operation ID with different original assertion cannot be overwritten or merged."
+    },
+    {
+      "id": "same-original-hash-changed-length",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "OPERATION_COMPARISON",
+      "clauses": ["D03"],
+      "changes": {"omit":[],"set":{"/right/document/originalBytes":5}},
+      "expected": {"proposedOutcome":"RETAIN_BOTH_QUARANTINE_SAME_OPERATION_CONFLICT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CONFLICT"],
+      "explanation": "Same digest label is not permission to ignore differing authenticated metadata/count."
+    },
+    {
+      "id": "same-original-hash-changed-media",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "OPERATION_COMPARISON",
+      "clauses": ["D03"],
+      "changes": {"omit":[],"set":{"/right/document/media":"application/json"}},
+      "expected": {"proposedOutcome":"RETAIN_BOTH_QUARANTINE_SAME_OPERATION_CONFLICT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CONFLICT"],
+      "explanation": "Conservative metadata conflict; future semantic equivalence remains unapproved."
+    },
+    {
+      "id": "same-original-hash-changed-note",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "OPERATION_COMPARISON",
+      "clauses": ["D03"],
+      "changes": {"omit":[],"set":{"/right/note":"different public memo","/right/envelopeRumorIdLabel":"RUMOR-2"}},
+      "expected": {"proposedOutcome":"RETAIN_BOTH_QUARANTINE_SAME_OPERATION_CONFLICT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CONFLICT"],
+      "explanation": "Operation-level immutable envelope metadata differs despite unchanged original commitment; no canonicalizer/equivalence rule exists."
+    },
+    {
+      "id": "same-operation-higher-revision",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "OPERATION_COMPARISON",
+      "clauses": ["D03","D06"],
+      "changes": {"omit":[],"set":{"/right/document/revision":2,"/right/envelopeRumorIdLabel":"RUMOR-2","/right/outerCreatedAtObservation":999999999}},
+      "expected": {"proposedOutcome":"RETAIN_BOTH_QUARANTINE_SAME_OPERATION_CONFLICT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CONFLICT","R04-G-REPLAY"],
+      "explanation": "Higher revision and later timestamp do not win a same-operation conflict."
+    },
+    {
+      "id": "different-operation-same-document-version-incompatible-original",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "DOCUMENT_VERSION_COMPARISON",
+      "clauses": ["D03","D06"],
+      "changes": {"omit":[],"set":{"/right/operationIdLabel":"OP-2","/right/envelopeRumorIdLabel":"RUMOR-2","/right/document/originalDigestLabel":"ORIGINAL-H2"}},
+      "expected": {"proposedOutcome":"RETAIN_DISTINCT_OPERATIONS_AND_DOCUMENT_VERSION_CONFLICT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CONFLICT"],
+      "explanation": "Same scoped document ID/revision but incompatible original declaration; keep both operation IDs and choose no winner."
+    },
+    {
+      "id": "new-operation-new-revision",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "DOCUMENT_VERSION_COMPARISON",
+      "clauses": ["D06"],
+      "changes": {"omit":[],"set":{"/right/operationIdLabel":"OP-2","/right/envelopeRumorIdLabel":"RUMOR-2","/right/document/revision":2,"/right/document/originalDigestLabel":"ORIGINAL-H2"}},
+      "expected": {"proposedOutcome":"DISTINCT_REVISION_DECLARATIONS_PENDING_AUTHORITY","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-REPLAY","R04-G-SCOPE"],
+      "explanation": "A new revision declaration is not automatic supersession, permission or a globally ordered history."
+    },
+    {
+      "id": "same-bytes-different-operation-ids",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "DOCUMENT_VERSION_COMPARISON",
+      "clauses": ["D02","D03"],
+      "changes": {"omit":[],"set":{"/right/operationIdLabel":"OP-2","/right/envelopeRumorIdLabel":"RUMOR-2","/right/note":"separate operation intent"}},
+      "expected": {"proposedOutcome":"DISTINCT_OPERATION_CANDIDATES_NO_HASH_ONLY_DEDUP","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-SCOPE","R04-G-REPLAY"],
+      "explanation": "Same original document bytes/revision do not by themselves identify one business action; differing operation note is not automatically a document-original conflict."
+    },
+    {
+      "id": "same-id-different-authenticated-author",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "SCOPE_AND_ROLE",
+      "clauses": ["D02"],
+      "changes": {"omit":[],"set":{"/right/scope/authenticatedSender":"f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"}},
+      "expected": {"proposedOutcome":"SEPARATE_AUTHENTICATED_NAMESPACE_NO_AUTOMATIC_MERGE","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-SCOPE"],
+      "explanation": "Equal textual operation IDs do not collapse raw sender keys into one company/device namespace."
+    },
+    {
+      "id": "same-id-different-intended-peer",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "SCOPE_AND_ROLE",
+      "clauses": ["D02"],
+      "changes": {"omit":[],"set":{"/right/scope/intendedPeer":"f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"}},
+      "expected": {"proposedOutcome":"SEPARATE_AUTHENTICATED_NAMESPACE_NO_AUTOMATIC_MERGE","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-SCOPE"],
+      "explanation": "Intended peer participates in conceptual scope; outer/self routing cannot replace it."
+    },
+    {
+      "id": "archive-context-unmatched",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "SCOPE_AND_ROLE",
+      "clauses": ["D02","D07"],
+      "changes": {"omit":[],"set":{"/declaration/copyRole":"archive","/r03ArchiveOutcome":"UNMATCHED_LOCAL_EXPECTED_CONTEXT_MISSING"}},
+      "expected": {"proposedOutcome":"UNMATCHED_ARCHIVE_NO_ATTRIBUTION_OR_HANDOFF","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-SCOPE"],
+      "explanation": "Do not treat a missing local context expectation as a same-scope ID conflict or infer context from a URL."
+    },
+    {
+      "id": "kind15-without-envelope",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "CORRELATION",
+      "clauses": ["D07"],
+      "changes": {"omit":["/declaration"],"set":{}},
+      "expected": {"proposedOutcome":"PENDING_UNATTRIBUTED_FILE_METADATA","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CORRELATOR"],
+      "explanation": "A file candidate alone cannot create context, document identity, fetch permission or a business operation."
+    },
+    {
+      "id": "unrelated-file-does-not-poison-current-operation",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "CORRELATION",
+      "clauses": ["D07"],
+      "changes": {"omit":[],"set":{"/fileCandidates/0/parentEnvelopeRumorIdLabel":"UNRELATED-PARENT","/fileCandidates/0/authenticatedSender":"f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"}},
+      "expected": {"proposedOutcome":"UNRELATED_PENDING_CANDIDATE_CURRENT_OPERATION_NOT_SATISFIED","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CORRELATOR"],
+      "explanation": "Route unrelated namespace/parent before comparing current manifest; do not accept it as a member or globally poison the batch. Current helpers test author before parent."
+    },
+    {
+      "id": "single-member-metadata-match-not-bytes",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "CORRELATION",
+      "clauses": ["D05","D07","D08"],
+      "changes": {"omit":[],"set":{"/allDeclaredMembersObserved":true}},
+      "expected": {"proposedOutcome":"METADATA_MATCH_ONLY_PENDING_MAPPING_AND_BYTES","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CORRELATOR","R04-G-MAPPING"],
+      "explanation": "Positive metadata control: no digest/decryption result and no approved whole-document mapping follow from a descriptor match."
+    },
+    {
+      "id": "multiple-members-no-assembly-profile",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "MULTIFILE",
+      "clauses": ["D08"],
+      "changes": {"omit":[],"set":{"/declaration/orderedManifest":[{"position":0,"ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20},{"position":1,"ciphertextDigestLabel":"BLOB-X2","originalDigestLabel":"AUX-H2","encryptedBytes":21}],"/allDeclaredMembersObserved":true,"/mappingStatus":"NO_APPROVED_MULTIFILE_ASSEMBLY","/fileCandidates":[{"authenticatedSender":"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798","intendedPeer":"c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5","parentEnvelopeRumorIdLabel":"RUMOR-1","fileRumorIdLabel":"FILE-RUMOR-1","ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20,"media":"application/octet-stream","cryptoDescriptorLabel":"REVIEW_REQUIRED_PROFILE","keyDescriptorLabel":"OPAQUE-KEY-DESCRIPTOR-1","nonceDescriptorLabel":"OPAQUE-NONCE-DESCRIPTOR-1","locator":"https://mirror-one.example.invalid/blob"},{"authenticatedSender":"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798","intendedPeer":"c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5","parentEnvelopeRumorIdLabel":"RUMOR-1","fileRumorIdLabel":"FILE-RUMOR-2","ciphertextDigestLabel":"BLOB-X2","originalDigestLabel":"AUX-H2","encryptedBytes":21,"media":"application/octet-stream","cryptoDescriptorLabel":"REVIEW_REQUIRED_PROFILE","keyDescriptorLabel":"OPAQUE-KEY-DESCRIPTOR-2","nonceDescriptorLabel":"OPAQUE-NONCE-DESCRIPTOR-2","locator":"https://mirror-one.example.invalid/aux"}]}},
+      "expected": {"proposedOutcome":"UNSUPPORTED_PENDING_MAPPING_PROFILE","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-MAPPING"],
+      "explanation": "Even all individual blob facts cannot establish whole-document assembly without a reviewed member-role/length/media/order contract."
+    },
+    {
+      "id": "multiple-members-first-only-present",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "MULTIFILE",
+      "clauses": ["D07","D08"],
+      "changes": {"omit":[],"set":{"/declaration/orderedManifest":[{"position":0,"ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20},{"position":1,"ciphertextDigestLabel":"BLOB-X2","originalDigestLabel":"AUX-H2","encryptedBytes":21}],"/allDeclaredMembersObserved":false}},
+      "expected": {"proposedOutcome":"PENDING_MAPPING_PROFILE_AND_MISSING_MEMBER","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-MAPPING","R04-G-CORRELATOR"],
+      "explanation": "A first matching file must not become complete-document READY. Current source examines files[0] only."
+    },
+    {
+      "id": "same-operation-manifest-reordered",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "OPERATION_COMPARISON",
+      "clauses": ["D03","D08"],
+      "changes": {"omit":[],"set":{"/left/orderedManifest":[{"position":0,"ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20},{"position":1,"ciphertextDigestLabel":"BLOB-X2","originalDigestLabel":"AUX-H2","encryptedBytes":21}],"/right/orderedManifest":[{"position":1,"ciphertextDigestLabel":"BLOB-X2","originalDigestLabel":"AUX-H2","encryptedBytes":21},{"position":0,"ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20}],"/right/envelopeRumorIdLabel":"RUMOR-2"}},
+      "expected": {"proposedOutcome":"RETAIN_BOTH_QUARANTINE_SAME_OPERATION_CONFLICT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CONFLICT","R04-G-MAPPING"],
+      "explanation": "Preserve ordered references; do not sort away an authenticated order change."
+    },
+    {
+      "id": "duplicate-manifest-members",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "MULTIFILE",
+      "clauses": ["D08"],
+      "changes": {"omit":[],"set":{"/declaration/orderedManifest":[{"position":0,"ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20},{"position":0,"ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20}]}},
+      "expected": {"proposedOutcome":"UNSUPPORTED_PENDING_AMBIGUOUS_MEMBER_MAPPING","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-MAPPING"],
+      "explanation": "Duplicate roles/positions cannot be silently collapsed, counted twice as complete, or assigned meaning without a mapping profile."
+    },
+    {
+      "id": "auxiliary-original-not-document-original",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "MULTIFILE",
+      "clauses": ["D04","D08"],
+      "changes": {"omit":[],"set":{"/declaration/orderedManifest":[{"position":0,"ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"AUX-H2","encryptedBytes":20}],"/fileCandidates/0/originalDigestLabel":"AUX-H2","/mappingStatus":"AUXILIARY_RELATION_NOT_APPROVED"}},
+      "expected": {"proposedOutcome":"PENDING_AUXILIARY_MAPPING_PROFILE","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-MAPPING","R04-G-CORRELATOR"],
+      "explanation": "Auxiliary ox need not equal document.sha256, but the current schema/helper lacks its required mapping/count/media contract; neither auto-reject as whole-document corruption nor accept assembly."
+    },
+    {
+      "id": "wrong-parent-same-commitments",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "CORRELATION",
+      "clauses": ["D07"],
+      "changes": {"omit":[],"set":{"/fileCandidates/0/parentEnvelopeRumorIdLabel":"OTHER-RUMOR"}},
+      "expected": {"proposedOutcome":"UNRELATED_PARENT_PENDING_NO_CURRENT_MEMBER","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-CORRELATOR"],
+      "explanation": "Matching x/ox cannot repair a stale or wrong parent; current unexecuted E06 wrong-revision plan primarily tests this reference mismatch."
+    },
+    {
+      "id": "mirror-locator-only-change",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "CORRELATION",
+      "clauses": ["D01","D03","D07"],
+      "changes": {"omit":[],"set":{"/fileCandidates/0/locator":"https://mirror-two.example.invalid/blob","/fileCandidates/0/fileRumorIdLabel":"FILE-RUMOR-2"}},
+      "expected": {"proposedOutcome":"POSSIBLE_MIRROR_LOCATION_PENDING_R05_NO_FETCH","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Separate authenticated location can refer to unchanged blob/crypto descriptor. URL change alone is not a new original-document identity or an automatic same-operation envelope conflict."
+    },
+    {
+      "id": "same-x-different-key-descriptor",
+      "status": "NOT_EXECUTED",
+      "base": "correlation",
+      "stage": "CORRELATION",
+      "clauses": ["D03","D05"],
+      "changes": {"omit":[],"set":{"/fileCandidates":[{"authenticatedSender":"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798","intendedPeer":"c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5","parentEnvelopeRumorIdLabel":"RUMOR-1","fileRumorIdLabel":"FILE-RUMOR-1","ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20,"media":"application/octet-stream","cryptoDescriptorLabel":"REVIEW_REQUIRED_PROFILE","keyDescriptorLabel":"OPAQUE-KEY-DESCRIPTOR-1","nonceDescriptorLabel":"OPAQUE-NONCE-DESCRIPTOR-1","locator":"https://mirror-one.example.invalid/blob"},{"authenticatedSender":"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798","intendedPeer":"c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5","parentEnvelopeRumorIdLabel":"RUMOR-1","fileRumorIdLabel":"FILE-RUMOR-2","ciphertextDigestLabel":"BLOB-X1","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":20,"media":"application/octet-stream","cryptoDescriptorLabel":"REVIEW_REQUIRED_PROFILE","keyDescriptorLabel":"OPAQUE-KEY-DESCRIPTOR-2","nonceDescriptorLabel":"OPAQUE-NONCE-DESCRIPTOR-1","locator":"https://mirror-one.example.invalid/blob"}]}},
+      "expected": {"proposedOutcome":"UNRESOLVED_CONFLICTING_REPRESENTATION_DESCRIPTOR","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-VERIFICATION"],
+      "explanation": "Compare two distinct assumed-authenticated file-rumor observations in the same sender/peer namespace, parent and ciphertext commitment: FILE-RUMOR-1 retains KEY-DESCRIPTOR-1; FILE-RUMOR-2 supplies KEY-DESCRIPTOR-2. Both comparands remain present. No descriptor is proven correct; no crypto/key trials, fetch or fallback."
+    },
+    {
+      "id": "new-operation-new-representation-same-original-revision",
+      "status": "NOT_EXECUTED",
+      "base": "comparison",
+      "stage": "DOCUMENT_VERSION_COMPARISON",
+      "clauses": ["D01","D03","D04"],
+      "changes": {"omit":[],"set":{"/right/operationIdLabel":"OP-2","/right/envelopeRumorIdLabel":"RUMOR-2","/right/orderedManifest":[{"position":0,"ciphertextDigestLabel":"BLOB-X2","originalDigestLabel":"ORIGINAL-H1","encryptedBytes":21}]}},
+      "expected": {"proposedOutcome":"DISTINCT_REPRESENTATION_DECLARATIONS_PENDING_PROFILE_NOT_AUTOMATIC_DOCUMENT_CONFLICT","actualVerificationPerformed":false,"documentCompleteClaimAllowed":false,"businessAuthorityAsserted":false},
+      "noEffects": {"businessEffects":0,"fileFetches":0,"incomingArchiveEffects":0},
+      "sourceGap": ["R04-G-MAPPING","R04-G-SCOPE"],
+      "explanation": "Same document original/revision can have another encrypted representation. New x alone is not a document-version conflict; immutable OP-1 was not replaced and no authority was established."
+    }
+  ]
+}

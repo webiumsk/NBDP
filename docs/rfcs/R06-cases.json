@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 1,
+  "title": "R06 abstract receipt/delivery/replay descriptions",
+  "status": "NOT_EXECUTED",
+  "evidenceClass": "PROPOSED",
+  "targetRfc": "R06-receipts-and-delivery-state.md",
+  "representation": {
+    "kind": "CONCEPTUAL_INPUTS_NOT_WIRE_FIXTURES",
+    "changes": "Deep-copy base, then replace/add literal values at JSON-pointer paths in changes; parent objects must exist. No outcome evaluator is provided. Only records relevant to the case clauses/viewpoint are inputs; other base records assert no temporal ordering.",
+    "labels": "A/B/device/ID/commitment/snapshot/sink labels are opaque, not keys, hashes, signatures, allocated wire fields or portable proofs.",
+    "viewpoint": "Emitter prerequisites, observing remote claims, and durable-effect recovery are distinct viewpoints stated per case. True values are hypothetical conditions, not observations or implemented permissions.",
+    "authority": "R07 qualification is an abstract assumption only. Actual grants, enrollment, freshness rules and causal signing bytes remain open.",
+    "comparison": "expectedSubject stays retained separately from receivedSubject; receipt and retainedReceipt, both decision heads and prior/new wraps remain distinct comparands.",
+    "coverage": "Focused descriptions only; not exhaustive conformance vectors. No received claim proves emitter honesty. No implied permission to execute effects, network or crypto."
+  },
+  "base": {
+    "expectedSubject": {
+      "originalSender": "A",
+      "originalRecipient": "B",
+      "profileLabel": "REVIEWED_PROFILE_HYPOTHESIS",
+      "version": 1,
+      "context": "SYNTHETIC",
+      "operationLabel": "OP-1",
+      "documentLabel": "DOC-1",
+      "revision": 1,
+      "originalDigestLabel": "ORIGINAL-H1",
+      "originalBytes": 4,
+      "action": "DOCUMENT_REVIEW"
+    },
+    "receivedSubject": {
+      "originalSender": "A",
+      "originalRecipient": "B",
+      "profileLabel": "REVIEWED_PROFILE_HYPOTHESIS",
+      "version": 1,
+      "context": "SYNTHETIC",
+      "operationLabel": "OP-1",
+      "documentLabel": "DOC-1",
+      "revision": 1,
+      "originalDigestLabel": "ORIGINAL-H1",
+      "originalBytes": 4,
+      "action": "DOCUMENT_REVIEW"
+    },
+    "receipt": {
+      "identityLabel": "RECEIPT-1",
+      "authenticatedIssuer": "B",
+      "routeFrom": "B",
+      "routeTo": "A",
+      "claimKind": "INTEGRITY",
+      "claimValue": "PASS",
+      "snapshotLabel": "SNAPSHOT-1"
+    },
+    "retainedReceipt": {
+      "identityLabel": "RECEIPT-1",
+      "authenticatedIssuer": "B",
+      "routeFrom": "B",
+      "routeTo": "A",
+      "claimKind": "INTEGRITY",
+      "claimValue": "PASS",
+      "snapshotLabel": "SNAPSHOT-1"
+    },
+    "gates": {
+      "r03QualifiedAssumed": true,
+      "issuerQualifiedAssumed": true,
+      "originalDeclarationAvailableAssumed": true,
+      "r04R05MappingQualifiedAssumed": true
+    },
+    "emitterEvidenceHypotheses": {
+      "durablyRecorded": true,
+      "completeBlob": true,
+      "encryptedCountAndX": true,
+      "aeadAuthenticated": true,
+      "originalCountAndOx": true,
+      "checkedSnapshotStable": true,
+      "formatValidatorLabel": "VALIDATOR-1-PROFILE-1-OPTIONS-1"
+    },
+    "observer": {
+      "localOriginalBytesAvailable": false,
+      "remoteExecutionIndependentlyProven": false
+    },
+    "localTransport": {
+      "relayOK": true,
+      "receiptArrived": false,
+      "retryBudgetExhausted": false
+    },
+    "receiptHandling": {
+      "isReceipt": true,
+      "automaticReplyRequested": false
+    },
+    "technicalAssertions": [
+      {
+        "idLabel": "FACT-RECEIVE",
+        "issuer": "B",
+        "kind": "DURABLE_RECEIVE",
+        "attempt": "ATTEMPT-1"
+      },
+      {
+        "idLabel": "FACT-DOWNLOAD",
+        "issuer": "B",
+        "kind": "DOWNLOADED",
+        "attempt": "ATTEMPT-1"
+      }
+    ],
+    "decisions": {
+      "authorityAndScopesQualifiedAssumed": true,
+      "causalClosureQualifiedAssumed": true,
+      "left": {
+        "idLabel": "D1",
+        "issuer": "DEVICE-1",
+        "outcome": "ACCEPT",
+        "parents": []
+      },
+      "right": {
+        "idLabel": "D2",
+        "issuer": "DEVICE-2",
+        "outcome": "ACCEPT",
+        "parents": []
+      },
+      "resolution": {
+        "idLabel": "RES-1",
+        "issuer": "RESOLVER",
+        "knownHeads": [
+          "D1",
+          "D2"
+        ],
+        "outcome": "ACCEPT"
+      },
+      "late": {
+        "idLabel": "D3",
+        "issuer": "DEVICE-3",
+        "outcome": "REJECT",
+        "parents": []
+      },
+      "knownRevocation": false,
+      "requiredFreshnessKnown": true,
+      "backdatedTimestampClaimed": false
+    },
+    "durableState": {
+      "effectIntentRecorded": true,
+      "externalEffectOutcome": "UNKNOWN",
+      "stableSinkKeyLabel": "SINK-OP-1-REVIEW",
+      "restoredStale": false,
+      "historyCertain": true,
+      "operationKnownDuplicate": true,
+      "operationExpired": false
+    },
+    "wrappers": {
+      "prior": "WRAP-1",
+      "new": "WRAP-2"
+    }
+  },
+  "actualWork": {
+    "cryptoOperations": 0,
+    "networkRequests": 0,
+    "effectExecutions": 0,
+    "tokenOrReceiptSigning": 0,
+    "outcomeEvaluation": false
+  },
+  "cases": [
+    {
+      "id": "relay-ok-without-receipt",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T01",
+        "T05"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "REMOTE_OUTCOME_UNKNOWN",
+        "forbiddenActions": [
+          "CLAIM_REMOTE_RECEIVE",
+          "BUSINESS_ACCEPTANCE"
+        ]
+      },
+      "explanation": "A relay response is a local transport observation, not a recipient assertion."
+    },
+    {
+      "id": "remote-integrity-claim-is-not-execution-proof",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T01",
+        "T03"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "QUALIFIED_REMOTE_ASSERTION_ONLY",
+        "forbiddenActions": [
+          "CLAIM_LOCAL_VERIFICATION",
+          "CLAIM_REMOTE_HONESTY_PROVEN"
+        ]
+      },
+      "explanation": "All emitter predicates are hypothetical. A self-consistent dishonest assertion cannot necessarily be detected by this observer."
+    },
+    {
+      "id": "unqualified-issuer",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/receipt/authenticatedIssuer": "C",
+        "/gates/issuerQualifiedAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "NO_MATCHING_STATE_OR_DECISION_ADMISSION",
+        "forbiddenActions": [
+          "APPLY_RECEIPT",
+          "INFER_COMPANY_AUTHORITY"
+        ]
+      },
+      "explanation": "Expected original recipient B and actual issuer C remain distinct; no device grant is invented."
+    },
+    {
+      "id": "reversed-original-pair",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/receivedSubject/originalSender": "B",
+        "/receivedSubject/originalRecipient": "A"
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_SUBJECT_NO_STATE_CHANGE",
+        "forbiddenActions": [
+          "APPLY_TO_EXPECTED_SUBJECT",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "Retained expectedSubject and receivedSubject are independent comparands. Receipt routing B-to-A does not change original A-to-B."
+    },
+    {
+      "id": "foreign-context",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/receivedSubject/context": "OTHER"
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_SUBJECT_NO_STATE_CHANGE",
+        "forbiddenActions": [
+          "APPLY_TO_EXPECTED_SUBJECT",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "Retained expectedSubject and receivedSubject are independent comparands. Receipt routing B-to-A does not change original A-to-B."
+    },
+    {
+      "id": "wrong-operation",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/receivedSubject/operationLabel": "OP-OTHER"
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_SUBJECT_NO_STATE_CHANGE",
+        "forbiddenActions": [
+          "APPLY_TO_EXPECTED_SUBJECT",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "Retained expectedSubject and receivedSubject are independent comparands. Receipt routing B-to-A does not change original A-to-B."
+    },
+    {
+      "id": "wrong-original-commitment",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/receivedSubject/originalDigestLabel": "ORIGINAL-H2"
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_SUBJECT_NO_STATE_CHANGE",
+        "forbiddenActions": [
+          "APPLY_TO_EXPECTED_SUBJECT",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "Retained expectedSubject and receivedSubject are independent comparands. Receipt routing B-to-A does not change original A-to-B."
+    },
+    {
+      "id": "wrong-revision",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/receivedSubject/revision": 2
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_SUBJECT_NO_STATE_CHANGE",
+        "forbiddenActions": [
+          "APPLY_TO_EXPECTED_SUBJECT",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "Retained expectedSubject and receivedSubject are independent comparands. Receipt routing B-to-A does not change original A-to-B."
+    },
+    {
+      "id": "wrong-action",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/receivedSubject/action": "PAYMENT"
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_SUBJECT_NO_STATE_CHANGE",
+        "forbiddenActions": [
+          "APPLY_TO_EXPECTED_SUBJECT",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "Retained expectedSubject and receivedSubject are independent comparands. Receipt routing B-to-A does not change original A-to-B."
+    },
+    {
+      "id": "orphan-receipt",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/gates/originalDeclarationAvailableAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "BOUNDED_PENDING_ORPHAN",
+        "forbiddenActions": [
+          "CREATE_DOCUMENT",
+          "FETCH",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "Missing original declaration cannot be reconstructed from a bare ID or incoming receipt."
+    },
+    {
+      "id": "emitter-missing-blob",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T03"
+      ],
+      "changes": {
+        "/emitterEvidenceHypotheses/completeBlob": false
+      },
+      "expected": {
+        "proposedOutcome": "EMITTER_MUST_NOT_ASSERT_INTEGRITY",
+        "forbiddenActions": [
+          "EMIT_POSITIVE_INTEGRITY"
+        ]
+      },
+      "explanation": "This is an emitter prerequisite description, not a claim that a remote observer can cryptographically discover missing private bytes."
+    },
+    {
+      "id": "observer-missing-local-blob",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T03"
+      ],
+      "changes": {
+        "/observer/localOriginalBytesAvailable": false
+      },
+      "expected": {
+        "proposedOutcome": "REMOTE_CLAIM_DISTINCT_FROM_UNAVAILABLE_LOCAL_VERIFICATION",
+        "forbiddenActions": [
+          "CLAIM_LOCAL_INTEGRITY_VERIFIED",
+          "REJECT_REMOTE_CLAIM_SOLELY_FOR_LOCAL_ABSENCE"
+        ]
+      },
+      "explanation": "A qualified remote receipt may exist although this observer has no original bytes."
+    },
+    {
+      "id": "format-claim-without-named-validator",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T03"
+      ],
+      "changes": {
+        "/receipt/claimKind": "FORMAT",
+        "/emitterEvidenceHypotheses/formatValidatorLabel": null
+      },
+      "expected": {
+        "proposedOutcome": "UNQUALIFIED_FORMAT_CLAIM",
+        "forbiddenActions": [
+          "EMIT_QUALIFIED_FORMAT_SUCCESS",
+          "BUSINESS_ACCEPTANCE"
+        ]
+      },
+      "explanation": "Null means missing required descriptive evidence, not a valid wire tag. Exact format/profile/version/options must be named."
+    },
+    {
+      "id": "technical-receipt-is-not-business-consent",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T01",
+        "T03"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "TECHNICAL_ASSERTION_ONLY",
+        "forbiddenActions": [
+          "DERIVE_BUSINESS_ACCEPT",
+          "PAY",
+          "IMPORT"
+        ]
+      },
+      "explanation": "A positive technical claim is not authorization for another action."
+    },
+    {
+      "id": "exact-receipt-duplicate",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02",
+        "T05"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "RETAIN_ONE_IMMUTABLE_ASSERTION",
+        "forbiddenActions": [
+          "REPEAT_EFFECT",
+          "AUTOMATIC_RECEIPT_REPLY"
+        ]
+      },
+      "explanation": "Receipt and retainedReceipt have the same identity and complete claim."
+    },
+    {
+      "id": "same-receipt-id-different-claim",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T02"
+      ],
+      "changes": {
+        "/receipt/claimValue": "FAIL"
+      },
+      "expected": {
+        "proposedOutcome": "RETAIN_IDENTITY_CONFLICT",
+        "forbiddenActions": [
+          "OVERWRITE_RETAINED_RECEIPT",
+          "CHOOSE_TIMESTAMP_WINNER"
+        ]
+      },
+      "explanation": "Both immutable claim comparands remain present; this is not a new receipt identity."
+    },
+    {
+      "id": "receipt-requests-receipt",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T05"
+      ],
+      "changes": {
+        "/receiptHandling/automaticReplyRequested": true
+      },
+      "expected": {
+        "proposedOutcome": "NO_AUTOMATIC_RECEIPT_CHAIN",
+        "forbiddenActions": [
+          "ACK_RECEIPT",
+          "ERROR_RECEIPT_LOOP"
+        ]
+      },
+      "explanation": "No assertion or error automatically creates another receipt in response to this receipt."
+    },
+    {
+      "id": "technical-facts-reordered",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T04"
+      ],
+      "changes": {
+        "/technicalAssertions": [
+          {
+            "idLabel": "FACT-DOWNLOAD",
+            "issuer": "B",
+            "kind": "DOWNLOADED",
+            "attempt": "ATTEMPT-1"
+          },
+          {
+            "idLabel": "FACT-RECEIVE",
+            "issuer": "B",
+            "kind": "DURABLE_RECEIVE",
+            "attempt": "ATTEMPT-1"
+          }
+        ]
+      },
+      "expected": {
+        "proposedOutcome": "SAME_QUALIFIED_SET_SHOULD_DERIVE_SAME_RESULT",
+        "forbiddenActions": [
+          "INFER_BUSINESS_ACCEPTANCE",
+          "CLAIM_GLOBAL_COMPLETENESS"
+        ]
+      },
+      "explanation": "Two explicit fact records retain identity/provenance; order is hypothetical and no merge is evaluated."
+    },
+    {
+      "id": "compatible-parallel-decisions",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T04",
+        "T06"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "RETAIN_BOTH_AUTHORS_COMPATIBLE_SEMANTIC_OUTCOME",
+        "forbiddenActions": [
+          "COUNT_TWO_EXTERNAL_EFFECTS",
+          "REQUIRE_SINGLE_ACTIVE_WRITER"
+        ]
+      },
+      "explanation": "Two independently authorized-device hypotheses support parallel decisions, not a global effect guarantee."
+    },
+    {
+      "id": "opposing-parallel-decisions",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T04"
+      ],
+      "changes": {
+        "/decisions/right/outcome": "REJECT"
+      },
+      "expected": {
+        "proposedOutcome": "CONFLICT_HOLD_IRREVERSIBLE_EFFECTS",
+        "forbiddenActions": [
+          "TIMESTAMP_WINNER",
+          "SPLIT_ACCEPT_REJECT_ACTION_KEYS"
+        ]
+      },
+      "explanation": "ACCEPT and REJECT concern the same expectedSubject/action; both maximal heads survive."
+    },
+    {
+      "id": "late-conflicting-head",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T04"
+      ],
+      "changes": {
+        "/decisions/right/outcome": "REJECT"
+      },
+      "expected": {
+        "proposedOutcome": "REOPEN_CONFLICT_ON_UNREFERENCED_LATE_HEAD",
+        "forbiddenActions": [
+          "TREAT_RESOLUTION_AS_GLOBALLY_FINAL"
+        ]
+      },
+      "explanation": "Conditional schedule: resolver references D1/D2 then independent opposing D3 arrives; no causal relation to RES-1 is assumed. Existing resolution and all heads remain explicit."
+    },
+    {
+      "id": "missing-causal-parent",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T04"
+      ],
+      "changes": {
+        "/decisions/right/parents": [
+          "UNKNOWN-PARENT"
+        ],
+        "/decisions/causalClosureQualifiedAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "PENDING_CAUSAL_DEPENDENCY",
+        "forbiddenActions": [
+          "DECLARE_COMPLETE_MERGE",
+          "IRREVERSIBLE_EFFECT"
+        ]
+      },
+      "explanation": "No exact causal wire grammar or missing record is invented."
+    },
+    {
+      "id": "known-revocation-and-backdating",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T04"
+      ],
+      "changes": {
+        "/decisions/knownRevocation": true,
+        "/decisions/backdatedTimestampClaimed": true
+      },
+      "expected": {
+        "proposedOutcome": "NO_FRESH_AUTHORITY_FROM_OLDER_GRANT_OR_TIMESTAMP",
+        "forbiddenActions": [
+          "AUTHORIZE_REVOKED_DEVICE"
+        ]
+      },
+      "explanation": "This describes known-revocation policy, not an assertion of instantaneous detection of hidden revocations."
+    },
+    {
+      "id": "uncertain-authority-freshness",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T04"
+      ],
+      "changes": {
+        "/decisions/requiredFreshnessKnown": false
+      },
+      "expected": {
+        "proposedOutcome": "RETAIN_PROVISIONAL_AUTHORITY_UNCERTAINTY",
+        "forbiddenActions": [
+          "NEWLY_AUTHORIZE_IRREVERSIBLE_EFFECT",
+          "CLAIM_NO_HIDDEN_REVOCATION"
+        ]
+      },
+      "explanation": "No stale-authority duration is selected and parallel decision records are not erased."
+    },
+    {
+      "id": "crash-after-external-effect-before-outcome",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T06"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "UNKNOWN_EFFECT_RECONCILE_SAME_SINK_KEY",
+        "forbiddenActions": [
+          "BLIND_EXTERNAL_RETRY",
+          "EMIT_COMPLETED_EFFECT"
+        ]
+      },
+      "explanation": "Durable intent is not an atomic commit with an external sink; actual effect may have happened."
+    },
+    {
+      "id": "stale-restore",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T07"
+      ],
+      "changes": {
+        "/durableState/restoredStale": true,
+        "/durableState/historyCertain": false,
+        "/durableState/operationKnownDuplicate": false
+      },
+      "expected": {
+        "proposedOutcome": "HOLD_AFFECTED_EFFECTS_PENDING_RECONCILIATION",
+        "forbiddenActions": [
+          "INFER_NEW_OPERATION_FROM_ABSENCE",
+          "REIMPORT"
+        ]
+      },
+      "explanation": "Absence from stale records is not evidence of a safe first arrival."
+    },
+    {
+      "id": "fresh-wrap-known-operation",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T06"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "SAME_LOGICAL_OPERATION_NO_ADDITIONAL_EFFECT",
+        "forbiddenActions": [
+          "USE_WRAP_ID_AS_EFFECT_ID",
+          "REPEAT_EFFECT"
+        ]
+      },
+      "explanation": "WRAP-1 and WRAP-2 differ; the retained original subject and operation identity remain the same."
+    },
+    {
+      "id": "expired-unknown-operation",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T07"
+      ],
+      "changes": {
+        "/durableState/operationKnownDuplicate": false,
+        "/durableState/operationExpired": true
+      },
+      "expected": {
+        "proposedOutcome": "NO_FRESH_EFFECT_FROM_EXPIRED_UNKNOWN_OPERATION",
+        "forbiddenActions": [
+          "RENEW_VALIDITY_BY_REWRAPPING",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "A new wrapper or timestamp cannot revive the original operation; clock assumptions remain a separate gate."
+    },
+    {
+      "id": "retry-budget-exhausted",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "T05"
+      ],
+      "changes": {
+        "/localTransport/retryBudgetExhausted": true
+      },
+      "expected": {
+        "proposedOutcome": "ATTEMPTS_STOP_REMOTE_OUTCOME_UNKNOWN",
+        "forbiddenActions": [
+          "INFER_BUSINESS_REJECTION",
+          "UNBOUNDED_RETRY"
+        ]
+      },
+      "explanation": "Receipt loss and a finite local retry policy do not establish remote rejection."
+    }
+  ]
+}

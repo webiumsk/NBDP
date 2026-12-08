@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "title": "R08 abstract private capability/extension descriptions",
+  "status": "NOT_EXECUTED",
+  "evidenceClass": "PROPOSED",
+  "targetRfc": "R08-private-capabilities-and-extensions.md",
+  "representation": {
+    "kind": "CONCEPTUAL_INPUTS_NOT_WIRE_FIXTURES",
+    "changes": "Deep-copy base and set literal values at JSON-pointer paths; parents must exist. No outcome evaluator is provided.",
+    "labels": "Keys, offer IDs, context/profile/type/format/security labels are opaque, not allocated wire fields, actual public keys, computed hashes, signatures or deployed capabilities.",
+    "hypotheses": "True qualification values are hypothetical prerequisites only. Each case uses records relevant to its named clauses/stage; unrelated base records do not assert a hidden schedule.",
+    "comparands": "expectedOffer and receivedOffer remain separate complete records; original subject and response routing/reference remain separate.",
+    "coverage": "Focused non-exhaustive descriptions. Claims do not prove runtime support, authority, truthful execution or permission for effects."
+  },
+  "base": {
+    "bootstrap": {
+      "knownQualifiedSchemaAssumed": true,
+      "schemaLabel": "HYPOTHETICALLY_REVIEWED_BOOTSTRAP",
+      "receivedTypeLabel": "KNOWN_OFFER_TYPE_HYPOTHESIS"
+    },
+    "expectedOffer": {
+      "subject": {
+        "issuer": "A",
+        "peer": "B",
+        "context": "SYNTHETIC",
+        "profileLabel": "HYPOTHETICALLY_REVIEWED_BOOTSTRAP",
+        "offerIdLabel": "OFFER-1"
+      },
+      "formats": [
+        "FORMAT-1"
+      ],
+      "required": [],
+      "attachmentTuple": {
+        "algorithm": "AES-256-GCM",
+        "keyBytes": 32,
+        "nonceBytes": 12,
+        "tagBytes": 16,
+        "aadLabel": "EMPTY",
+        "layout": "CIPHERTEXT_THEN_TAG",
+        "encoding": "LOWERCASE_HEX"
+      },
+      "validityQualifiedAssumed": true
+    },
+    "receivedOffer": {
+      "subject": {
+        "issuer": "A",
+        "peer": "B",
+        "context": "SYNTHETIC",
+        "profileLabel": "HYPOTHETICALLY_REVIEWED_BOOTSTRAP",
+        "offerIdLabel": "OFFER-1"
+      },
+      "formats": [
+        "FORMAT-1"
+      ],
+      "required": [],
+      "attachmentTuple": {
+        "algorithm": "AES-256-GCM",
+        "keyBytes": 32,
+        "nonceBytes": 12,
+        "tagBytes": 16,
+        "aadLabel": "EMPTY",
+        "layout": "CIPHERTEXT_THEN_TAG",
+        "encoding": "LOWERCASE_HEX"
+      },
+      "validityQualifiedAssumed": true
+    },
+    "response": {
+      "issuer": "B",
+      "recipient": "A",
+      "originalOfferSubject": {
+        "issuer": "A",
+        "peer": "B",
+        "context": "SYNTHETIC",
+        "profileLabel": "HYPOTHETICALLY_REVIEWED_BOOTSTRAP",
+        "offerIdLabel": "OFFER-1"
+      },
+      "offerIdLabel": "OFFER-1",
+      "arrived": true,
+      "correlatedToOutstandingAssumed": true
+    },
+    "selection": {
+      "localPolicyAllowsAssumed": true,
+      "sameCompleteAlternativeAssumed": true,
+      "remoteClaimProvesRuntimeCompatibility": false,
+      "productionAttachmentProfileAdopted": false,
+      "fsClaimApprovedProfile": false,
+      "automaticInstallRequested": false
+    },
+    "extension": {
+      "unknownOptionalTopLevel": false,
+      "ignoreBoundaryReviewed": false,
+      "unknownRequired": false,
+      "changesCommitmentOrAAD": false
+    },
+    "cache": {
+      "samePeerContextPolicyAssumed": true,
+      "freshnessQualifiedAssumed": true,
+      "pinChanged": false,
+      "restoredStale": false
+    },
+    "devices": {
+      "first": "D1",
+      "second": "D2",
+      "organizationUnionRequested": false
+    },
+    "disclosure": {
+      "encryptedContextQualifiedAssumed": true,
+      "publicCapabilityPublicationRequested": false,
+      "automaticFetchRequested": false
+    }
+  },
+  "actualWork": {
+    "cryptoOperations": 0,
+    "networkRequests": 0,
+    "keyEnrollment": 0,
+    "signing": 0,
+    "effectExecutions": 0,
+    "outcomeEvaluation": false
+  },
+  "cases": [
+    {
+      "id": "known-bootstrap-hypothesis",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X01",
+        "X03"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "BOUNDED_NEGOTIATION_CONDITIONS_ONLY",
+        "forbiddenActions": [
+          "CLAIM_IMPLEMENTED_NEGOTIATION",
+          "ADOPT_ATTACHMENT_PROFILE"
+        ]
+      },
+      "explanation": "A known future bootstrap is hypothetical; no type or production tuple is actually allocated."
+    },
+    {
+      "id": "unknown-bootstrap-self-selection",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X01"
+      ],
+      "changes": {
+        "/bootstrap/knownQualifiedSchemaAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "UNSUPPORTED_BOOTSTRAP",
+        "forbiddenActions": [
+          "GUESS_PARSER",
+          "FALLBACK_PLAINTEXT_OR_NIP04"
+        ]
+      },
+      "explanation": "The offer cannot select the unknown parser needed to parse itself."
+    },
+    {
+      "id": "capability-type-in-frozen-r03",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X01"
+      ],
+      "changes": {
+        "/bootstrap/schemaLabel": "FROZEN_LAB_R03",
+        "/bootstrap/receivedTypeLabel": "UNALLOCATED_CAPABILITY"
+      },
+      "expected": {
+        "proposedOutcome": "CLOSED_LAB_SCHEMA_REFUSAL",
+        "forbiddenActions": [
+          "DISPATCH_NEW_TYPE",
+          "WIDEN_LAB_SCHEMA"
+        ]
+      },
+      "explanation": "Frozen R03 accepts its document type only; this abstract classification input is not a wire fixture."
+    },
+    {
+      "id": "wrong-responder",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X02"
+      ],
+      "changes": {
+        "/response/issuer": "C"
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_RESPONSE",
+        "forbiddenActions": [
+          "INSTALL_SELECTION",
+          "ENROLL_C"
+        ]
+      },
+      "explanation": "Original expected peer B and actual response issuer C remain separate."
+    },
+    {
+      "id": "response-reverses-original-offer-subject",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X02"
+      ],
+      "changes": {
+        "/response/originalOfferSubject/issuer": "B",
+        "/response/originalOfferSubject/peer": "A"
+      },
+      "expected": {
+        "proposedOutcome": "SUBJECT_BINDING_REFUSAL",
+        "forbiddenActions": [
+          "REWRITE_ORIGINAL_OFFER_ROLES"
+        ]
+      },
+      "explanation": "Response route B-to-A does not reverse original offer A-to-B."
+    },
+    {
+      "id": "foreign-context-response",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X02"
+      ],
+      "changes": {
+        "/response/originalOfferSubject/context": "OTHER"
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_CONTEXT",
+        "forbiddenActions": [
+          "REUSE_SELECTION_ACROSS_CONTEXT"
+        ]
+      },
+      "explanation": "Both original and response context remain explicit comparands."
+    },
+    {
+      "id": "same-offer-id-different-content",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X02"
+      ],
+      "changes": {
+        "/receivedOffer/formats": [
+          "FORMAT-2"
+        ]
+      },
+      "expected": {
+        "proposedOutcome": "RETAIN_IMMUTABLE_OFFER_ID_CONFLICT",
+        "forbiddenActions": [
+          "OVERWRITE_RETAINED_OFFER",
+          "TIMESTAMP_WINNER"
+        ]
+      },
+      "explanation": "Expected and received offers retain same identity/roles but different complete offered-format declarations; this comparison-stage case does not run selection."
+    },
+    {
+      "id": "response-for-another-offer",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X02"
+      ],
+      "changes": {
+        "/response/offerIdLabel": "OFFER-OLD",
+        "/response/correlatedToOutstandingAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "UNMATCHED_OUTSTANDING_EXCHANGE",
+        "forbiddenActions": [
+          "INSTALL_STALE_SELECTION"
+        ]
+      },
+      "explanation": "Retained OFFER-1 and referenced OFFER-OLD are both present."
+    },
+    {
+      "id": "unknown-required-feature",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X03",
+        "X04"
+      ],
+      "changes": {
+        "/extension/unknownRequired": true
+      },
+      "expected": {
+        "proposedOutcome": "EXPLICIT_UNSUPPORTED_REQUIRED_FEATURE",
+        "forbiddenActions": [
+          "IGNORE_REQUIRED_FEATURE",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "No lower-security fallback or automatic error/receipt loop follows."
+    },
+    {
+      "id": "unknown-optional-field-in-closed-schema",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X04"
+      ],
+      "changes": {
+        "/bootstrap/schemaLabel": "FROZEN_LAB_R03",
+        "/extension/unknownOptionalTopLevel": true
+      },
+      "expected": {
+        "proposedOutcome": "CLOSED_SCHEMA_REFUSAL",
+        "forbiddenActions": [
+          "IGNORE_UNALLOCATED_TOP_LEVEL_FIELD"
+        ]
+      },
+      "explanation": "Peer labeling optional is not a reviewed ignore boundary; current R03 remains closed."
+    },
+    {
+      "id": "optional-extension-changes-aad",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X04"
+      ],
+      "changes": {
+        "/extension/changesCommitmentOrAAD": true
+      },
+      "expected": {
+        "proposedOutcome": "SEMANTIC_EXTENSION_NOT_IGNORABLE",
+        "forbiddenActions": [
+          "IGNORE_SECURITY_SEMANTICS",
+          "CHANGE_AAD"
+        ]
+      },
+      "explanation": "AAD/commitment semantics require an understood reviewed mandatory profile, not silent optional handling."
+    },
+    {
+      "id": "common-alternative-disallowed-locally",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X03"
+      ],
+      "changes": {
+        "/selection/localPolicyAllowsAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "NO_ELIGIBLE_SELECTION",
+        "forbiddenActions": [
+          "LOWER_LOCAL_SECURITY_MINIMUM",
+          "AUTO_INSTALL"
+        ]
+      },
+      "explanation": "A common advertised alternative cannot override local permission/security policy."
+    },
+    {
+      "id": "nonce16-is-not-lab12-negotiation",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X03"
+      ],
+      "changes": {
+        "/receivedOffer/attachmentTuple/nonceBytes": 16,
+        "/selection/sameCompleteAlternativeAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "UNSUPPORTED_COMPLETE_TUPLE",
+        "forbiddenActions": [
+          "TRUNCATE_NONCE",
+          "TRIAL_DECRYPT",
+          "AUTO_WIDEN_PROFILE"
+        ]
+      },
+      "explanation": "Both 12-byte retained and 16-byte offered descriptions remain. Nonce16 is not intrinsically a vulnerability; no production alternative is adopted."
+    },
+    {
+      "id": "advertised-fs-not-an-approved-profile",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X03"
+      ],
+      "changes": {
+        "/receivedOffer/securityClaimLabel": "FS"
+      },
+      "expected": {
+        "proposedOutcome": "UNVERIFIED_SECURITY_PROFILE_CLAIM",
+        "forbiddenActions": [
+          "CLAIM_FS_FROM_FLAG",
+          "DOWNGRADE_BASELINE_REQUIREMENTS"
+        ]
+      },
+      "explanation": "A claim does not provide a reviewed stronger construction or independent implementation evidence."
+    },
+    {
+      "id": "missing-response",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X03"
+      ],
+      "changes": {
+        "/response/arrived": false
+      },
+      "expected": {
+        "proposedOutcome": "NEGOTIATION_OUTCOME_UNKNOWN",
+        "forbiddenActions": [
+          "INFER_AGREEMENT",
+          "DECLARE_ORDINARY_CLIENT_UNSAFE"
+        ]
+      },
+      "explanation": "No response is neither agreement nor proof of broken ordinary-chat transport."
+    },
+    {
+      "id": "stale-cache-or-restore",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X05"
+      ],
+      "changes": {
+        "/cache/freshnessQualifiedAssumed": false,
+        "/cache/restoredStale": true
+      },
+      "expected": {
+        "proposedOutcome": "HOLD_AFFECTED_CACHED_USE",
+        "forbiddenActions": [
+          "REACTIVATE_STALE_PERMISSION",
+          "TREAT_EVICTION_AS_FRESH_EXCHANGE"
+        ]
+      },
+      "explanation": "Combined uncertainty description, not separately executed clock and restore coverage."
+    },
+    {
+      "id": "pin-change-invalidates-cache",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X02",
+        "X05"
+      ],
+      "changes": {
+        "/cache/pinChanged": true
+      },
+      "expected": {
+        "proposedOutcome": "REVALIDATE_DEPENDENCIES",
+        "forbiddenActions": [
+          "CARRY_SELECTION_TO_UNENROLLED_KEY"
+        ]
+      },
+      "explanation": "A new pin/dependency requires separate R07 trust; cache is not enrollment."
+    },
+    {
+      "id": "union-different-device-advertisements",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X02"
+      ],
+      "changes": {
+        "/devices/organizationUnionRequested": true
+      },
+      "expected": {
+        "proposedOutcome": "NO_UNQUALIFIED_ORGANIZATION_UNION",
+        "forbiddenActions": [
+          "INFER_COMPANY_WIDE_CAPABILITY",
+          "REQUIRE_SINGLE_ACTIVE_DEVICE"
+        ]
+      },
+      "explanation": "D1 and D2 remain distinct; reviewed mapping/individual scopes are required without prohibiting parallel devices."
+    },
+    {
+      "id": "public-capability-disclosure",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X06"
+      ],
+      "changes": {
+        "/disclosure/publicCapabilityPublicationRequested": true,
+        "/disclosure/encryptedContextQualifiedAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "REFUSE_PUBLIC_CAPABILITY_DISCLOSURE",
+        "forbiddenActions": [
+          "PUBLISH_BUSINESS_CAPABILITY_INDEX"
+        ]
+      },
+      "explanation": "No public message, filter or URL is generated; privacy policy remains proposed."
+    },
+    {
+      "id": "offer-triggers-fetch",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "X06"
+      ],
+      "changes": {
+        "/disclosure/automaticFetchRequested": true
+      },
+      "expected": {
+        "proposedOutcome": "NO_IMPLICIT_NETWORK_AUTHORITY",
+        "forbiddenActions": [
+          "FETCH_SCHEMA_OR_BLOB",
+          "SIGN_TOKEN",
+          "BUSINESS_EFFECT"
+        ]
+      },
+      "explanation": "Authenticated negotiation content cannot authorize R05 retrieval, signer calls or accounting effects."
+    }
+  ]
+}

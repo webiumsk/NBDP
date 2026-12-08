@@ -1,0 +1,815 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "status": "UNSELECTED_PROPOSALS_FOR_INDEPENDENT_REVIEW_ONLY",
+  "scope": "DOCUMENTATION_ONLY_NO_NORMATIVE_ADOPTION_OR_EXPERIMENT",
+  "decisionIdNamespace": "R03-D01..R03-D08 are local worksheet IDs, not new canonical E/Q/G identifiers.",
+  "normativeKeywordMeaning": "MUST/MAY wording is conditional proposal text only; no clause is adopted by authoring or reviewing this worksheet.",
+  "canonicalResults": {
+    "E01": "PASS140",
+    "E02": "PARTIAL22",
+    "E03": "PASS19",
+    "E04": "NOT_EXECUTED",
+    "E05": "PASS25",
+    "E06": "NOT_EXECUTED"
+  },
+  "blockers": [
+    "Q01",
+    "Q08",
+    "Q13",
+    "Q15",
+    "Q27"
+  ],
+  "readinessMap": "docs/rfcs/R03-evidence-readiness.json",
+  "sourceResearch": "docs/rfcs/evidence/r03-decisions/source-research.json",
+  "decisionRows": [
+    {
+      "id": "R03-D01",
+      "title": "Local role and sender-pin API",
+      "decisionStatus": "UNSELECTED",
+      "selectedOption": null,
+      "clauseRefs": [
+        "C02",
+        "C03"
+      ],
+      "gapRefs": [
+        "G-ROLE-PIN"
+      ],
+      "evidenceRefs": [
+        "S0-target",
+        "S0-reference",
+        "archive-target"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "label": "Presence-aware local options",
+          "kind": "CANDIDATE_CLAUSE",
+          "proposedWording": "The caller MUST supply an own role field equal to incoming or archive. A missing, null, unknown or non-string role MUST refuse at S0. A supplied expectedSender MUST be exactly 64 lowercase ASCII hexadecimal characters; property absence MUST differ from null. No trimming or coercion is allowed. Local validation MUST precede protocol JSON processing or decryption. A valid supplied pin MUST equal the authenticated rumor/seal author at S4. The wire MUST NOT select the role. S0 selector precedence is role, expectedSender, expectedRemoteRecipient, expectedContext; the latter two are specified by R03-D04.",
+          "readiness": "SCOPED_IMPLEMENTATION_EVIDENCE_NOT_ADOPTED"
+        },
+        {
+          "id": "B",
+          "label": "Separate explicit local entrypoints",
+          "kind": "UNIMPLEMENTED_API_ALTERNATIVE",
+          "proposedWording": "The local API MUST expose distinct incoming and archive entrypoints, binding the role before protocol processing. Neither entrypoint may infer a role from wire data or default an omitted selector. Supplied sender pins MUST obey option A presence, format, comparison and validation-order rules. The exact language bindings and conflict handling MUST be reviewed before use.",
+          "readiness": "API_DESIGN_AND_INDEPENDENT_EVIDENCE_REQUIRED"
+        }
+      ],
+      "nonbindingRecommendation": "Prefer A for clause review of the tested candidate; no selection is made.",
+      "currentEvidenceAndLimits": [
+        "S0-target is PASS48/94 on the local-preflight selection; S0-reference is PASS140 with two explicit incoming-role caller adaptations. Archive adds supplied-selector validation on its own pinned sources.",
+        "This closes the role value set, not the entire options-object key set; existing cap/resource options are not prohibited. Hex syntax is not proof of a curve point, enrollment or business/device authority. Latest scalar source has not repeated the full48/140."
+      ],
+      "adoptionPrerequisites": [
+        "Approve exact local API semantics separately from wire/production authority; map bindings to source selection and preserve S0 precedence."
+      ],
+      "proposedAcceptanceCriteriaNotExecuted": [
+        "Absent/null/non-string/unknown roles and supplied malformed pins refuse before protocol parsing/decryption; a valid supplied pin is compared only to an authenticated author.",
+        "Exercise both roles, absent versus null pins and multi-fault precedence on coherently authenticated controls; no default-role or truthiness bypass."
+      ],
+      "ownerRoles": [
+        "architect",
+        "security",
+        "qa"
+      ],
+      "dependencies": [
+        "R02",
+        "R07",
+        "Q02",
+        "Q17",
+        "Q26",
+        "R03-D04"
+      ]
+    },
+    {
+      "id": "R03-D02",
+      "title": "Bilateral recipient count and arity",
+      "decisionStatus": "UNSELECTED",
+      "selectedOption": null,
+      "clauseRefs": [
+        "C04"
+      ],
+      "gapRefs": [
+        "G-P-TAGS"
+      ],
+      "evidenceRefs": [
+        "recipient-stage",
+        "recipient-wire",
+        "arity-target",
+        "arity-archive-regression",
+        "arity-S0-regression",
+        "arity-reference",
+        "scalar-C04-regression"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "label": "Exact two-cell recipient subset",
+          "kind": "CANDIDATE_CLAUSE",
+          "proposedWording": "After S3 general tag-shape validation, S4 MUST count every tag whose first cell is exactly p, including a named p with no value. Exactly one named p MUST exist and it MUST contain exactly two string cells: p and a 64-character lowercase ASCII hexadecimal recipient key. Type, count, arity and key validation MUST preserve their recorded order. Tags and content MUST NOT be stripped, reordered or rewritten to obtain acceptance.",
+          "readiness": "SCOPED_IMPLEMENTATION_EVIDENCE_NOT_ADOPTED"
+        },
+        {
+          "id": "B",
+          "label": "One recipient with optional opaque hint",
+          "kind": "UNIMPLEMENTED_PROFILE_ALTERNATIVE",
+          "proposedWording": "The same general-shape, complete named-p counting, uniqueness, validation order and key rules as option A MUST apply, except the unique p tag MUST contain exactly two or three string cells. The optional third cell MUST be preserved as an opaque relay hint and MUST NOT authorize fetching, routing or a business effect. More than three cells MUST refuse. No group or additional recipient is admitted.",
+          "readiness": "NEW_PROFILE_IMPLEMENTATION_AND_INDEPENDENT_EVIDENCE_REQUIRED"
+        }
+      ],
+      "nonbindingRecommendation": "Prefer A for the already tested bilateral candidate. Broader Nostr syntax is not thereby invalid.",
+      "currentEvidenceAndLimits": [
+        "Arity-target is PASS44/88 on the arity selection. Its source-bound regressions are 67/130,48/94 candidate plus94 baseline,140. Latest scalar-C04-regression is only44/88, with whole results equal to original C04.",
+        "Recipient-stage is a source-bound stage probe, distinct from the signed recipient-wire evidence. Earlier broad acceptance of hints does not establish conformance to option B. Arity historical22 differences reflect a candidate-profile choice; signed recipient FAIL4 is retained."
+      ],
+      "adoptionPrerequisites": [
+        "Choose a bilateral subset explicitly; accepting relay hints is a normative profile alternative and cannot be enabled by silently normalizing authenticated tags. Resolve the independent generic minimum-cell issue in R03-D03."
+      ],
+      "proposedAcceptanceCriteriaNotExecuted": [
+        "Coherent signed-wire tests cover absent/duplicate/bare p, invalid cell type, third/fourth cells, valid controls, S3-before-S4 order and exact preservation.",
+        "A rejects any third cell; B accepts exactly one opaque third string only, with no fetch/routing/effect authorization. Neither filters malformed named p before counting."
+      ],
+      "ownerRoles": [
+        "architect",
+        "qa",
+        "security"
+      ],
+      "dependencies": [
+        "Q04",
+        "Q07",
+        "R03-D03"
+      ]
+    },
+    {
+      "id": "R03-D03",
+      "title": "Generic empty tag-item lower bound",
+      "decisionStatus": "UNSELECTED",
+      "selectedOption": null,
+      "clauseRefs": [
+        "C04"
+      ],
+      "gapRefs": [],
+      "evidenceRefs": [],
+      "options": [
+        {
+          "id": "A",
+          "label": "Make the upstream minimum explicit",
+          "kind": "PROPOSED_SOURCE_BACKED_CLARIFICATION",
+          "proposedWording": "At S3, rumor tags MUST be an array of at most 64 tag items. Each item MUST be an array of one through eight string cells. This minimum applies to each item, not to the outer tags collection; it does not require a generic minimum of two cells or a nonempty tag name. The kind13 seal MUST retain its separately specified empty tags collection. Recipient existence and p-specific arity MUST still be checked at S4.",
+          "readiness": "SOURCE_BACKED_RULE_REQUIRES_CANDIDATE_ALIGNMENT_AND_NEW_EVIDENCE"
+        },
+        {
+          "id": "B",
+          "label": "Defer the omitted lower-bound clause",
+          "kind": "DEFER_CLAUSE",
+          "proposedWording": "Adoption of the generic minimum-cell clause MUST remain deferred until the candidate implementations and source-bound acceptance evidence are reconciled. A zero-cell tag item MUST NOT be described as conforming to the pinned NIP-01 tag format. This deferral does not authorize accepting such an item or alter the empty seal-tag collection rule.",
+          "readiness": "DEFERRAL_ONLY_NOT_AN_ALTERNATIVE_CONFORMING_WIRE_RULE"
+        }
+      ],
+      "nonbindingRecommendation": "Recommend A as a source-backed proposed clarification, conditional on reviewed candidate alignment and future evidence. It is not an already completed remediation.",
+      "currentEvidenceAndLimits": [
+        "Actual read-only researcher pinned NIP-01: each tag item has one or more strings. tags:[] is distinct from tags:[[]]. Current at-most8 draft wording omits the lower bound.",
+        "Pinned Rust Tag::parse rejects an empty vector; JS permits it in general-shape validation. No signed-wire runtime observation for this unrelated empty-tag case is claimed. Earlier RA34 [] to [\"z\"] was a source-only planning correction, not a parser fix. This is not an upstream ambiguity or a Rust parser defect."
+      ],
+      "adoptionPrerequisites": [
+        "Architect/security review the exact proposed clarification; scope a later candidate-alignment task before any implementation or runtime claim. Keep the original RFC/source/results frozen in this task."
+      ],
+      "proposedAcceptanceCriteriaNotExecuted": [
+        "Future coherent controls distinguish empty collection, zero-cell item, [\"x\"], [\"\"], named bare p and a valid p plus unrelated empty item; member-type negatives and duplicate-p ordering remain covered.",
+        "Zero-cell rumor item refuses at S3; no generic nonempty-name/minimum2 rule is introduced. Seal tags:[] continues to pass its own empty-collection rule. These are proposed tests, not executed evidence."
+      ],
+      "ownerRoles": [
+        "architect",
+        "qa",
+        "security"
+      ],
+      "dependencies": [
+        "Q04",
+        "Q07",
+        "pinned NIP-01",
+        "pinned NIP-59",
+        "R03-D02"
+      ]
+    },
+    {
+      "id": "R03-D04",
+      "title": "Kind14 archive tuple and selector API",
+      "decisionStatus": "UNSELECTED",
+      "selectedOption": null,
+      "clauseRefs": [
+        "C03",
+        "C05"
+      ],
+      "gapRefs": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "evidenceRefs": [
+        "archive-target",
+        "archive-S0-regression",
+        "archive-reference",
+        "arity-archive-regression"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "label": "Optional selectors with unmatched result",
+          "kind": "CANDIDATE_CLAUSE",
+          "proposedWording": "Supplied expectedRemoteRecipient MUST be exactly 64 lowercase ASCII hexadecimal characters; supplied expectedContext MUST be a nonempty Unicode-scalar-valid string. Absence differs from null; malformed supplied selectors MUST refuse at S0 without trimming or coercion. On a valid recognized kind14 archive, matched attribution MUST be true only when both selectors are supplied and exactly match authenticated inner p/envelope to and envelope context. Missing either or a valid mismatch MUST produce authenticated unmatched archive metadata, with no incoming dispatch, file handoff/fetch or business effect. Earlier authentication, routing, schema or sender-pin failures MUST refuse, never be salvaged as unmatched archive.",
+          "readiness": "SCOPED_IMPLEMENTATION_EVIDENCE_NOT_ADOPTED"
+        },
+        {
+          "id": "B",
+          "label": "Require both selectors at archive entry",
+          "kind": "UNIMPLEMENTED_API_ALTERNATIVE",
+          "proposedWording": "The context-qualified archive entrypoint MUST require both expectedRemoteRecipient and expectedContext at S0 and MUST enforce option A supplied-value validation. A valid mismatch MUST remain authenticated unmatched archive, never incoming dispatch. The exact entrypoint binding and missing-selector diagnostic order MUST be reviewed before use; no unqualified archive call may claim matched context.",
+          "readiness": "API_NARROWING_AND_INDEPENDENT_EVIDENCE_REQUIRED"
+        }
+      ],
+      "nonbindingRecommendation": "Prefer A for the scoped experimental API. Production context/authority remains R03-D05.",
+      "currentEvidenceAndLimits": [
+        "Archive-target is PASS67/130 on archive sources; its S0 regression and reference are separately pinned. Later arity-archive regression covers67/130 on arity sources, not on the latest scalar JS.",
+        "Archive requires local authenticated author; its sender pin matches that local author, not the remote peer. Matching selectors give local attribution only, not enrollment/authority. matched is result metadata, not a new wire field. Preserved metadata requires bounded local policy; no durable persistence or retention duration is proven. Incoming-role selectors cannot convert role or grant context authority."
+      ],
+      "adoptionPrerequisites": [
+        "Review API choice and exact boolean/absence semantics; production use requires R04/R07 context identity and authorization binding. Kind15 remains separate and pending/unattributed."
+      ],
+      "proposedAcceptanceCriteriaNotExecuted": [
+        "Exercise selector absence/null/type/Unicode/format, single-field/multi-field mismatch, exact context including NUL/non-normalized Unicode, and invalid authenticated prefix failures.",
+        "Valid unmatched archive preserves exact authenticated data under bounded local handling with no incoming dispatch/fetch/effect; bad wire or sender pin remains refusal."
+      ],
+      "ownerRoles": [
+        "architect",
+        "security",
+        "qa"
+      ],
+      "dependencies": [
+        "R02",
+        "R04",
+        "R07",
+        "Q13",
+        "Q15",
+        "Q17",
+        "R03-D01",
+        "R03-D05"
+      ]
+    },
+    {
+      "id": "R03-D05",
+      "title": "Lab context versus production identity contract",
+      "decisionStatus": "UNSELECTED",
+      "selectedOption": null,
+      "clauseRefs": [
+        "C05",
+        "C06"
+      ],
+      "gapRefs": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "evidenceRefs": [
+        "canonical-E02",
+        "archive-target"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "label": "Retain the lab-only profile boundary",
+          "kind": "LAB_SCOPE_CLAUSE",
+          "proposedWording": "NBDP/experiment, integer version 1 and context synthetic MUST remain synthetic lab-only values. They MUST NOT assert production protocol registration, organization, workflow, enrollment or business authority. Production context identity and authorization binding MUST remain deferred.",
+          "readiness": "LAB_BOUNDARY_ONLY_NO_PRODUCTION_ADOPTION"
+        },
+        {
+          "id": "B",
+          "label": "Define production contract prerequisites",
+          "kind": "FUTURE_CONTRACT_GATING_TEXT_ONLY",
+          "proposedWording": "Before a production context clause may be proposed for adoption, R04/R07 MUST specify the exact context issuer, namespace, scope, comparison, collision handling and authorization binding; R08 MUST specify the exact recognized profile/discriminator and bootstrap/extension policy. Context equality alone MUST NOT establish authority. No production profile is usable until the exact grammar and cross-RFC bindings receive independent architecture/security/QA review.",
+          "readiness": "BLOCKED_EXACT_GRAMMAR_AND_AUTHORITY_BINDINGS_NOT_SPECIFIED"
+        }
+      ],
+      "nonbindingRecommendation": "Retain lab-only scope while production specification work is outstanding. B is exact prerequisite wording, not a complete selectable production wire contract.",
+      "currentEvidenceAndLimits": [
+        "Lab archive and E02 support only fixed synthetic context and experimental classification. E02 is PARTIAL22 with independent result/source review; a complete independent22-check repeat is not recorded.",
+        "Neither option allocates a production identifier or wire field, or proves collision resistance, organization/device authority, durable replay safety or parallel-device behavior."
+      ],
+      "adoptionPrerequisites": [
+        "Complete precise R04/R07 identity/authority objects and R08 profile contract. B cannot be adopted as a complete production wire rule with the currently missing grammar."
+      ],
+      "proposedAcceptanceCriteriaNotExecuted": [
+        "Future production review must demonstrate exact comparison/scope and authenticated bindings, with cross-organization/context mismatch and collision handling controls.",
+        "Keep lab evidence separate from future production conformance; no successful archive match or ordinary chat display may stand in for authority."
+      ],
+      "ownerRoles": [
+        "architect",
+        "security",
+        "qa"
+      ],
+      "dependencies": [
+        "R02",
+        "R04",
+        "R07",
+        "R08",
+        "Q13",
+        "Q15",
+        "Q17",
+        "Q26",
+        "R03-D04",
+        "R03-D06"
+      ]
+    },
+    {
+      "id": "R03-D06",
+      "title": "Recognition, whitespace and BOM policy",
+      "decisionStatus": "UNSELECTED",
+      "selectedOption": null,
+      "clauseRefs": [
+        "C06",
+        "C07"
+      ],
+      "gapRefs": [],
+      "evidenceRefs": [
+        "canonical-E01",
+        "canonical-E02",
+        "archive-target",
+        "scalar-target"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "label": "Literal leading object marker",
+          "kind": "LAB_POLICY_CANDIDATE",
+          "proposedWording": "For kind14, candidate-object recognition MUST require the literal first content character {. Leading whitespace or U+FEFF BOM, arrays and other text MUST remain non-dispatching. A recognized candidate MUST be parsed from the original unchanged content; malformed object candidates MUST refuse. Parsed objects lacking the exact selected-profile discriminator MUST remain non-dispatching; recognized envelopes with unsupported version or required feature MUST refuse. Crypto/version failures MUST NOT trigger plaintext or weaker-crypto fallback.",
+          "readiness": "RECORDED_LAB_BEHAVIOR_NOT_PRODUCTION_POLICY"
+        },
+        {
+          "id": "B",
+          "label": "Inspect JSON whitespace only",
+          "kind": "UNIMPLEMENTED_PROFILE_ALTERNATIVE",
+          "proposedWording": "For kind14, recognition MUST inspect past zero or more leading characters drawn only from U+0020, U+0009, U+000A and U+000D. The first remaining character MUST determine recognition: if it is {, the content MUST be a candidate; otherwise it MUST remain non-dispatching. A candidate MUST begin with { there and MUST be parsed from the original unchanged content. U+FEFF BOM MUST NOT be skipped and MUST remain non-dispatching. Arrays and other text MUST remain non-dispatching. Malformed object candidates MUST refuse; exact profile discrimination, version/required-feature refusal and no-downgrade rules MUST be the same as option A. Trimming, general-whitespace skipping, normalization and hash-domain rewriting are forbidden.",
+          "readiness": "NEW_RECOGNITION_POLICY_REQUIRES_INDEPENDENT_EVIDENCE"
+        }
+      ],
+      "nonbindingRecommendation": "A is the reproducible lab reference. Production selection remains open with R08; no default production choice is made.",
+      "currentEvidenceAndLimits": [
+        "Existing lab behavior uses exact protocol NBDP/experiment, integer1 and empty required list, with an exact schema. This worksheet allocates no production discriminator or extension.",
+        "RFC8259 defines precisely four JSON whitespace characters. BOM is separate; parsers may ignore it but this proposal explicitly does not recognize it. Matching a parsed discriminator is distinct from malformed-key diagnostic ordering, which remains an open lab parity issue."
+      ],
+      "adoptionPrerequisites": [
+        "R08 must select exact recognition/discriminator/schema/extension policy; ensure no effect or automatic reply from non-dispatching content. Preserve all existing S0-S4 checks before S5."
+      ],
+      "proposedAcceptanceCriteriaNotExecuted": [
+        "Future controls distinguish literal object, four individual/combined JSON whitespace prefixes, BOM, whitespace+BOM, arrays, plain text, foreign discriminator, malformed candidate, unsupported version and required feature. If A is selected, whitespace-prefixed objects MUST remain non-dispatching; if B is selected, a literal object after zero or more of the four allowed whitespace characters MUST be recognized consistently as a candidate. Both exclude BOM and nonobjects from recognition.",
+        "Compare exact original authenticated content/hash and non-dispatch/fetch/effect traces; no stable public diagnostic codes are allocated here."
+      ],
+      "ownerRoles": [
+        "architect",
+        "security",
+        "qa"
+      ],
+      "dependencies": [
+        "R08",
+        "Q07",
+        "Q11",
+        "Q12",
+        "Q26",
+        "R03-D05",
+        "R03-D07"
+      ]
+    },
+    {
+      "id": "R03-D07",
+      "title": "Decoded Unicode scalar contract",
+      "decisionStatus": "UNSELECTED",
+      "selectedOption": null,
+      "clauseRefs": [
+        "C02",
+        "C07"
+      ],
+      "gapRefs": [],
+      "evidenceRefs": [
+        "scalar-target",
+        "scalar-C04-regression"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "label": "Reject surviving unpaired surrogates",
+          "kind": "CANDIDATE_CLAUSE",
+          "proposedWording": "At each existing JSON parse boundary S1, S2, S3 and recognized S5, decoded strings and object keys MUST contain only Unicode scalar values; surviving unpaired UTF-16 surrogates MUST refuse before shape/schema checks at that boundary. Existing scanner/token/depth checks and authentication precedence MUST be preserved. Valid surrogate pairs/non-BMP scalars, NUL, NFC/NFD distinctions and exact content/tag/hash values MUST remain unchanged. This rule MUST NOT introduce JSON parsing of non-candidate chat or kind15 URL content.",
+          "readiness": "SCOPED_IMPLEMENTATION_EVIDENCE_NOT_ADOPTED"
+        },
+        {
+          "id": "B",
+          "label": "Defer pending reversible string model",
+          "kind": "DEFERRED_RESEARCH_CONTRACT",
+          "proposedWording": "If grammar-permitted unpaired-surrogate escapes are to be accepted, adoption MUST remain deferred until an exact reversible cross-language string, serialization and hashing representation is specified and independently implemented/tested. Replacement with U+FFFD, normalization or silent re-encoding MUST NOT substitute for that contract. Existing Rust String/Value cannot represent these lone values.",
+          "readiness": "BLOCKED_NO_COMPLETE_IMPLEMENTABLE_ALTERNATIVE_SPECIFIED"
+        }
+      ],
+      "nonbindingRecommendation": "Prefer A for exact decoded-scalar clause review of the latest tested selection. B is deferred research, not an equivalent ready implementation.",
+      "currentEvidenceAndLimits": [
+        "Latest scalar-target is PASS32/64 and unchanged C04 regression PASS44/88, each with actual independent QA repeat and security review. No latest-source full67/48/140 repeat is recorded.",
+        "Historical JS11 differences versus Rust0/parity11 include two accepted inputs and nine later-refusal diagnostics, with no trace difference or assigned severity. Original negatives remain. Scalar-only acceptance restricts JSON grammar; it does not make all lone-surrogate escapes universally invalid JSON. Literal U+FFFD is valid and does not certify source bytes."
+      ],
+      "adoptionPrerequisites": [
+        "Review exact decoded-boundary restriction separately from raw byte acquisition, scanner precedence, malformed-key diagnostics and production schemas."
+      ],
+      "proposedAcceptanceCriteriaNotExecuted": [
+        "Future clause acceptance must map surviving lone high/low surrogates in keys/values across the four existing boundaries and valid escaped/literal pairs, NUL and normalization distinctions to exact recorded/future cases.",
+        "Keep hash/content equality and no-effect ordering evidence; do not describe string-only coverage as invalid-UTF8 byte coverage."
+      ],
+      "ownerRoles": [
+        "architect",
+        "security",
+        "qa"
+      ],
+      "dependencies": [
+        "Q04",
+        "Q07",
+        "Q10",
+        "E04",
+        "R03-D06",
+        "R03-D08"
+      ]
+    },
+    {
+      "id": "R03-D08",
+      "title": "Raw UTF8 acquisition ownership",
+      "decisionStatus": "UNSELECTED",
+      "selectedOption": null,
+      "clauseRefs": [
+        "C02",
+        "C07"
+      ],
+      "gapRefs": [],
+      "evidenceRefs": [],
+      "options": [
+        {
+          "id": "A",
+          "label": "Strict byte decoder in validation pipeline",
+          "kind": "UNIMPLEMENTED_BOUNDARY_ALTERNATIVE",
+          "proposedWording": "The byte-acquisition/validation pipeline MUST reject invalid UTF8 without replacement before interpreting protocol JSON. At decrypted boundaries, the enclosing signature and NIP44 authentication MUST complete before strict decoding and JSON interpretation of the resulting plaintext. Logical S0 local-input validation MUST precede protocol JSON processing/decryption. The reviewed API MUST identify the exact byte owner, decoder and failure boundary; no replacement-decoded string may certify original-byte validity.",
+          "readiness": "NOT_EXECUTED_EXACT_BYTE_API_AND_ORDERING_REQUIRED"
+        },
+        {
+          "id": "B",
+          "label": "Strict acquisition adapter before string core",
+          "kind": "UNIMPLEMENTED_BOUNDARY_ALTERNATIVE",
+          "proposedWording": "A separately reviewed strict byte-acquisition adapter MAY deliver Unicode-scalar-valid strings to a validation core, provided the complete pipeline enforces the same invalid-byte rejection, no-replacement and enclosing-authentication order as option A. Caller booleans or attestations MUST NOT substitute for byte-boundary evidence. A string-only core may claim only its declared string subset; full byte-profile conformance MUST include the adapter and source-bound invalid-byte evidence. External framing acquisition does not authorize protocol JSON interpretation before logical S0.",
+          "readiness": "NOT_EXECUTED_EXACT_ADAPTER_CONTRACT_AND_ORDERING_REQUIRED"
+        }
+      ],
+      "nonbindingRecommendation": "Do not select a boundary owner until the exact API and authentication/decoder ordering are specified. A/B divide responsibility; neither waives strictness.",
+      "currentEvidenceAndLimits": [
+        "No raw-invalidUTF8 experiment was executed for this worksheet or established by the scalar32/64 suite. Re-encoding an already replacement-decoded string cannot recover original byte validity.",
+        "RFC3629 excludes surrogate encodings; JSON ASCII escape syntax is a different layer. No new crypto primitive, public error code or native-frame acquisition oracle is allocated. Existing limits do not prove complete frame, CPU, allocation or queue safety."
+      ],
+      "adoptionPrerequisites": [
+        "Specify exact byte-bearing entrypoints and plaintext ownership, strict decoder behavior, authenticated-decryption/signature ordering, framing/resource limits and independent review. Then scope any implementation and runtime evidence separately."
+      ],
+      "proposedAcceptanceCriteriaNotExecuted": [
+        "Proposed future vectors distinguish overlong, truncated, invalid continuation and UTF8-surrogate byte encodings from valid U+FFFD bytes, valid non-BMP UTF8 and literal ASCII surrogate escapes.",
+        "Independent source-bound results must show invalid bytes refuse without replacement or effects, authenticated envelopes are checked before decrypted plaintext interpretation, and S0 is not bypassed by protocol parsing. These vectors are NOT EXECUTED."
+      ],
+      "ownerRoles": [
+        "architect",
+        "security",
+        "qa"
+      ],
+      "dependencies": [
+        "Q04",
+        "Q07",
+        "Q10",
+        "E04",
+        "R03-D07"
+      ]
+    }
+  ],
+  "evidenceIndex": [
+    {
+      "id": "canonical-E01",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "historical",
+      "report": "experiments/results/E01.md",
+      "descriptionsPerRun": null,
+      "candidateChecksPerRun": 140,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Canonical record retained; helper acceptance is not strict validation; no latest-source certification.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_COMPLETE_QA_RERUN_RECORDED",
+      "qaEvidenceRecord": "experiments/results/qa-review.md"
+    },
+    {
+      "id": "canonical-E02",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "historical",
+      "report": "experiments/results/E02.md",
+      "descriptionsPerRun": null,
+      "candidateChecksPerRun": 22,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "PARTIAL22; missing ordinary-client control. Adapter exchange/file stubs do not prove ordinary-client behavior or file retrieval.",
+      "independentQaRepeatRecorded": false,
+      "qaEvidenceMode": "RESULT_SOURCE_REVIEW_NO_COMPLETE_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/results/qa-review.md"
+    },
+    {
+      "id": "recipient-stage",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_STAGE_ONLY",
+      "sourceRevision": "recipient-count",
+      "report": "experiments/remediations/r03-recipient-count/REVIEW.md",
+      "descriptionsPerRun": 10,
+      "candidateChecksPerRun": null,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Two original stage disagreements retained; no complete signed-wire evidence from this stage alone.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SOURCE_BOUND_STAGE_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-recipient-count/REVIEW.md"
+    },
+    {
+      "id": "recipient-wire",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "recipient-count",
+      "report": "experiments/remediations/r03-recipient-wire/REVIEW.md",
+      "descriptionsPerRun": 9,
+      "candidateChecksPerRun": 9,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Actual full signed-wire baseline FAIL4 and corrected9, independent same-wire QA. No business effects.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-recipient-wire/REVIEW.md"
+    },
+    {
+      "id": "S0-target",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "local-preflight",
+      "report": "experiments/remediations/r03-local-preflight/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": 48,
+      "candidateChecksPerRun": 94,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "46 common plus two JS-native rows. Original70 oracle deviations/38 rows and12 parity rows remain; three simulated runner-failure branches are not protocol cases.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-local-preflight/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "S0-reference",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "local-preflight",
+      "report": "experiments/remediations/r03-s0-e01-reference/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": null,
+      "candidateChecksPerRun": 140,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Two explicit incoming-role caller adaptations; all140 assertions/order retained.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-s0-e01-reference/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "archive-target",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "archive-context",
+      "report": "experiments/remediations/r03-archive-context/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": 67,
+      "candidateChecksPerRun": 130,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "63 common plus four native rows. Baseline90 new-API deviations/47 descriptions, parity0; not an unsafe-consumer finding.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-archive-context/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "archive-S0-regression",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "archive-context",
+      "report": "experiments/remediations/r03-archive-s0-regression/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": 48,
+      "candidateChecksPerRun": 94,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Also94 S0 baseline checks; only two previously reviewed explicit-false archive oracle additions.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-archive-s0-regression/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "archive-reference",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "archive-context",
+      "report": "experiments/remediations/r03-archive-e01-reference/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": null,
+      "candidateChecksPerRun": 140,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Caller-adapted reference; exact assertions/order. Not latest scalar-source evidence.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-archive-e01-reference/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "arity-target",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "recipient-arity",
+      "report": "experiments/remediations/r03-recipient-arity/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": 44,
+      "candidateChecksPerRun": 88,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Baseline22 profile restrictions/11 descriptions, parity0. Initial empty-tag recipe HOLD/correction retained.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-recipient-arity/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "arity-archive-regression",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "recipient-arity",
+      "report": "experiments/remediations/r03-arity-regressions/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": 67,
+      "candidateChecksPerRun": 130,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Component archive67; actual primary/independent QA. Same revisions as arity-target, not decoded-scalars.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-arity-regressions/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "arity-S0-regression",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "recipient-arity",
+      "report": "experiments/remediations/r03-arity-regressions/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": 48,
+      "candidateChecksPerRun": 94,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Component s0reg48; actual primary/independent QA. Same revisions as arity-target, not decoded-scalars.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-arity-regressions/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "arity-reference",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "recipient-arity",
+      "report": "experiments/remediations/r03-arity-regressions/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": null,
+      "candidateChecksPerRun": 140,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Component reference140; actual primary/independent QA. Same revisions as arity-target, not decoded-scalars.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-arity-regressions/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "scalar-target",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "decoded-scalars",
+      "report": "experiments/remediations/r03-unicode-scalars/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": 32,
+      "candidateChecksPerRun": 64,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "Four parsed layers,25 fixtures,7 valid Unicode controls. Baseline JS2 accepts+9 diagnostic differences; Rust0/parity11; raw-byte UTF8 not covered.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-unicode-scalars/RUNTIME_REVIEW.md"
+    },
+    {
+      "id": "scalar-C04-regression",
+      "idNamespace": "LOCAL_OVERLAY_INDEX_NOT_CANONICAL_EXPERIMENT_ID",
+      "evidenceType": "OBSERVED_RUNTIME",
+      "sourceRevision": "decoded-scalars",
+      "report": "experiments/remediations/r03-unicode-scalars/RUNTIME_REVIEW.md",
+      "descriptionsPerRun": 44,
+      "candidateChecksPerRun": 88,
+      "independentQaAndSecurityRecorded": true,
+      "limitations": "All88 full candidate results equal original C04. No latest-source67/48/140 rerun occurred.",
+      "independentQaRepeatRecorded": true,
+      "qaEvidenceMode": "ACTUAL_SCOPED_QA_REPEAT_RECORDED",
+      "qaEvidenceRecord": "experiments/remediations/r03-unicode-scalars/RUNTIME_REVIEW.md"
+    }
+  ],
+  "sourceLineage": [
+    {
+      "id": "historical",
+      "sources": [
+        {
+          "path": "experiments/shared/transport.mjs",
+          "bytes": 6421,
+          "sha256": "0c6f43c1f17b6b898b05cebb72f43dfacf19cfbb2203bbd2d4c7676abf39fb18"
+        },
+        {
+          "path": "experiments/shared/rust/src/main.rs",
+          "bytes": 12938,
+          "sha256": "95e05dde513e57d5e32830e8639632f34627bb34239c7e5916096fd3686edcba"
+        }
+      ]
+    },
+    {
+      "id": "recipient-count",
+      "sources": [
+        {
+          "path": "experiments/shared/transport.mjs",
+          "bytes": 6421,
+          "sha256": "0c6f43c1f17b6b898b05cebb72f43dfacf19cfbb2203bbd2d4c7676abf39fb18"
+        },
+        {
+          "path": "experiments/remediations/r03-recipient-count/variant/main.rs",
+          "bytes": 13080,
+          "sha256": "052a635637c3e6f748e844c541ba32bf4534a4b60976726c29118a16bd367090"
+        }
+      ]
+    },
+    {
+      "id": "local-preflight",
+      "sources": [
+        {
+          "path": "experiments/remediations/r03-local-preflight/variant/transport.mjs",
+          "bytes": 6847,
+          "sha256": "13fbf21364b0c235d1d4ac0d710891dc0b467eca9177887b53e6a7f0da09e8d5"
+        },
+        {
+          "path": "experiments/remediations/r03-local-preflight/variant/main.rs",
+          "bytes": 13325,
+          "sha256": "124dd4420f95cac01c0d7f4edbe806b1d862006d6a1dc6914a0991023ffd4dc8"
+        }
+      ]
+    },
+    {
+      "id": "archive-context",
+      "sources": [
+        {
+          "path": "experiments/remediations/r03-archive-context/variant/transport.mjs",
+          "bytes": 7565,
+          "sha256": "da1f39ea8aa0066dbe3db5d3aae0f5e18e033a0cb2cfafba2827c190b8d7ee79"
+        },
+        {
+          "path": "experiments/remediations/r03-archive-context/variant/main.rs",
+          "bytes": 13857,
+          "sha256": "5123ada629b9a624c4ade45d5bec7fcac55d780f80972c7563092bd99b337eac"
+        }
+      ]
+    },
+    {
+      "id": "recipient-arity",
+      "sources": [
+        {
+          "path": "experiments/remediations/r03-recipient-arity/variant/transport.mjs",
+          "bytes": 7691,
+          "sha256": "0acbbc47ef0bd426340cb435688908cac0e82bb6ad629db2d6a337fd1931bdd3"
+        },
+        {
+          "path": "experiments/remediations/r03-recipient-arity/variant/main.rs",
+          "bytes": 13971,
+          "sha256": "94aa139b3c0acd8b8d3237ea638452e9d766f19047af76af88c5489671db7333"
+        }
+      ]
+    },
+    {
+      "id": "decoded-scalars",
+      "sources": [
+        {
+          "path": "experiments/remediations/r03-unicode-scalars/variant/transport.mjs",
+          "bytes": 8102,
+          "sha256": "fc5ab2174e5870c26f8c8dc122886308f213d8f69f8ae53f57e8c069f48b7ce2"
+        },
+        {
+          "path": "experiments/remediations/r03-unicode-scalars/variant/main.rs",
+          "bytes": 13971,
+          "sha256": "94aa139b3c0acd8b8d3237ea638452e9d766f19047af76af88c5489671db7333"
+        }
+      ]
+    }
+  ],
+  "deferredBoundaries": [
+    "C01 final carrier selection remains conditionally Option B; no new NIP/kind.",
+    "Whole resource/frame/CPU/allocation/queue budgets, diagnostic normalization and production schema remain open.",
+    "C08/G-KIND15-CONTEXT stays pending metadata only; R04/R05 authenticated correlation, commitment, retrieval and privacy gates precede any context-qualified file handling.",
+    "R04 multi-file mapping; R05 Q08/Q27 profile, durable nonce and byte-integration; R06/R07 parallel-device authority/replay/conflict and later E08/E09/E12 remain separate.",
+    "G0/G1/G2/G3 adoption and production SDK remain ungranted. Baseline NIP44 provides no FS/PCS; parallel authorized devices remain required."
+  ],
+  "adoptionProcedure": [
+    "Review exact clause/option text against pinned evidence and cross-RFC dependencies; record independent findings.",
+    "Record an explicit scoped normative decision and rationale in a later decision record. This worksheet leaves every selectedOption null; review acceptance is not adoption.",
+    "For an unimplemented/blocked option, finish its specified contract and separately scope candidate changes and independent evidence. No automatic implementation or rerun follows.",
+    "Evaluate clause-specific evidence without requiring every experiment to PASS. E02 may correctly remain PARTIAL for ordinary clients outside NBDP conformance; preserve canonical E04/E06 prerequisites without a waiver."
+  ],
+  "canonicalDependencies": {
+    "E04": "E01 PASS and E02 PASS",
+    "E06": "E01 PASS, E02 PASS, E05 PASS and reviewed attachment profile"
+  },
+  "historicalEvidenceBoundary": "All earlier failures/source-only gaps and prior MEDIUM E02 documentation correction remain in their immutable handoffs. E02 has independent result/source review, not a recorded complete independent22 repeat. Latest scalar evidence does not inherit predecessor full-suite passes.",
+  "workPerformed": {
+    "experimentsExecuted": false,
+    "runtimeSourcesChanged": false,
+    "normativeChoicesSelected": false,
+    "gitMutationsOrPublication": false
+  }
+}

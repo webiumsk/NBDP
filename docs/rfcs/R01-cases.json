@@ -1,0 +1,227 @@
+{
+  "title": "R01 independent abstract principles and terminology cases",
+  "status": "NOT_EXECUTED",
+  "candidateStatus": "PROVISIONAL_DRAFT_NOT_ADOPTED",
+  "specification": "R01-principles-and-terminology.md",
+  "representation": "Independent conceptual descriptions, not serialized protocol inputs, signed wire vectors, cryptographic known-answer tests or implementation conformance results.",
+  "interpretation": "Each assumedInput is a complete hypothetical premise for that case. Labels are opaque and introduce no keys, hashes, wire fields, authority grammar or approved policy. An assertion described as qualified is assumed to pass the separately reviewed checks required for that predicate; this corpus does not perform those checks. Expected conceptual outcomes are proposals, never observed outcomes.",
+  "execution": "No protocol-vector execution, cryptography, attachment retrieval, network experiment or outcome evaluation was performed for this corpus.",
+  "cases": [
+    {
+      "id": "R01-01-independent-implementations",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P01", "P10"],
+      "assumedInput": {"endpoints": ["CLIENT-A", "CLIENT-B"], "vendors": ["VENDOR-A", "VENDOR-B"], "databases": ["STORE-A", "STORE-B"], "selectedProfile": "PROFILE-P", "premise": "Both independently implement every required acceptance and attachment gate of PROFILE-P; no optional integration is selected."},
+      "viewpoint": "A reviewer assessing architecture dependence, without executing either endpoint.",
+      "expectedConceptualOutcome": "Different vendors and local storage choices are permitted; no Satflux, Evolu, common SDK or central operator requirement follows.",
+      "prohibitedInference": "The assumed premise is not actual independent interoperability evidence."
+    },
+    {
+      "id": "R01-02-mandatory-vendor-service",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P01"],
+      "assumedInput": {"proposal": "Require every endpoint to obtain an account at VENDOR-SERVICE before sending any NBDP operation.", "purpose": "Basic core participation, not an explicitly optional adapter."},
+      "viewpoint": "A core architecture reviewer.",
+      "expectedConceptualOutcome": "Identify an architecture conflict requiring correction or a separately approved scope decision; do not introduce the dependency through terminology.",
+      "prohibitedInference": "A useful optional service is not automatically mandatory infrastructure."
+    },
+    {
+      "id": "R01-03-format-and-compliance-boundary",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P01", "P04"],
+      "assumedInput": {"document": "DOCUMENT-A", "validator": "FORMAT-VALIDATOR-A", "reportedPredicate": "DOCUMENT-A passed FORMAT-PROFILE-A", "businessDecision": "Absent", "complianceExportAuthorization": "Absent"},
+      "viewpoint": "A recipient holding only the named format-validation result.",
+      "expectedConceptualOutcome": "Retain the bounded format result without inferring business acceptance, universal legal compliance or permission to export/report.",
+      "prohibitedInference": "Core participation does not require this validator or document format."
+    },
+    {
+      "id": "R01-04-optional-adapter-cannot-waive-gates",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P01", "P05"],
+      "assumedInput": {"selectedProfile": "PROFILE-P", "requiredGate": "Verify attachment original-byte commitment", "adapter": "ADAPTER-A", "adapterClaim": "Optional integration; therefore skip required commitment verification", "verification": "Not performed"},
+      "viewpoint": "A recipient evaluating dispatch eligibility.",
+      "expectedConceptualOutcome": "Hold processing requiring that gate; optional integration cannot waive the required selected-profile check.",
+      "prohibitedInference": "No verified attachment or authorized business effect follows."
+    },
+    {
+      "id": "R01-05-authenticated-key-not-organization",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P02", "P04"],
+      "assumedInput": {"authenticatedAuthor": "KEY-A", "organizationClaim": "ORGANIZATION-O", "acceptedEnrollmentOrRepresentativeEvidence": "Absent", "signaturePremise": "Valid signature over the asserted message"},
+      "viewpoint": "A recipient deciding what the signature establishes.",
+      "expectedConceptualOutcome": "Record authenticated KEY-A authorship; organization identity, legal representation and action authority remain unestablished.",
+      "prohibitedInference": "A signed organization label is not independent representative proof."
+    },
+    {
+      "id": "R01-06-signer-session-is-not-user-authority",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P02", "P07"],
+      "assumedInput": {"signerEndpoint": "SIGNER-S", "clientSession": "SESSION-C", "intendedUserKey": "KEY-K", "knownPermission": "Session may request the reviewed signing method", "businessActionGrant": "Absent"},
+      "viewpoint": "The client interpreting signer-session approval.",
+      "expectedConceptualOutcome": "Keep endpoint, session, intended signing key and business permission distinct; no business authority is obtained from session approval.",
+      "prohibitedInference": "SIGNER-S and SESSION-C are not automatically organization or device principals."
+    },
+    {
+      "id": "R01-07-decryption-access-not-action-authority",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P02", "P05", "P07"],
+      "assumedInput": {"destination": "DEVICE-D", "decryption": "Successful under the selected profile", "document": "DOCUMENT-A", "currentDecisionAuthority": "Not established"},
+      "viewpoint": "DEVICE-D after reading retained content.",
+      "expectedConceptualOutcome": "Readable content does not authorize acceptance, payment, administration or delegation; effects remain subject to qualified local authority.",
+      "prohibitedInference": "Archive readability is not current authority."
+    },
+    {
+      "id": "R01-08-byte-commitment-not-operation-identity",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P03"],
+      "assumedInput": {"operationA": "OPERATION-A", "operationB": "OPERATION-B", "qualifiedScope": "SCOPE-S", "originalByteCommitmentRelation": "Equal authenticated original-byte assertions", "operationRelation": "Distinct logical operations with different purposes; neither is claimed a duplicate"},
+      "viewpoint": "A local operation ledger reviewer.",
+      "expectedConceptualOutcome": "Keep logical operation identity distinct from document commitment; equal original-byte assertions alone do not merge the operations or authorize either effect.",
+      "prohibitedInference": "No global document ID or new commitment encoding is introduced."
+    },
+    {
+      "id": "R01-09-copy-and-representation-distinction",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P03", "P05", "P07"],
+      "assumedInput": {"logicalOperation": "OPERATION-A", "views": ["Qualified incoming view", "Qualified sender archive view"], "transportWraps": ["WRAP-A", "WRAP-B"], "archiveAttribution": "Separately qualified expected remote recipient and context", "operationContentRelation": "Identical immutable operation subject"},
+      "viewpoint": "A ledger that has both qualified views.",
+      "expectedConceptualOutcome": "Retain copy provenance without treating copy role or wrapping as a fresh operation/effect.",
+      "prohibitedInference": "Archive role alone does not qualify attribution."
+    },
+    {
+      "id": "R01-10-revision-number-does-not-win",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P03", "P06", "P07"],
+      "assumedInput": {"document": "DOCUMENT-A", "records": [{"revision": "REVISION-LOW", "authority": "Qualified"}, {"revision": "REVISION-HIGH", "authority": "Unestablished"}], "claim": "Choose REVISION-HIGH solely because its revision ordering is larger"},
+      "viewpoint": "A workflow reconciling document records.",
+      "expectedConceptualOutcome": "Do not select authority or a business winner from revision ordering; preserve records and apply the reviewed relationship/authority rules.",
+      "prohibitedInference": "No revision grammar or ordering algorithm is adopted."
+    },
+    {
+      "id": "R01-11-relay-ok-has-limited-viewpoint",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P04", "P09"],
+      "assumedInput": {"senderObservation": "Relay accepted a publication attempt", "recipientAssertion": "Absent", "retentionEvidence": "Absent", "blobAvailabilityEvidence": "Absent"},
+      "viewpoint": "The sender observing relay OK.",
+      "expectedConceptualOutcome": "Record only observed relay acceptance; recipient receipt, retention, blob availability and business decision remain unestablished.",
+      "prohibitedInference": "A relay acknowledgment does not prove the H=7 objective."
+    },
+    {
+      "id": "R01-12-remote-integrity-assertion-not-own-verification",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P04"],
+      "assumedInput": {"remoteIssuer": "QUALIFIED-ISSUER-A", "assertion": "Bound original bytes passed the selected integrity checks", "observerBlob": "Absent", "assertionChecks": "All separately required authentication, subject and issuer checks assumed satisfied"},
+      "viewpoint": "An observer holding the qualified assertion but no blob.",
+      "expectedConceptualOutcome": "Record a remote assertion with provenance; neither label it local byte verification nor declare it false solely because the observer lacks bytes.",
+      "prohibitedInference": "Cryptography does not prove the issuer honestly ran the checks."
+    },
+    {
+      "id": "R01-13-own-bytes-not-business-acceptance",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P04", "P05"],
+      "assumedInput": {"observer": "CLIENT-A", "originalSnapshot": "SNAPSHOT-A", "byteChecks": "All selected-profile integrity/count checks assumed satisfied on SNAPSHOT-A", "businessDecision": "Absent"},
+      "viewpoint": "CLIENT-A after local technical verification.",
+      "expectedConceptualOutcome": "Record the bounded local integrity result for SNAPSHOT-A without manufacturing business acceptance or payment authorization.",
+      "prohibitedInference": "A format result or another endpoint's checks do not follow."
+    },
+    {
+      "id": "R01-14-missing-ack-preserves-unknown-effect",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P04", "P06", "P07"],
+      "assumedInput": {"effectIntent": "INTENT-A", "externalSinkRequest": "Sent before crash", "sinkOutcome": "Unknown", "acknowledgment": "Absent", "reconciliation": "Not completed"},
+      "viewpoint": "The restarted client with uncertain external outcome.",
+      "expectedConceptualOutcome": "Preserve uncertainty and hold blind repetition pending sink reconciliation under the same reviewed operation scope.",
+      "prohibitedInference": "No acknowledgment does not prove no effect or remote business rejection; R01 adds no state enum."
+    },
+    {
+      "id": "R01-15-conflicting-qualified-parallel-decisions",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P06", "P07"],
+      "assumedInput": {"subject": "Same qualified document/action scope", "decisionA": {"issuer": "DEVICE-A", "authority": "Qualified", "outcome": "Accept", "causalRelation": "Concurrent with DECISION-B"}, "decisionB": {"issuer": "DEVICE-B", "authority": "Qualified", "outcome": "Reject", "causalRelation": "Concurrent with DECISION-A"}, "resolution": "Absent"},
+      "viewpoint": "A replica holding both decisions and the same applicable policy.",
+      "expectedConceptualOutcome": "Retain both heads/provenance, expose the R06 conflict and hold automatic irreversible effects pending qualified resolution.",
+      "prohibitedInference": "Neither latest timestamp nor a chosen single device silently wins."
+    },
+    {
+      "id": "R01-16-unsupported-is-not-business-rejection",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P05", "P06"],
+      "assumedInput": {"requiredSemantics": "PROFILE-UNSUPPORTED", "localSupport": "Absent", "businessDecision": "Absent", "untrustedInput": "Requests automatic fallback to weaker semantics"},
+      "viewpoint": "A recipient evaluating supported processing.",
+      "expectedConceptualOutcome": "Do not process under guessed/weaker semantics or manufacture a negative business decision; apply the reviewed bounded unsupported/pending policy.",
+      "prohibitedInference": "No automatic reply, schema fetch or new error format is required by R01."
+    },
+    {
+      "id": "R01-17-local-policy-cannot-waive-validation",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P01", "P05"],
+      "assumedInput": {"selectedProfile": "PROFILE-P", "requiredSignatureCheck": "Failed", "localPreference": "Trust this familiar display name anyway", "dispatch": "Not yet performed"},
+      "viewpoint": "The validator-to-workflow boundary.",
+      "expectedConceptualOutcome": "Prevent profile dispatch/effects through the failed mandatory gate; a friendly name or permissive application preference cannot waive it.",
+      "prohibitedInference": "This is not a new cryptographic test or proof that an implementation rejects the input."
+    },
+    {
+      "id": "R01-18-partition-does-not-prove-current-authority",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P06", "P07", "P09"],
+      "assumedInput": {"device": "DEVICE-A", "cachedAuthority": "Previously qualified grant", "authorityFrontier": "Freshness unresolved during partition", "revocationVisibility": "No new revocation observed, completeness unknown", "freshnessPolicy": "Not yet approved"},
+      "viewpoint": "An offline counterparty considering a new irreversible effect.",
+      "expectedConceptualOutcome": "Do not infer current globally complete authority from silence; preserve uncertainty and require the separately reviewed action/freshness policy.",
+      "prohibitedInference": "H=7 is not a seven-day grant lifetime or permission to weaken parallel-device requirements."
+    },
+    {
+      "id": "R01-19-disconnected-sinks-not-global-exactly-once",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P04", "P07"],
+      "assumedInput": {"operation": "OPERATION-A", "sinks": ["SINK-A", "SINK-B"], "sinkRelationship": "Disconnected non-idempotent external systems with no shared transaction/idempotency domain", "laterRecordMerge": "Both replicas eventually receive the same records"},
+      "viewpoint": "A reviewer evaluating an exactly-once claim.",
+      "expectedConceptualOutcome": "Reject a global once-only guarantee from eventual merge alone; require declared local effect domains and conservative uncertainty/recovery handling.",
+      "prohibitedInference": "A replicated intent is not atomic commitment with both sinks; no mandatory coordinator is selected."
+    },
+    {
+      "id": "R01-20-rotation-deletion-not-forward-secrecy",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P08"],
+      "assumedInput": {"profile": "NIP-44 baseline", "historicalCiphertext": "Captured and retained by an adversary", "laterEvent": "Relevant long-term secret compromised after rotation and relay deletion request"},
+      "viewpoint": "A security disclosure reviewer.",
+      "expectedConceptualOutcome": "Disclose possible historical exposure and no baseline FS/PCS; deletion/rotation does not retroactively protect captured content.",
+      "prohibitedInference": "A future stronger-profile flag or E16 mention does not implement that profile."
+    },
+    {
+      "id": "R01-21-metadata-observer-boundary",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P08"],
+      "assumedInput": {"transport": "Encrypted application content over TLS", "observerA": "Relay operator terminating TLS and receiving the outer event and applicable AUTH", "observerB": "Passive TLS network observer without endpoint or TLS secrets", "observerC": "Blob operator serving stored ciphertext"},
+      "viewpoint": "A threat model comparing distinct observers.",
+      "expectedConceptualOutcome": "Attribute outer event/AUTH observations to observerA and storage request/ciphertext observations to observerC; do not ascribe readable outer fields to observerB merely from timing/traffic visibility.",
+      "prohibitedInference": "No endpoint-anonymity or complete private-metadata concealment guarantee follows."
+    },
+    {
+      "id": "R01-22-offline-target-is-conditional",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P09", "P10"],
+      "assumedInput": {"objective": "H=7 days offline, lab relay/blob R=10 days", "requiredCopies": "All copies lost before recipient recovery", "evidence": "Accelerated simulation only, no real-duration soak"},
+      "viewpoint": "A reviewer assessing an availability claim.",
+      "expectedConceptualOutcome": "Report unavailable/incomplete recovery with failed surviving-copy assumptions; identify missing real-duration evidence rather than declare an SLA or completed Q13.",
+      "prohibitedInference": "The scenario is hypothetical and supplies no new failed experiment result."
+    },
+    {
+      "id": "R01-23-ordinary-chat-versus-nbdp-evidence",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P05", "P10"],
+      "assumedInput": {"ordinaryClient": "Safely displays a text payload but has no NBDP interpreter", "independentNbdpInteroperabilityEvidence": "Not supplied by this ordinary client", "canonicalE02": "PARTIAL 22 with ordinary-client control evidence still missing"},
+      "viewpoint": "The project coordinator assessing evidence scope.",
+      "expectedConceptualOutcome": "Do not equate missing business interpretation with an NBDP protocol failure or new blocker; preserve the E02 evidence gap/status and seek independent NBDP semantics evidence within its proper scope.",
+      "prohibitedInference": "Hypothetical safe display does not itself complete the missing actual E02 control or waive E04/E06 dependencies."
+    },
+    {
+      "id": "R01-24-draft-review-is-not-gate-completion",
+      "status": "NOT_EXECUTED",
+      "clauses": ["P10"],
+      "assumedInput": {"documents": "Independently reviewed provisional RFCs", "historicalSignedWireParity": "FAIL 4 retained", "experimentalVariant": "Reviewed targeted correction and frozen E01 reference PASS 140/140", "canonicalRecords": "E01 PASS 140; E02 PARTIAL 22; E03 PASS 19; E05 PASS 25; E04/E06 NOT_EXECUTED", "blockers": ["Q01", "Q08", "Q13", "Q15", "Q27"], "separateSdkAuthorization": "Absent"},
+      "viewpoint": "A PO/reviewer assessing a proposed readiness claim.",
+      "expectedConceptualOutcome": "Retain distinct source, actual scoped results and proposed contracts; do not erase FAIL 4, claim the historical adapter fixed, close blockers or infer G0/G1/G2/G3 completion. E04 still needs E01+E02 PASS; E06 additionally needs E05 PASS and a reviewed attachment profile.",
+      "prohibitedInference": "No production SDK, new kind/NIP, deployment, experiment or publication authority is granted."
+    }
+  ]
+}
