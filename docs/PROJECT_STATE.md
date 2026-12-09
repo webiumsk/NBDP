@@ -141,9 +141,9 @@ E02 stays PARTIAL.
   `git add -f <path>` publishes one of them. Whether to publish, archive or delete these
   sets is an open housekeeping decision for the Product Owner; nothing is deleted without
   explicit approval.
-- **Links that do not resolve on GitHub.** Because of the publication scope, 68 relative
-  links in 17 published documents point at held-back files: 57 from nine R03 documents
-  under `docs/rfcs/` and 11 from R01, the G0 records, the sub-evidence policy and the
+- **Links that do not resolve on GitHub.** Because of the publication scope, 67 relative
+  links in 16 published documents point at held-back files: 57 from nine R03 documents
+  under `docs/rfcs/` and 10 from R01, the G0 records, the sub-evidence policy and the
   requirements set. Those documents are published byte-for-byte as written, so the links
   were not rewritten; the [RFC index](rfcs/README.md) and the
   [requirements index](requirements/README.md) carry the same notice. Every other relative

@@ -1,5 +1,7 @@
 # G0 permitted-use target: Product Owner input proposal
 
+> **Status notice, 2026-12-09 (coordinator).** This proposal is historical decision input. A later decision, the [target record](G0-invoices-credit-notes-target.md), selects assessment target B for invoices and credit notes. The proposal's text and its synthetic-research boundary are preserved: the selection approves no real-data use and no suitability claim. The text below is unchanged; deleting this paragraph and the blank line after it restores the reviewed file (SHA-256 `8b18f78e421e2a1d2cf24d11e157cf548e19b9c94245583ebb0ea10cdceae2b9`).
+
 Date: 2026-10-17. **DRAFT FUTURE DECISION INPUT — NO OPTION SELECTED.** This is a concrete package for independent security/QA review before a later owner question, not an approval request now.
 It selects no production use, sensitivity allowlist, security claim, architecture gate, SDK, deployment or real-data experiment. The project is not blocked by preparing this input.
 The present actual boundary remains synthetic research only. Keep that boundary until the owner supplies a concrete intended target and the applicable technical gates pass.

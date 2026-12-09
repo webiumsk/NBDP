@@ -1,5 +1,7 @@
 # G0: concrete next suitability target and evidence addendum
 
+> **Status notice, 2026-12-09 (coordinator).** The "OWNER TARGET UNSELECTED" wording and the open A/B/C question below are historical. The Product Owner later selected G0 assessment target B, narrowed to invoices and credit notes; the current decision is the [target record](G0-invoices-credit-notes-target.md), extended by the [IBAN and contact clarification](G0-bank-contact-data-clarification.md). That selection names an assessment target only: suitability is not approved and the actual boundary remains synthetic research. The text below is unchanged; deleting this paragraph and the blank line after it restores the reviewed file (SHA-256 `e16d990b2639fc938b06752a2c79f54fbc93b4cef979b968c2a632029693b836`).
+
 Date: 2026-10-17. **REVIEW INPUT — OWNER TARGET UNSELECTED.** This adds a concrete future target and an actual evidence checkpoint to the unchanged [original proposal](G0-permitted-use-proposal.md). It selects no permitted real-data use or security suitability claim. The current actual boundary remains synthetic research.
 
 ## Completed evidence and exact limits
