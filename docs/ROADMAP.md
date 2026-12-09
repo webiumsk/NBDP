@@ -69,9 +69,11 @@ proposed: it would replace reviewed technical conditions with a scope waiver.
    laboratory clause parts; G0 threat-model work for target B; and one open review
    finding on the [invoice approval proposal](requirements/invoice-approval-proposal.md):
    while a decision node waits for a missing parent, the text does not say whether only
-   that node or the whole subject/action projection is held, and scenario IC-16 gives no
-   expected observation for that interval. Both files are hash-pinned reviewed inputs, so
-   the correction needs architect authorship and independent QA/security review.
+   that node or the whole subject/action projection is held. Scenario IC-16 specifies that
+   the node itself stays pending until its dependency is qualified, but not what the
+   subject/action projection shows during that interval. Both files are hash-pinned
+   reviewed inputs, so the correction needs architect authorship and independent
+   QA/security review.
 4. **Housekeeping decision:** disposition of the local-only evidence sets (about 3.1 GiB)
    and of the system-disk shortage.
 
