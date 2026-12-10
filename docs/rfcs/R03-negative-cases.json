@@ -1,0 +1,1920 @@
+{
+  "schemaVersion": 1,
+  "title": "R03 provisional abstract case descriptions, including positive controls",
+  "status": "NOT_EXECUTED",
+  "evidenceClass": "PROPOSED",
+  "targetRfc": "R03-encrypted-envelope.md",
+  "warning": "ABSTRACT STAGE INPUTS ONLY. NOT SIGNED-WIRE TEST VECTORS. No ciphertext, signatures, event IDs, secrets, new keys, execution results or conformance claims.",
+  "representation": {
+    "kind": "ABSTRACT_STAGE_SNAPSHOTS",
+    "mutationLanguage": "Select base, omit each named JSON-pointer path if present, then set each JSON-pointer path to its literal JSON value. Parent objects must exist except untrustedHints, which is an abstract external-hints object. Null is a literal value, never deletion. Arrays are replaced whole.",
+    "validPrefix": "For each post-authentication case assume coherent valid prior wrapping, IDs/signatures, decryption, types and lab document fields up to the named failure stage. Actual authentication is NOT supplied or verified here. S3 cases assume the prefix only up to the mutated general shape check. Changing a stage snapshot does not preserve a real rumor hash or seal/wrap validity.",
+    "omittedFields": "Full envelope IDs/document payload fields and signed/unsigned event objects are deliberately omitted. Assume required unmodified fields satisfy C07. Future wire fixtures must provide them and recompute/authenticate the entire chain.",
+    "outcomes": "Corpus-only expected descriptions, not adopted public error codes. All counters are proposed future assertions, not observed measurements.",
+    "authority": "A positive key/context tuple is local attribution only. It is not business authority, proof of enrollment or a globally unique conversation identifier.",
+    "execution": "No harness or experiment is authorized by this corpus."
+  },
+  "identities": {
+    "A": {
+      "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "provenance": "../../experiments/fixtures/generated/E01-positive-rumor.json:pubkey; existing public lab scalar1 identity"
+    },
+    "B": {
+      "pubkey": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "provenance": "../../experiments/fixtures/generated/E01-positive-rumor.json:tags[0][1]; existing public lab scalar2 identity"
+    },
+    "C": {
+      "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "provenance": "../../experiments/e01-envelope/test.mjs:third derived from documented public scalar3; also retained existing E01 corpus"
+    }
+  },
+  "sourceReferences": {
+    "javascript": "../../experiments/shared/transport.mjs",
+    "rust": "../../experiments/shared/rust/src/main.rs",
+    "existingCorpus": "../../experiments/fixtures/generated/E01-validation-corpus.json",
+    "existingEvidence": "../../experiments/results/E01.json",
+    "rfcClauses": "R03-encrypted-envelope.md",
+    "gaps": "G-ROLE-PIN, G-P-TAGS, G-ARCHIVE-CONTEXT and G-KIND15-CONTEXT refer to SOURCE findings and proposed coverage, not executed failures."
+  },
+  "bases": {
+    "incomingKind14": {
+      "local": {
+        "role": "incoming",
+        "localPubkey": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "expectedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+      },
+      "authenticated": {
+        "outerRecipient": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "sealAuthor": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "rumorAuthor": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "kind": 14,
+        "innerTags": [
+          [
+            "p",
+            "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+          ]
+        ],
+        "envelope": {
+          "protocol": "NBDP/experiment",
+          "version": 1,
+          "type": "document",
+          "from": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "to": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "context": "synthetic",
+          "required": []
+        }
+      }
+    },
+    "archiveKind14": {
+      "local": {
+        "role": "archive",
+        "localPubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "expectedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "expectedRemoteRecipient": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "expectedContext": "synthetic"
+      },
+      "authenticated": {
+        "outerRecipient": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "sealAuthor": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "rumorAuthor": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "kind": 14,
+        "innerTags": [
+          [
+            "p",
+            "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+          ]
+        ],
+        "envelope": {
+          "protocol": "NBDP/experiment",
+          "version": 1,
+          "type": "document",
+          "from": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "to": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "context": "synthetic",
+          "required": []
+        }
+      }
+    },
+    "incomingKind15": {
+      "local": {
+        "role": "incoming",
+        "localPubkey": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "expectedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+      },
+      "authenticated": {
+        "outerRecipient": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "sealAuthor": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "rumorAuthor": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "kind": 15,
+        "innerTags": [
+          [
+            "p",
+            "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+          ]
+        ],
+        "contentURL": "http://127.0.0.1/synthetic-stub"
+      }
+    },
+    "archiveKind15": {
+      "local": {
+        "role": "archive",
+        "localPubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "expectedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "expectedRemoteRecipient": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "expectedContext": "synthetic"
+      },
+      "authenticated": {
+        "outerRecipient": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "sealAuthor": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "rumorAuthor": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "kind": 15,
+        "innerTags": [
+          [
+            "p",
+            "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+          ]
+        ],
+        "contentURL": "http://127.0.0.1/synthetic-stub"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "role-valid-incoming-positive",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03",
+        "C04",
+        "C07"
+      ],
+      "stage": "S5",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": []
+      },
+      "expected": {
+        "outcome": "INCOMING_SCHEMA_ELIGIBLE_PIN_MATCH_ONLY",
+        "incomingDispatchEligibility": true,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Positive control: fixed local role, valid matching sender pin and one proper peer tag. Eligibility is not an actual effect or business authority."
+    },
+    {
+      "id": "role-missing",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {},
+        "omit": [
+          "/local/role"
+        ]
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Role must be explicitly supplied.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Missing role defaults to incoming.",
+        "rust": "Missing role selects nonarchive incoming branch."
+      }
+    },
+    {
+      "id": "role-unknown",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/role": "peer"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Unrecognized alias is not normalized.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Nonarchive selector takes incoming branch.",
+        "rust": "Nonarchive selector takes incoming branch."
+      }
+    },
+    {
+      "id": "role-null",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/role": null
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Supplied null is an invalid selector."
+    },
+    {
+      "id": "role-nonstring",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/role": 17
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "A numeric local selector cannot select the incoming branch."
+    },
+    {
+      "id": "role-missing-untrusted-hint",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/untrustedHints/role": "archive"
+        },
+        "omit": [
+          "/local/role"
+        ]
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "An untrusted hint cannot supply local role. Hints are abstract external input, not an allowed extra event field."
+    },
+    {
+      "id": "pin-absent-positive-unpinned",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03",
+        "C07"
+      ],
+      "stage": "S5",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": [
+          "/local/expectedSender"
+        ]
+      },
+      "expected": {
+        "outcome": "INCOMING_SCHEMA_ELIGIBLE_UNPINNED",
+        "incomingDispatchEligibility": true,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_ASSERTED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Absent property performs no pin assertion. No enrolled peer/conversation or business authority may be reported."
+    },
+    {
+      "id": "pin-foreign-valid",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/local/expectedSender": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "AUTHENTICATED_SENDER_PIN_MISMATCH",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MISMATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "A valid supplied public key must equal authenticated author A, not merely have valid syntax."
+    },
+    {
+      "id": "pin-empty",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedSender": ""
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Empty string is supplied malformed input, not absence.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Falsy pin bypasses optional equality check.",
+        "rust": "as_str returns empty string; equality with A rejects."
+      }
+    },
+    {
+      "id": "pin-null",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedSender": null
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Supplied null is not the absent property.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Null bypasses optional check.",
+        "rust": "Null is not as_str; optional check skipped."
+      }
+    },
+    {
+      "id": "pin-boolean",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedSender": true
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Only a valid lowercase64hex string can be supplied.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Truthy boolean reaches author comparison and rejects.",
+        "rust": "Boolean is not as_str; optional check skipped."
+      }
+    },
+    {
+      "id": "pin-object",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedSender": {
+            "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+          }
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Do not extract a key implicitly from another object."
+    },
+    {
+      "id": "pin-uppercase",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedSender": "79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "No normalization of a supplied key outside the proposed lowercase grammar."
+    },
+    {
+      "id": "p-absent",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C04"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": []
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "BILATERAL_RECIPIENT_PROFILE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Exactly one named p tag is required by the proposed subset."
+    },
+    {
+      "id": "p-duplicate-valid",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C04"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+            ],
+            [
+              "p",
+              "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "BILATERAL_RECIPIENT_PROFILE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Identical duplicate recipients are still two named tags."
+    },
+    {
+      "id": "p-valid-plus-missing-slot",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C04"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+            ],
+            [
+              "p"
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "BILATERAL_RECIPIENT_PROFILE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Count the malformed named p before extraction. This is the reachable source-level disagreement, not an executed regression.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "ps yields [B,undefined]; recipient count rejects.",
+        "rust": "peers drops missing slot; selected list [B] can continue for this coherent otherwise-valid input."
+      }
+    },
+    {
+      "id": "p-single-missing-slot",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C04"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p"
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "BILATERAL_RECIPIENT_PROFILE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Missing peer is rejected by both current recipient paths; it is not itself an acceptance disagreement."
+    },
+    {
+      "id": "p-valid-plus-empty-string",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C04"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+            ],
+            [
+              "p",
+              ""
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "BILATERAL_RECIPIENT_PROFILE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Empty string is still selected/countable in Rust.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Two named recipients reject.",
+        "rust": "as_str returns Some(empty); two selected recipients reject."
+      }
+    },
+    {
+      "id": "p-nonstring-number",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C02",
+        "C04"
+      ],
+      "stage": "S3",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+            ],
+            [
+              "p",
+              7
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "GENERAL_TAG_STRUCTURE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Non-string cells fail general shape BEFORE recipient extraction in both current adapters; no Rust acceptance is predicted."
+    },
+    {
+      "id": "p-nonstring-null",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C02",
+        "C04"
+      ],
+      "stage": "S3",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+            ],
+            [
+              "p",
+              null
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "GENERAL_TAG_STRUCTURE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Null cell fails both current shape validators, not merely the proposed tag-count rule."
+    },
+    {
+      "id": "p-relay-hint-outside-subset",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C01",
+        "C04"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+              "wss://hint.example.invalid"
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "BILATERAL_RECIPIENT_PROFILE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Valid broader Nostr syntax may be outside this proposed subset. Do not strip hint or label it invalid NIP traffic.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Current shape/recipient selector permits extra string cell.",
+        "rust": "Current shape/recipient selector permits extra string cell."
+      }
+    },
+    {
+      "id": "p-invalid-hex",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C04"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "not-a-key"
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "BILATERAL_RECIPIENT_PROFILE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS"
+      ],
+      "explanation": "Named peer value must match the exact key grammar."
+    },
+    {
+      "id": "archive-matched-positive",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C03",
+        "C05"
+      ],
+      "stage": "S6",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": []
+      },
+      "expected": {
+        "outcome": "MATCHED_ARCHIVE_LOCAL_TUPLE_ONLY",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": true,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Own author A, preserved remote B and synthetic context match both local expectations. This is coarse local attribution, not enrollment, global conversation identity or business authority."
+    },
+    {
+      "id": "archive-missing-remote",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C05"
+      ],
+      "stage": "S6",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": [
+          "/local/expectedRemoteRecipient"
+        ]
+      },
+      "expected": {
+        "outcome": "UNMATCHED_AUTHENTICATED_ARCHIVE",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Context alone cannot establish conversation attribution; preserve unmatched data."
+    },
+    {
+      "id": "archive-missing-context",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C05"
+      ],
+      "stage": "S6",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": [
+          "/local/expectedContext"
+        ]
+      },
+      "expected": {
+        "outcome": "UNMATCHED_AUTHENTICATED_ARCHIVE",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Current fixed context synthetic validation does not supply a locally expected context."
+    },
+    {
+      "id": "archive-missing-both",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C05"
+      ],
+      "stage": "S6",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": [
+          "/local/expectedRemoteRecipient",
+          "/local/expectedContext"
+        ]
+      },
+      "expected": {
+        "outcome": "UNMATCHED_AUTHENTICATED_ARCHIVE",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "No known-conversation claim when both local expectations are absent."
+    },
+    {
+      "id": "archive-remote-mismatch",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C05"
+      ],
+      "stage": "S6",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/local/expectedRemoteRecipient": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "UNMATCHED_AUTHENTICATED_ARCHIVE",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Valid envelope to B cannot be attributed to expected C even when context matches."
+    },
+    {
+      "id": "archive-context-mismatch",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C05"
+      ],
+      "stage": "S6",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/local/expectedContext": "other-local-context"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "UNMATCHED_AUTHENTICATED_ARCHIVE",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Authenticated envelope context remains valid synthetic; only the newly proposed local expectation differs."
+    },
+    {
+      "id": "archive-invalid-expected-remote",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C03",
+        "C05"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedRemoteRecipient": "bad"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Malformed supplied expectation is configuration refusal, not an absent expectation."
+    },
+    {
+      "id": "archive-invalid-expected-context",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C03",
+        "C05"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedContext": null
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Supplied null context is malformed; no implicit wildcard."
+    },
+    {
+      "id": "archive-own-author-mismatch",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C05"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/local/localPubkey": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "/authenticated/outerRecipient": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "ARCHIVE_LOCAL_AUTHOR_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Assumed coherent outer delivery to B cannot make authenticated author A a B-authored archive."
+    },
+    {
+      "id": "archive-sender-pin-is-not-remote-pin",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C03",
+        "C05"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/local/expectedSender": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "AUTHENTICATED_SENDER_PIN_MISMATCH",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MISMATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN",
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Archive sender pin compares authenticated own author A; distinct expectedRemoteRecipient B supplies remote expectation."
+    },
+    {
+      "id": "archive-invalid-wire-context",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind14",
+      "clauses": [
+        "C05",
+        "C07"
+      ],
+      "stage": "S5",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/envelope/context": "other-wire-context"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "RECOGNIZED_ENVELOPE_SCHEMA_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT"
+      ],
+      "explanation": "Changing the envelope away from synthetic already fails current lab schema; do not mislabel this as the missing-local-context source gap."
+    },
+    {
+      "id": "kind15-valid-incoming-positive",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind15",
+      "clauses": [
+        "C02",
+        "C08"
+      ],
+      "stage": "S5",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": []
+      },
+      "expected": {
+        "outcome": "PENDING_FILE_METADATA_ONLY",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-KIND15-CONTEXT"
+      ],
+      "explanation": "All authentication/routing/pin gates complete; no file callback or fetch is authorized by this draft."
+    },
+    {
+      "id": "kind15-wrong-recipient",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind15",
+      "clauses": [
+        "C02",
+        "C04",
+        "C08"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_RECIPIENT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-KIND15-CONTEXT"
+      ],
+      "explanation": "No file callback before rejecting wrong recipient, despite otherwise assumed valid authentication."
+    },
+    {
+      "id": "kind15-wrong-sender-pin",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind15",
+      "clauses": [
+        "C03",
+        "C08"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/local/expectedSender": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "AUTHENTICATED_SENDER_PIN_MISMATCH",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MISMATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN",
+        "G-KIND15-CONTEXT"
+      ],
+      "explanation": "Kind15 does not bypass optional valid pin equality."
+    },
+    {
+      "id": "kind15-invalid-local-role",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind15",
+      "clauses": [
+        "C03",
+        "C08"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/role": "file"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "File kind is not a third local receiver role."
+    },
+    {
+      "id": "kind15-malformed-duplicate-p",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind15",
+      "clauses": [
+        "C04",
+        "C08"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/authenticated/innerTags": [
+            [
+              "p",
+              "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+            ],
+            [
+              "p"
+            ]
+          ]
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "BILATERAL_RECIPIENT_PROFILE_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-P-TAGS",
+        "G-KIND15-CONTEXT"
+      ],
+      "explanation": "Complete named-p count precedes any possible future handoff; no discard-to-recover behavior."
+    },
+    {
+      "id": "kind15-archive-caller-context-not-proof",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind15",
+      "clauses": [
+        "C05",
+        "C08"
+      ],
+      "stage": "S6",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": []
+      },
+      "expected": {
+        "outcome": "PENDING_UNATTRIBUTED_FILE_METADATA",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT",
+        "G-KIND15-CONTEXT"
+      ],
+      "explanation": "Even matching local remote B/context synthetic cannot authenticate context absent from a URL-only rumor. No private context tag or same-URL inference."
+    },
+    {
+      "id": "kind15-archive-missing-context",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind15",
+      "clauses": [
+        "C05",
+        "C08"
+      ],
+      "stage": "S6",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {},
+        "omit": [
+          "/local/expectedContext"
+        ]
+      },
+      "expected": {
+        "outcome": "PENDING_UNATTRIBUTED_FILE_METADATA",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "MATCH",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT",
+        "G-KIND15-CONTEXT"
+      ],
+      "explanation": "Absent context remains pending; adding a caller expectation alone would not prove object context either."
+    },
+    {
+      "id": "kind15-archive-wrong-own-author",
+      "status": "NOT_EXECUTED",
+      "base": "archiveKind15",
+      "clauses": [
+        "C05",
+        "C08"
+      ],
+      "stage": "S4",
+      "validPrefix": "COHERENT_VALID_PREFIX_ASSUMED",
+      "changes": {
+        "set": {
+          "/local/localPubkey": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "/authenticated/outerRecipient": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "ARCHIVE_LOCAL_AUTHOR_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_REACHED_BEFORE_REFUSAL",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ARCHIVE-CONTEXT",
+        "G-KIND15-CONTEXT"
+      ],
+      "explanation": "Own-author gate must reject before pending-metadata classification or any callback."
+    },
+    {
+      "id": "pin-false",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedSender": false
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Supplied false is malformed, not property absence. Proposed S0 refusal differs from current optional-test bypass.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Falsy/non-string false bypasses optional pin equality.",
+        "rust": "Falsy/non-string false bypasses optional pin equality."
+      }
+    },
+    {
+      "id": "pin-zero",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/expectedSender": 0
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Supplied zero is malformed, not property absence. No implicit pin conversion.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Falsy/non-string zero bypasses optional pin equality.",
+        "rust": "Falsy/non-string zero bypasses optional pin equality."
+      }
+    },
+    {
+      "id": "role-empty",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/role": ""
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Empty local role is not an incoming alias.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Empty nonarchive selector selects incoming branch.",
+        "rust": "Nonarchive selector selects incoming branch."
+      }
+    },
+    {
+      "id": "role-false",
+      "status": "NOT_EXECUTED",
+      "base": "incomingKind14",
+      "clauses": [
+        "C03"
+      ],
+      "stage": "S0",
+      "validPrefix": "LOCAL_INPUT_ONLY",
+      "changes": {
+        "set": {
+          "/local/role": false
+        },
+        "omit": []
+      },
+      "expected": {
+        "outcome": "LOCAL_INPUT_REFUSAL",
+        "incomingDispatchEligibility": false,
+        "archiveConversationAttribution": false,
+        "fileHandoffAllowed": false,
+        "businessAuthorityAsserted": false,
+        "senderPinComparison": "NOT_EVALUATED",
+        "enrollmentPolicyVerified": false
+      },
+      "noEffects": {
+        "businessEffects": 0,
+        "incomingArchiveEffects": 0,
+        "fileCallbacks": 0,
+        "urlFetches": 0,
+        "protocolReplies": 0
+      },
+      "sourceGap": [
+        "G-ROLE-PIN"
+      ],
+      "explanation": "Boolean false cannot select the local role.",
+      "currentAdapterPrediction": {
+        "evidence": "SOURCE_ONLY_NOT_EXECUTED",
+        "javascript": "Nonarchive selector selects incoming branch.",
+        "rust": "Nonarchive selector selects incoming branch."
+      }
+    }
+  ]
+}

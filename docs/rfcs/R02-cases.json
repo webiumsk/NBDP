@@ -1,0 +1,227 @@
+{
+  "title": "R02 independent abstract identity and discovery cases",
+  "status": "NOT_EXECUTED",
+  "candidateStatus": "PROVISIONAL_DRAFT_NOT_ADOPTED",
+  "specification": "R02-identity-and-discovery.md",
+  "representation": "Independent conceptual premises, not serialized protocol inputs, signed events, wire vectors, crypto known-answer tests or evaluated conformance outcomes.",
+  "interpretation": "Every assumedInput stands alone. Labels are opaque, not public keys, hashes or adopted fields. Qualified/valid premises assume the separately required selected-profile checks; no such checks are performed here. Expected conceptual outcomes are proposals, never actual results. No omission, override or shared-case inheritance is used.",
+  "execution": "No signature, decryption, protocol-vector evaluation, discovery request, attachment request, network experiment or case outcome was executed for this corpus.",
+  "cases": [
+    {
+      "id": "R02-01-raw-key-enrollment",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I01", "I02"],
+      "assumedInput": {"contact": "CONTACT-C", "expectedKey": "KEY-B", "acceptedEvidence": "Explicit out-of-band key comparison under LOCAL-POLICY-P", "aliasRegistryGovernmentIdentifier": "Absent", "deviceOrBusinessGrant": "Not asserted"},
+      "viewpoint": "Local contact enrollment, before discovery or business processing.",
+      "expectedConceptualOutcome": "Allow a scoped raw-key association under the accepted local evidence/policy without requiring aliases, registries, vendors or government identity.",
+      "prohibitedInference": "Key comparison alone is not proof of legal organizational representation or a device/action grant."
+    },
+    {
+      "id": "R02-02-tofu-does-not-upgrade-evidence",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I01"],
+      "assumedInput": {"contact": "CONTACT-C", "initialAcceptedKey": "KEY-B", "initialEvidence": "TOFU only", "laterObservation": "Same key seen again and retained as a pin", "independentRepresentativeEvidence": "Absent"},
+      "viewpoint": "A local reader interpreting retained enrollment history.",
+      "expectedConceptualOutcome": "Retain the initial TOFU limitation even after repeated key matches; pin continuity does not retroactively prove the intended company or defeat a first-contact impostor.",
+      "prohibitedInference": "No mandatory UI trust label or organizational identity format is introduced."
+    },
+    {
+      "id": "R02-03-changed-alias-preserves-pin",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I01", "I02"],
+      "assumedInput": {"contactPin": "KEY-B", "aliasSource": "SOURCE-ALIAS", "newAliasClaim": "KEY-A", "keyRelation": "KEY-A differs from KEY-B", "candidate": {"author": "KEY-A", "signaturePremise": "Valid", "kind": "10050"}, "approvedTransition": "Absent"},
+      "viewpoint": "The pinned contact's discovery coordinator.",
+      "expectedConceptualOutcome": "Preserve both claims/sources, keep KEY-B pinned and hold substitution; KEY-A's valid list cannot authorize KEY-B routing or replace its enrollment.",
+      "prohibitedInference": "A valid alias response or signature is not an approved key transition."
+    },
+    {
+      "id": "R02-04-distinct-signer-device-destination-roles",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I01", "I07"],
+      "assumedInput": {"organization": "ORGANIZATION-O", "device": "DEVICE-D", "expectedUserKey": "KEY-K", "signerEndpoint": "SIGNER-S", "session": "SESSION-C", "encryptionDestination": "KEY-R", "knownRelation": "No reviewed mapping establishes equality or organizational/action authority"},
+      "viewpoint": "A local identity resolver evaluating a request to treat all roles as one principal.",
+      "expectedConceptualOutcome": "Keep each role distinct and hold inferred substitution/authority pending reviewed mapping; no O=D=K or session/destination equivalence follows.",
+      "prohibitedInference": "Session access or ability to decrypt is not business, device or administrative authority."
+    },
+    {
+      "id": "R02-05-direct-signed-candidate-without-indexer",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I02", "I03", "I04", "I08"],
+      "assumedInput": {"expectedDeliveryKey": "KEY-B", "source": "Direct exchange of SIGNED-LIST-L", "candidateAuthor": "KEY-B", "kind": "10050", "idSignatureShapeFreshness": "All selected-profile checks assumed satisfied", "route": "ROUTE-R passes separately approved network policy", "knownConflictRollback": "Absent", "designatedIndexer": "Absent"},
+      "viewpoint": "Peer discovery only; sender archive readiness is not assumed.",
+      "expectedConceptualOutcome": "Admit the qualified peer route without a mandatory indexer; do not infer document publication, full release readiness or globally latest metadata.",
+      "prohibitedInference": "Direct delivery of a signed list does not waive validation, sender readiness or network permission."
+    },
+    {
+      "id": "R02-06-foreign-author-from-expected-query",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I02", "I03"],
+      "assumedInput": {"expectedDeliveryKey": "KEY-B", "bootstrapSource": "SOURCE-S queried for KEY-B", "candidateAuthor": "KEY-A", "keyRelation": "KEY-A differs from KEY-B", "candidateKind": "10050", "candidateSignature": "Valid for KEY-A", "otherCandidates": "Absent"},
+      "viewpoint": "A client receiving an untrusted source's answer.",
+      "expectedConceptualOutcome": "Do not admit a KEY-B route from KEY-A's event; the query label cannot authenticate the returned publisher.",
+      "prohibitedInference": "SOURCE-S cannot enroll KEY-A or authorize its use as a replacement peer."
+    },
+    {
+      "id": "R02-07-invalid-authentication-no-route",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I03"],
+      "assumedInput": {"expectedDeliveryKey": "KEY-B", "candidate": "Claims KEY-B and kind 10050", "eventIdOrSignature": "Fails required selected-profile verification", "advertisedRoute": "ROUTE-R otherwise syntactically plausible", "qualifiedAlternative": "Absent"},
+      "viewpoint": "The event-to-route admission boundary.",
+      "expectedConceptualOutcome": "Do not admit ROUTE-R or publish through it; preserve a bounded invalid observation under local policy.",
+      "prohibitedInference": "Successful parsing or a familiar URL does not compensate for failed event authentication."
+    },
+    {
+      "id": "R02-08-hints-do-not-substitute-inbox",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I02", "I03"],
+      "assumedInput": {"expectedDeliveryKey": "KEY-B", "availableEvidence": ["A KEY-B general NIP-65 relay list", "An alias relay hint", "Configured public bootstrap SOURCE-S"], "qualifiedKind10050": "Absent"},
+      "viewpoint": "A dispatcher seeking an authorized peer inbox.",
+      "expectedConceptualOutcome": "Keep discovery unavailable/pending under bounded policy; do not publish wraps to general relays, hint destinations or the bootstrap as substitute inboxes.",
+      "prohibitedInference": "Hints can locate candidates but do not authorize delivery."
+    },
+    {
+      "id": "R02-09-suppressed-source-not-nonexistence",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I02", "I04"],
+      "assumedInput": {"expectedDeliveryKey": "KEY-B", "source": "SOURCE-S", "queryResult": "Empty or unavailable", "otherSourceCompleteness": "Unknown", "previousQualifiedRoute": "Absent"},
+      "viewpoint": "A client with only this bounded source observation.",
+      "expectedConceptualOutcome": "Record insufficient discovery evidence with no substitute release; do not declare KEY-B nonexistent or the business action rejected.",
+      "prohibitedInference": "The source may withhold metadata; an empty answer is not global completeness proof."
+    },
+    {
+      "id": "R02-10-known-rollback",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I04", "I05"],
+      "assumedInput": {"scope": "KEY-B kind10050 PROFILE-P", "retainedQualifiedObservation": "LIST-NEW at frontier F-NEW", "receivedCandidate": "LIST-OLD below the retained frontier under the reviewed comparison policy", "candidateAuthentication": "Valid for KEY-B", "approvedRollbackResolution": "Absent"},
+      "viewpoint": "A client retaining both old and newer signed observations.",
+      "expectedConceptualOutcome": "Preserve comparands and hold rollback; do not silently adopt LIST-OLD routes or erase the known frontier.",
+      "prohibitedInference": "A valid signature does not make a known older list current."
+    },
+    {
+      "id": "R02-11-stale-or-future-beyond-policy",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I04", "I09"],
+      "assumedInput": {"expectedDeliveryKey": "KEY-B", "candidate": "Authenticated LIST-L", "selectedClockFreshnessPolicy": "POLICY-P already separately reviewed", "timeEvaluationPremise": "LIST-L violates POLICY-P", "olderPermissiveFallback": "LIST-OLD", "alternativeQualifiedCurrentList": "Absent"},
+      "viewpoint": "A dispatcher applying POLICY-P, without computing time values here.",
+      "expectedConceptualOutcome": "Hold affected routing without substituting LIST-OLD; retain the actual time-policy reason and uncertainty.",
+      "prohibitedInference": "E03 ten-day/300-second constants are not selected production expiry/skew rules."
+    },
+    {
+      "id": "R02-12-equal-time-conflict-retains-both",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I04"],
+      "assumedInput": {"scope": "KEY-B kind10050 PROFILE-P", "policy": "Explicitly selected E03-style conservative local acceptance policy", "candidateA": {"id": "LIST-A", "timestampLabel": "TIME-T", "routes": "ROUTES-A", "authentication": "Valid"}, "candidateB": {"id": "LIST-B", "timestampLabel": "TIME-T", "routes": "ROUTES-B", "authentication": "Valid"}, "relations": "IDs and route sets differ; TIME-T is newest observed; no resolution exists"},
+      "viewpoint": "A client holding both signed comparands under the stated local policy.",
+      "expectedConceptualOutcome": "Retain both observations and hold routing as conflict rather than silently choose one destination set.",
+      "prohibitedInference": "This conservative acceptance policy does not rewrite NIP-01 tie/replacement semantics or mandate the policy for all ordinary clients."
+    },
+    {
+      "id": "R02-13-exact-duplicate-adds-provenance",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I02", "I04"],
+      "assumedInput": {"expectedDeliveryKey": "KEY-B", "sourceA": "SOURCE-A", "sourceB": "SOURCE-B", "observationA": "Exact signed LIST-L", "observationB": "Exact same signed LIST-L", "otherConflictingObservation": "Absent", "freshnessOrGlobalCompleteness": "Not established merely by duplicate delivery"},
+      "viewpoint": "An observer comparing both source answers.",
+      "expectedConceptualOutcome": "Retain both source observations as provenance without manufacturing conflict, new authority or global latestness from repetition.",
+      "prohibitedInference": "Two agreeing sources are not proof no newer or equivocated list exists."
+    },
+    {
+      "id": "R02-14-malformed-newest-no-older-fallback",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I03", "I04"],
+      "assumedInput": {"scope": "KEY-B kind10050 PROFILE-P", "olderCandidate": {"id": "LIST-OLD", "authentication": "Valid", "routes": "Syntactically and locally permitted"}, "newestObservedCandidate": {"id": "LIST-NEW", "authentication": "Valid", "relativeTime": "Newer than LIST-OLD under the selected comparison", "routeStructure": "Fails the selected reviewed shape policy"}, "approvedResolution": "Absent"},
+      "viewpoint": "A client with both complete signed comparands.",
+      "expectedConceptualOutcome": "Record malformed/unusable selected evidence and hold release; do not recover apparent readiness by choosing the older permissive list.",
+      "prohibitedInference": "No universal all-relay-tags restriction or new state code is adopted."
+    },
+    {
+      "id": "R02-15-empty-selected-inbox-no-substitute",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I02", "I04"],
+      "assumedInput": {"expectedDeliveryKey": "KEY-B", "selectedCandidate": "Authenticated otherwise qualified LIST-EMPTY with no usable advertised destination", "bootstrap": "SOURCE-S available", "generalRelayHint": "ROUTE-H", "otherQualifiedInbox": "Absent"},
+      "viewpoint": "The pending dispatch coordinator.",
+      "expectedConceptualOutcome": "Record the empty/unusable observation and retain pending work without publication to SOURCE-S, ROUTE-H or an invented substitute.",
+      "prohibitedInference": "Empty inbox evidence is not a business rejection or permission to switch identities."
+    },
+    {
+      "id": "R02-16-stale-restore-cannot-reset-trust",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I01", "I04", "I05", "I07"],
+      "assumedInput": {"retainedCurrentEvidence": {"contactPin": "KEY-NEW", "acceptedTransition": "TRANSITION-T", "discoveryFrontier": "FRONTIER-NEW", "unresolvedConflict": "CONFLICT-C"}, "restoredBackup": {"contactPin": "KEY-OLD", "discoveryFrontier": "FRONTIER-OLD", "conflictRecord": "Absent"}, "relation": "Backup predates TRANSITION-T and CONFLICT-C", "reconciliation": "Not completed"},
+      "viewpoint": "Recovery logic aware of the two snapshots.",
+      "expectedConceptualOutcome": "Hold affected fresh release while reconciling accepted history; do not silently restore KEY-OLD, obsolete routes or apparent conflict-free first contact.",
+      "prohibitedInference": "E03 did not test this durability/restore behavior; no storage implementation is supplied."
+    },
+    {
+      "id": "R02-17-missing-required-sender-inbox",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I06"],
+      "assumedInput": {"profilePremise": "Selected candidate requires qualified peer and sender archive inboxes before release", "peer": {"expectedKey": "KEY-B", "inbox": "Qualified and network-permitted"}, "senderArchive": {"expectedKey": "KEY-A", "inbox": "Missing"}, "publication": "Not attempted"},
+      "viewpoint": "Preflight before any document release.",
+      "expectedConceptualOutcome": "Keep the operation pending with no publication attempt, despite peer readiness.",
+      "prohibitedInference": "A queued description or fixture is not crash-durable outbox evidence."
+    },
+    {
+      "id": "R02-18-peer-ok-archive-refusal-distinct",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I06", "I09"],
+      "assumedInput": {"priorPreflight": "Both required routes qualified under the selected candidate", "peerAttempt": "Relay accepted", "senderArchiveAttempt": "Relay refused", "recipientReceipt": "Absent", "durabilityRetentionEvidence": "Absent"},
+      "viewpoint": "Sender recording results after the authorized attempts.",
+      "expectedConceptualOutcome": "Retain separate peer/archive facts and unknown recipient receipt; do not claim archival success, business approval or complete delivery.",
+      "prohibitedInference": "E03 used deliberate invalid-signature injection; this hypothetical does not add a real-world failure/durability test."
+    },
+    {
+      "id": "R02-19-discovery-not-enrollment-or-business-grant",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I01", "I03", "I06", "I07"],
+      "assumedInput": {"deliveryExpectation": "KEY-B supplied only for authenticated inbox handling", "candidate": "Qualified KEY-B kind10050 list", "r03LocalRole": "incoming", "r03ExpectedSender": "Property absent", "enrolledPeerOrOrganizationEvidence": "Absent", "actionGrant": "Absent", "messagePremise": "R03 authenticated schema handling otherwise succeeds"},
+      "viewpoint": "A recipient distinguishing technical acceptance from enrolled identity.",
+      "expectedConceptualOutcome": "Allow only the stated technical handling scope; no enrolled conversation, organization, device grant or business authority is inferred from discovery and absent-pin acceptance.",
+      "prohibitedInference": "The routing key or valid message cannot silently enroll itself."
+    },
+    {
+      "id": "R02-20-archive-pin-and-context-are-distinct",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I01", "I06"],
+      "assumedInput": {"localArchiveKey": "KEY-A", "r03Role": "archive", "r03ExpectedSender": "KEY-A", "authenticatedAuthor": "KEY-A", "authenticatedInnerRecipient": "KEY-B", "authenticatedEnvelopeContext": "CONTEXT-C", "locallyExpectedRemoteRecipient": "KEY-B", "locallyExpectedContext": "CONTEXT-C", "comparisonPremise": "All R03 shape/authentication and exact comparisons assumed valid", "businessAuthority": "Not established"},
+      "viewpoint": "The sender viewing its own qualified kind14 archive.",
+      "expectedConceptualOutcome": "Permit only scoped local archive attribution while preserving remote KEY-B and actual KEY-A author; do not dispatch incoming effects or treat the author pin as a remote-recipient selector.",
+      "prohibitedInference": "Missing/mismatched separate expectations would be unmatched, not repaired by discovery; this case proves no global context or authority."
+    },
+    {
+      "id": "R02-21-inbox-update-not-device-transition",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I03", "I07"],
+      "assumedInput": {"existingContactPin": "KEY-B", "acceptedInboxUpdate": "New qualified route list authored by KEY-B", "suggestedNewDevice": "KEY-D", "reviewedOrganizationDeviceMapping": "Absent", "deliveryDescriptorOrGrant": "Absent", "requestedAction": "Send future documents to KEY-D and treat it as an authorized decision device"},
+      "viewpoint": "A resolver receiving the route update and separate suggestion.",
+      "expectedConceptualOutcome": "Limit the update to eligible KEY-B routes; hold KEY-D fanout/enrollment/business authority until separately qualified mapping, delivery and grant context exist.",
+      "prohibitedInference": "A routing announcement does not establish O=D=K or select a single active authority."
+    },
+    {
+      "id": "R02-22-compromise-recovery-needs-independent-trust",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I01", "I05", "I07"],
+      "assumedInput": {"acceptedOldKey": "KEY-OLD", "oldAuthorityStatus": "Known compromised", "successorClaim": "KEY-NEW endorsed by KEY-OLD", "aliasClaim": "KEY-NEW", "newKeyPossession": "Demonstrated by premise", "independentlyAcceptedOutOfBandReenrollment": "Absent"},
+      "viewpoint": "A contact evaluating recovery rather than ordinary safe-key rotation.",
+      "expectedConceptualOutcome": "Keep affected trust and new actions unresolved until independently accepted re-enrollment; old-key endorsement, alias agreement and new-key possession do not establish safe recovery.",
+      "prohibitedInference": "Historical authorship is not rewritten and old plaintext access does not restore current permission."
+    },
+    {
+      "id": "R02-23-signed-url-not-network-permission",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I03", "I08", "I09"],
+      "assumedInput": {"expectedKey": "KEY-B", "candidate": "Correctly authenticated LIST-L", "advertisedRoute": "ROUTE-R violates the separately selected local address/credential/transport policy", "serverBehavior": "Would request untrusted redirect and ambient credential forwarding", "documentOrSignerDisclosurePermission": "Absent"},
+      "viewpoint": "Network admission before connecting or publishing.",
+      "expectedConceptualOutcome": "Refuse the disallowed connection/redirect/credential use without document release or signer invocation; preserve bounded reason and discovery metadata provenance.",
+      "prohibitedInference": "No connection occurs here; neither a valid signature nor E03 loopback-only fixtures define universal network permission."
+    },
+    {
+      "id": "R02-24-scoped-e03-not-readiness-promotion",
+      "status": "NOT_EXECUTED",
+      "clauses": ["I04", "I05", "I08", "I09"],
+      "assumedInput": {"existingEvidence": "Canonical E03 PASS19 with local alias and injected archive-signature refusal", "unprovedClaims": ["Durable pin/cache/outbox restore", "Globally newest inbox", "Signer compatibility", "Seven-day recovery", "Organizational or parallel-device authority"], "canonicalOtherRecords": "E01 PASS140; E02 PARTIAL22; E05 PASS25; E04/E06 NOT_EXECUTED", "blockers": ["Q01", "Q08", "Q13", "Q15", "Q27"], "newAuthorization": "Absent"},
+      "viewpoint": "A coordinator evaluating an SDK or architecture-readiness claim.",
+      "expectedConceptualOutcome": "Retain scoped E03 PASS and all unproved obligations without G0/G1/G2/G3 completion. E04 still requires E01+E02 PASS; E06 additionally E05 PASS and reviewed attachment profile. Preserve historical FAIL4 and reviewed-variant-only correction separately.",
+      "prohibitedInference": "No new profile constants, expiry, FS/PCS, SLA, portable proof, SDK, kind/NIP, experiment or publication authority follows."
+    }
+  ]
+}

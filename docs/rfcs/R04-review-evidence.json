@@ -1,0 +1,101 @@
+{
+  "status": "SUPERSEDED_CASE_DESCRIPTION_FINDING_PRESERVED",
+  "evidenceType": "ABSTRACT_DESCRIPTION_NOT_EXECUTED",
+  "findingId": "QA-R04-CASE-COMPARAND-01",
+  "severity": "MEDIUM",
+  "initialCorpusSHA256": "6ac5fbab5e6823e9fe30da07d52821d648932d338d1ac44f84cd9f2d76a278e8",
+  "initialCorpusBytes": 41116,
+  "initialCase": {
+    "id": "same-x-different-key-descriptor",
+    "status": "NOT_EXECUTED",
+    "base": "correlation",
+    "stage": "CORRELATION",
+    "clauses": [
+      "D03",
+      "D05"
+    ],
+    "changes": {
+      "omit": [],
+      "set": {
+        "/fileCandidates/0/keyDescriptorLabel": "OPAQUE-KEY-DESCRIPTOR-2"
+      }
+    },
+    "expected": {
+      "proposedOutcome": "UNRESOLVED_CONFLICTING_REPRESENTATION_DESCRIPTOR",
+      "actualVerificationPerformed": false,
+      "documentCompleteClaimAllowed": false,
+      "businessAuthorityAsserted": false
+    },
+    "noEffects": {
+      "businessEffects": 0,
+      "fileFetches": 0,
+      "incomingArchiveEffects": 0
+    },
+    "sourceGap": [
+      "R04-G-VERIFICATION"
+    ],
+    "explanation": "Unchanged ciphertext label does not prove differing key/nonce metadata decrypts the same original. No key trials or fallback."
+  },
+  "initialBaseSnapshot": {
+    "declaration": {
+      "scope": {
+        "profile": "NBDP/experiment",
+        "version": 1,
+        "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "authenticatedContext": "synthetic"
+      },
+      "operationIdLabel": "OP-1",
+      "envelopeRumorIdLabel": "RUMOR-1",
+      "copyRole": "incoming",
+      "document": {
+        "idLabel": "DOC-1",
+        "revision": 1,
+        "originalDigestLabel": "ORIGINAL-H1",
+        "originalBytes": 4,
+        "media": "application/octet-stream"
+      },
+      "note": "public memo",
+      "orderedManifest": [
+        {
+          "position": 0,
+          "ciphertextDigestLabel": "BLOB-X1",
+          "originalDigestLabel": "ORIGINAL-H1",
+          "encryptedBytes": 20
+        }
+      ]
+    },
+    "fileCandidates": [
+      {
+        "authenticatedSender": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "intendedPeer": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "parentEnvelopeRumorIdLabel": "RUMOR-1",
+        "fileRumorIdLabel": "FILE-RUMOR-1",
+        "ciphertextDigestLabel": "BLOB-X1",
+        "originalDigestLabel": "ORIGINAL-H1",
+        "encryptedBytes": 20,
+        "media": "application/octet-stream",
+        "cryptoDescriptorLabel": "REVIEW_REQUIRED_PROFILE",
+        "keyDescriptorLabel": "OPAQUE-KEY-DESCRIPTOR-1",
+        "nonceDescriptorLabel": "OPAQUE-NONCE-DESCRIPTOR-1",
+        "locator": "https://mirror-one.example.invalid/blob"
+      }
+    ],
+    "mappingStatus": "UNREVIEWED_WHOLE_DOCUMENT_ONE_BLOB_HYPOTHESIS",
+    "allDeclaredMembersObserved": false,
+    "r03ArchiveOutcome": "NOT_ARCHIVE"
+  },
+  "finding": "The original patch replaced the only KEY-1 descriptor with KEY-2, leaving no comparison object supporting a conflict expectation.",
+  "remediation": "Corrected case retains two assumed-authenticated candidates with same sender/peer/parent/x and differing file-rumor/key labels. Neither descriptor is claimed correct.",
+  "otherCasesAndMetadataChanged": false,
+  "correctedCorpusSHA256": "b239a40d028cec8cab2fd0aa0eb19c1646b919e4cd4af7a0c8caa46e1b28a2b3",
+  "qaFinalReview": "QA-R04-REPOSITORY-FINAL-DELTA-20261015",
+  "qaSession": "/root/e02_control_qa",
+  "securityInitialReview": "SECURITY-R04-DURABLE-PROVISIONAL-DRAFT-20261015",
+  "securityFinalReview": "SECURITY-R04-DESCRIPTOR-COMPARAND-DELTA-20261015",
+  "securitySession": "/root/e02_ingress_security",
+  "finalDecision": "ACCEPTED_FOR_PROVISIONAL_DRAFT_ONLY",
+  "findingClosure": "CLOSED_AS_CASE_DESCRIPTION_ONLY",
+  "runtimeOrCryptoExecution": false,
+  "recordMeaning": "Coordinator record of genuine separate agent mailbox decisions and preserved initial description data."
+}

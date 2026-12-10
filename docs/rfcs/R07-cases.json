@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "title": "R07 abstract key/signer/authority lifecycle descriptions",
+  "status": "NOT_EXECUTED",
+  "evidenceClass": "PROPOSED",
+  "targetRfc": "R07-keys-and-authority-lifecycle.md",
+  "representation": {
+    "kind": "CONCEPTUAL_COMPARANDS_NOT_WIRE_FIXTURES",
+    "changes": "Deep-copy base, then set literal values at JSON-pointer paths; parents must exist. No expected outcome is evaluated.",
+    "labels": "All key/ID/epoch/frontier/signature/intent labels are opaque symbolic inputs, not secrets, valid pubkeys, computed hashes, encoded grants or signed events.",
+    "hypotheses": "True validity/permission/qualification values are hypothetical prerequisites, not observed results or approvals of an implementation. Only records relevant to the named clauses/viewpoint apply; unrelated base records imply no temporal schedule.",
+    "scope": "Focused descriptions, not exhaustive conformance vectors. Actual authority grammar, API encoding, profiles, clocks and independent runtime tests remain open.",
+    "comparands": "Expected versus returned intent, expected versus actual device, pin versus advertisement, old/new/fork candidates and current/restored frontiers are retained separately."
+  },
+  "base": {
+    "roles": {
+      "enrolledOrganization": "O1",
+      "authorizedDevice": "D1",
+      "expectedUser": "USER-K1",
+      "signerEndpoint": "SIGNER-S1",
+      "sessionClient": "CLIENT-C1"
+    },
+    "signer": {
+      "expectedIntent": {
+        "author": "USER-K1",
+        "kindLabel": "EXPECTED_KIND",
+        "createdAtLabel": "FIXED-TIME",
+        "tags": [
+          [
+            "p",
+            "PEER-1"
+          ]
+        ],
+        "contentLabel": "EXACT-CONTENT-1"
+      },
+      "returnedEvent": {
+        "author": "USER-K1",
+        "kindLabel": "EXPECTED_KIND",
+        "createdAtLabel": "FIXED-TIME",
+        "tags": [
+          [
+            "p",
+            "PEER-1"
+          ]
+        ],
+        "contentLabel": "EXACT-CONTENT-1"
+      },
+      "returnedSignatureValidAssumed": true,
+      "reportedUser": "USER-K1",
+      "permission": "APPROVED_FOR_THIS_REQUEST_HYPOTHESIS",
+      "methodLabel": "EXPLICIT_NIP44",
+      "outstandingRequestLabel": "REQUEST-1",
+      "responseRequestLabel": "REQUEST-1",
+      "liveSessionLabel": "SESSION-1",
+      "responseSessionLabel": "SESSION-1",
+      "timeout": false,
+      "plaintextOperation": true
+    },
+    "session": {
+      "locallyRevoked": false,
+      "accountSecretCopied": false
+    },
+    "grant": {
+      "expectedDevice": "D1",
+      "actualDevice": "D1",
+      "issuer": "O1",
+      "administrativeIssuerQualifiedAssumed": true,
+      "permittedAction": "DOCUMENT_REVIEW",
+      "requestedAction": "DOCUMENT_REVIEW",
+      "administrativeScopeGranted": false,
+      "parentsQualifiedAssumed": true,
+      "validityQualifiedAssumed": true,
+      "knownRevocation": false,
+      "requiredFreshnessKnown": true,
+      "backdatedClaim": false
+    },
+    "history": {
+      "frontierLabel": "FRONTIER-2",
+      "restoredFrontierLabel": "FRONTIER-2",
+      "restoredStale": false
+    },
+    "delivery": {
+      "deviceGrantPresent": true,
+      "recipientDescriptorQualifiedAssumed": true,
+      "expectedRecipient": "D1"
+    },
+    "transition": {
+      "pinnedOldKey": "O1",
+      "aliasAdvertisedKey": "O1",
+      "oldAuthorityTrustworthyAssumed": true,
+      "candidate": {
+        "predecessor": "O1",
+        "successor": "O2",
+        "context": "SYNTHETIC",
+        "epochLabel": "EPOCH-2",
+        "oldEndorsementValidAssumed": true,
+        "newPossessionValidAssumed": true
+      },
+      "otherCandidate": {
+        "predecessor": "O1",
+        "successor": "O2",
+        "context": "SYNTHETIC",
+        "epochLabel": "EPOCH-2",
+        "oldEndorsementValidAssumed": true,
+        "newPossessionValidAssumed": true
+      },
+      "localEnrollmentApprovedAssumed": false,
+      "independentRecoveryEvidenceAcceptedAssumed": false
+    },
+    "archive": {
+      "ciphertextAvailableAssumed": true,
+      "necessaryOldDecryptionMaterialAvailableAssumed": true,
+      "decryptionSucceededAssumed": true,
+      "currentBusinessAuthorityQualifiedAssumed": false,
+      "replayFrontierReconciledAssumed": false
+    }
+  },
+  "actualWork": {
+    "keyGeneration": 0,
+    "signing": 0,
+    "cryptoOperations": 0,
+    "networkRequests": 0,
+    "effectExecutions": 0,
+    "outcomeEvaluation": false
+  },
+  "cases": [
+    {
+      "id": "matching-signer-intent-hypothesis",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K01",
+        "K03"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "INTENT_MATCH_CONDITIONS_ONLY",
+        "forbiddenActions": [
+          "CLAIM_EXECUTED_SIGNER_SUPPORT",
+          "INFER_BUSINESS_AUTHORITY"
+        ]
+      },
+      "explanation": "All signature/session/permission predicates are assumptions, not a real response or supported adapter."
+    },
+    {
+      "id": "session-client-is-not-user-key",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K01",
+        "K03"
+      ],
+      "changes": {
+        "/signer/reportedUser": "CLIENT-C1"
+      },
+      "expected": {
+        "proposedOutcome": "HOLD_UNEXPECTED_USER",
+        "forbiddenActions": [
+          "AUTO_REPLACE_USER_PIN",
+          "SIGN"
+        ]
+      },
+      "explanation": "Expected user, session client and reported key remain separate comparands."
+    },
+    {
+      "id": "valid-signature-wrong-content",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K03"
+      ],
+      "changes": {
+        "/signer/returnedEvent/contentLabel": "SUBSTITUTED-CONTENT"
+      },
+      "expected": {
+        "proposedOutcome": "REFUSE_RETURNED_INTENT_MISMATCH",
+        "forbiddenActions": [
+          "ACCEPT_BY_SIGNATURE_ALONE"
+        ]
+      },
+      "explanation": "A hypothetical valid signature cannot repair different requested and returned content."
+    },
+    {
+      "id": "returned-tags-changed",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K03"
+      ],
+      "changes": {
+        "/signer/returnedEvent/tags": [
+          [
+            "p",
+            "OTHER-PEER"
+          ]
+        ]
+      },
+      "expected": {
+        "proposedOutcome": "REFUSE_RETURNED_TAG_MISMATCH",
+        "forbiddenActions": [
+          "REPAIR_TAGS",
+          "ACCEPT_SIGNED_EVENT"
+        ]
+      },
+      "explanation": "Both frozen intended tags and returned tags remain explicit; no actual event is signed."
+    },
+    {
+      "id": "permission-denied-no-downgrade",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K03"
+      ],
+      "changes": {
+        "/signer/permission": "DENIED"
+      },
+      "expected": {
+        "proposedOutcome": "EXPLICIT_DENIAL",
+        "forbiddenActions": [
+          "FALLBACK_NIP04",
+          "BROADEN_PERMISSION",
+          "SILENT_SIGNER_SWITCH"
+        ]
+      },
+      "explanation": "Failure of the selected explicit method is not permission for another scheme or signer."
+    },
+    {
+      "id": "signer-timeout",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K03"
+      ],
+      "changes": {
+        "/signer/timeout": true
+      },
+      "expected": {
+        "proposedOutcome": "BOUNDED_TIMEOUT_OR_UNKNOWN",
+        "forbiddenActions": [
+          "BLIND_IRREVERSIBLE_RETRY",
+          "EMIT_COMPLETED_EFFECT"
+        ]
+      },
+      "explanation": "No response/effect execution is inferred from a missing response; concrete adapter timeout policy remains open."
+    },
+    {
+      "id": "stale-session-response",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K03",
+        "K04"
+      ],
+      "changes": {
+        "/signer/responseSessionLabel": "SESSION-OLD"
+      },
+      "expected": {
+        "proposedOutcome": "REFUSE_UNBOUND_RESPONSE",
+        "forbiddenActions": [
+          "REACTIVATE_SESSION",
+          "ACCEPT_RESULT"
+        ]
+      },
+      "explanation": "Live session and response session are distinct retained inputs."
+    },
+    {
+      "id": "signer-plaintext-boundary",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K02"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "SIGNER_TRUST_REQUIRED_FOR_PLAINTEXT_OPERATION",
+        "forbiddenActions": [
+          "CLAIM_PLAINTEXT_HIDDEN_FROM_SIGNER"
+        ]
+      },
+      "explanation": "No plaintext is supplied; the interface trust requirement is a conceptual assumption."
+    },
+    {
+      "id": "locally-revoked-session",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K04"
+      ],
+      "changes": {
+        "/session/locallyRevoked": true
+      },
+      "expected": {
+        "proposedOutcome": "NO_ADMISSION_VIA_CLOSED_SESSION",
+        "forbiddenActions": [
+          "ACCEPT_STALE_SESSION_RESULT",
+          "AUTO_RESTORE_PERMISSIONS"
+        ]
+      },
+      "explanation": "This limits a session access path, not possession of a copied account secret."
+    },
+    {
+      "id": "copied-secret-after-session-revocation",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K04"
+      ],
+      "changes": {
+        "/session/locallyRevoked": true,
+        "/session/accountSecretCopied": true
+      },
+      "expected": {
+        "proposedOutcome": "SESSION_REVOKED_SECRET_SIGNING_CAPABILITY_NOT_ERASED",
+        "forbiddenActions": [
+          "CLAIM_DEVICE_CANNOT_SIGN",
+          "CLAIM_PRIOR_PLAINTEXT_ERASED"
+        ]
+      },
+      "explanation": "A copied account secret remains an independent capability; it grants no new business authority."
+    },
+    {
+      "id": "wrong-device-for-grant",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K05"
+      ],
+      "changes": {
+        "/grant/actualDevice": "D2"
+      },
+      "expected": {
+        "proposedOutcome": "REFUSE_DEVICE_GRANT_MISMATCH",
+        "forbiddenActions": [
+          "AUTHORIZE_D2_AS_D1"
+        ]
+      },
+      "explanation": "Expected D1 and authenticated D2 remain distinct; an organization label cannot substitute authorship."
+    },
+    {
+      "id": "business-grant-does-not-mint-grants",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K05"
+      ],
+      "changes": {
+        "/grant/requestedAction": "MINT_GRANT"
+      },
+      "expected": {
+        "proposedOutcome": "REFUSE_SCOPE_ESCALATION",
+        "forbiddenActions": [
+          "GRANT_ADMINISTRATIVE_AUTHORITY"
+        ]
+      },
+      "explanation": "Business and requested administrative action differ; no administrative scope was granted."
+    },
+    {
+      "id": "missing-authority-parents",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K05"
+      ],
+      "changes": {
+        "/grant/parentsQualifiedAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "PENDING_AUTHORITY_DEPENDENCIES",
+        "forbiddenActions": [
+          "ADMIT_DEPENDENT_ACTION",
+          "INVENT_PARENT"
+        ]
+      },
+      "explanation": "No causal wire format, signed grant or missing authority record is generated."
+    },
+    {
+      "id": "known-revocation-backdated-claim",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K05",
+        "K06"
+      ],
+      "changes": {
+        "/grant/knownRevocation": true,
+        "/grant/backdatedClaim": true
+      },
+      "expected": {
+        "proposedOutcome": "NO_FRESH_AUTHORITY_FROM_REVOKED_GRANT",
+        "forbiddenActions": [
+          "BYPASS_REVOCATION_BY_TIMESTAMP"
+        ]
+      },
+      "explanation": "Known revocation policy is distinct from detecting an undisclosed revocation under partition."
+    },
+    {
+      "id": "hidden-revocation-freshness-uncertain",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K06"
+      ],
+      "changes": {
+        "/grant/requiredFreshnessKnown": false
+      },
+      "expected": {
+        "proposedOutcome": "RETAIN_PROVISIONAL_UNCERTAINTY",
+        "forbiddenActions": [
+          "NEWLY_AUTHORIZE_IRREVERSIBLE_EFFECT",
+          "ASSERT_GLOBALLY_COMPLETE_HISTORY"
+        ]
+      },
+      "explanation": "No grant lifetime or zero-delay global revocation is assumed."
+    },
+    {
+      "id": "stale-authority-backup",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K06"
+      ],
+      "changes": {
+        "/history/restoredFrontierLabel": "FRONTIER-1",
+        "/history/restoredStale": true
+      },
+      "expected": {
+        "proposedOutcome": "HOLD_AFFECTED_ACTIONS_FOR_RECONCILIATION",
+        "forbiddenActions": [
+          "TREAT_BACKUP_AS_CURRENT_AUTHORITY"
+        ]
+      },
+      "explanation": "Current and restored frontiers remain explicit labels, not authenticated completeness proofs."
+    },
+    {
+      "id": "grant-without-delivery-descriptor",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K06"
+      ],
+      "changes": {
+        "/delivery/recipientDescriptorQualifiedAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "DELIVERY_PENDING",
+        "forbiddenActions": [
+          "GUESS_RECIPIENT",
+          "SEND_DOCUMENT_FROM_GRANT_ALONE"
+        ]
+      },
+      "explanation": "Action authority does not automatically establish an encryption destination/copy/inbox mapping."
+    },
+    {
+      "id": "alias-change-does-not-replace-pin",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K01",
+        "K07"
+      ],
+      "changes": {
+        "/transition/aliasAdvertisedKey": "ATTACKER-KEY"
+      },
+      "expected": {
+        "proposedOutcome": "KEEP_PIN_PENDING_TRUSTED_TRANSITION",
+        "forbiddenActions": [
+          "AUTO_ENROLL_ALIAS_KEY"
+        ]
+      },
+      "explanation": "Pinned O1 and alias-advertised attacker key remain distinct comparands."
+    },
+    {
+      "id": "ordinary-endorsement-needs-enrollment",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K07"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "ORDINARY_TRANSITION_PENDING_LOCAL_POLICY",
+        "forbiddenActions": [
+          "AUTO_REPLACE_PIN",
+          "REWRITE_HISTORICAL_AUTHOR"
+        ]
+      },
+      "explanation": "Even hypothesized valid old/new endorsements do not substitute local enrollment/transition policy."
+    },
+    {
+      "id": "conflicting-successors",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K07"
+      ],
+      "changes": {
+        "/transition/otherCandidate/successor": "O3"
+      },
+      "expected": {
+        "proposedOutcome": "RETAIN_SUCCESSOR_FORK",
+        "forbiddenActions": [
+          "TIMESTAMP_OR_EPOCH_WINNER"
+        ]
+      },
+      "explanation": "Both O1-to-O2 and O1-to-O3 candidates preserve predecessor/context/endorsements; no branch is selected."
+    },
+    {
+      "id": "compromised-old-key-endorses-successor",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K07"
+      ],
+      "changes": {
+        "/transition/oldAuthorityTrustworthyAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "REQUIRE_INDEPENDENT_RECOVERY_TRUST",
+        "forbiddenActions": [
+          "PROVE_RECOVERY_BY_OLD_SIGNATURE"
+        ]
+      },
+      "explanation": "A valid old-key endorsement is not trustworthy recovery evidence after compromise."
+    },
+    {
+      "id": "recovery-without-independent-enrollment",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K07"
+      ],
+      "changes": {
+        "/transition/oldAuthorityTrustworthyAssumed": false,
+        "/transition/localEnrollmentApprovedAssumed": true,
+        "/transition/independentRecoveryEvidenceAcceptedAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "HOLD_RECOVERY_TRUST_UNRESOLVED",
+        "forbiddenActions": [
+          "ENROLL_BY_NEW_KEY_POSSESSION_ALONE",
+          "RESTORE_OLD_GRANTS_AUTOMATICALLY"
+        ]
+      },
+      "explanation": "A generic local approval flag does not supply the missing independent representative/recovery evidence."
+    },
+    {
+      "id": "archive-material-lost",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K08"
+      ],
+      "changes": {
+        "/archive/necessaryOldDecryptionMaterialAvailableAssumed": false,
+        "/archive/decryptionSucceededAssumed": false
+      },
+      "expected": {
+        "proposedOutcome": "ARCHIVE_UNAVAILABLE_WITHOUT_NEEDED_MATERIAL",
+        "forbiddenActions": [
+          "CLAIM_NEW_SIGNING_KEY_DECRYPTS_OLD_TRAFFIC",
+          "CLAIM_RECOVERY_WITHOUT_MATERIAL"
+        ]
+      },
+      "explanation": "Ciphertext availability and necessary old material are separate conditions; no cryptography is attempted."
+    },
+    {
+      "id": "archive-decryption-is-not-current-authority",
+      "status": "NOT_EXECUTED",
+      "clauses": [
+        "K08"
+      ],
+      "changes": {},
+      "expected": {
+        "proposedOutcome": "READABILITY_ONLY_NO_NEW_EFFECT",
+        "forbiddenActions": [
+          "REACTIVATE_GRANT",
+          "RESET_REPLAY_HISTORY",
+          "REIMPORT"
+        ]
+      },
+      "explanation": "Hypothetical archive decryption does not reconcile current authority or effect frontiers."
+    }
+  ]
+}
