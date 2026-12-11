@@ -1,6 +1,6 @@
 # Transport gate readiness — 2026-10-23
 
-**Reconciliation 2026-12-08:** this index is dated history. Its "next executable task" entries, including the E02 row, are superseded by the [project state](../PROJECT_STATE.md) and [roadmap](../ROADMAP.md): the E02 ordinary-client method is paused pending a Product Owner decision. Its `PROJECT_STATE.md` anchor links resolve only in the local, unpublished history file `docs/PROJECT_STATE.history-20261125-r1.md`.
+**Reconciliation 2026-12-08:** this index is dated history. Its "next executable task" entries, including the E02 row, are superseded by the [project state](../PROJECT_STATE.md) and [roadmap](../ROADMAP.md): the E02 ordinary-client control was parked by Product Owner decision on 2026-12-10 (option 1). Its `PROJECT_STATE.md` anchor links resolve only in the local, unpublished history file `docs/PROJECT_STATE.history-20261125-r1.md`.
 
 Updated2026-10-24. This dated reconciliation supersedes older present-tense status summaries. It preserves canonical E01–E06 IDs, mandatory scope and original results. The [canonical plan](required-experiments.md), approved [PO decisions](../decisions/PRODUCT_OWNER_DECISIONS_2026-10-11.md) and existing architecture/blocker classifications remain in force.
 

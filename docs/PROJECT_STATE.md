@@ -1,6 +1,6 @@
 # NBDP project state
 
-Updated 2026-12-08. Coordinator handoff: the previous coordinator session (Codex) ended on
+Updated 2026-12-10. Coordinator handoff: the previous coordinator session (Codex) ended on
 2026-12-06; this state was rebuilt on 2026-12-08 from the working tree, the local copy of
 GitHub `main` and the canonical experiment records. The previous state text is preserved
 byte-for-byte as local history file `docs/PROJECT_STATE.history-20261208-r7.md` (SHA-256
@@ -29,6 +29,12 @@ specify invoice and credit-note delivery over the conditionally approved Option 
   actions, disclosed below for Product Owner confirmation; neither is a Product Owner
   decision. The new coordinator does not rely on the October delegation for new approvals:
   decision gates go to the Product Owner.
+- **Product Owner decisions since the handoff.** On 2026-12-08 the Product Owner limited
+  publication to the specification core (see below). On 2026-12-10 the Product Owner merged
+  the handoff PR [#5](https://github.com/webiumsk/NBDP/pull/5) and selected **option 1** for
+  the E02 ordinary-client control: park the control and finish E04 and E06 under the
+  existing `transport-sub-evidence-v1` policy. The Product Owner also asked the coordinator
+  to start correcting the open finding on the invoice approval proposal.
 
 ## Where the project stands
 
@@ -69,10 +75,12 @@ mandatory matrices then stalled on their own gaps, as recorded in the
 [readiness index](research/transport-gate-readiness-2026-10-23.md): for E04, actual relay
 caps, broader fixtures and measured resource ceilings; for E06, received-metadata authority,
 the mandatory negative/order/duplicate scope and native qualification, with two real LOCAL
-attempts failed. These overlays are not canonical results and promote nothing. Their status
-was not re-verified by this handoff and has not moved since late October.
+attempts failed. These overlays are not canonical results and promote nothing. A read-only
+inventory on 2026-12-10 found that the E04 overlay (accepted 2026-10-18) involved no relay
+and that its build and relay prerequisites no longer exist on this machine; the consequences
+and the ordered steps are in the [roadmap](ROADMAP.md#e04-under-option-1).
 
-## E02 ordinary-client control: paused, decision required
+## E02 ordinary-client control: parked by Product Owner decision
 
 Most work from 2026-10-23 to 2026-12-06 went into the one missing E02 item: observing how
 the pinned Amethyst client renders and retains NBDP kind 14 fixtures in an isolated Android
@@ -96,11 +104,15 @@ emulator. The outcome is negative and is recorded here without softening:
   a full re-qualification before the next attempt (history r7 lists them). This loop has not
   converged.
 
-**Coordinator pause.** As of this handoff the coordinator starts no further attempt under
-the previous method. This is a pause pending the Product Owner's decision, not a Product
-Owner decision and not a waiver. The options and the coordinator's recommendation are in the
-[roadmap](ROADMAP.md#decision-required-e02-ordinary-client-control). Until then canonical
-E02 stays PARTIAL.
+**Product Owner decision, 2026-12-10: option 1.** The control is parked. No further
+ordinary-client attempt is started under the previous method, and no simplified control
+(option 2) is selected; it remains a possible separate item later. Canonical E02 stays
+PARTIAL and the missing observation stays an open, tracked item: this is not a waiver, and
+Q06, Q07, Q09 and Q24 stay open on ordinary-client compatibility. Work moves to the E04 and
+then E06 full matrices under `transport-sub-evidence-v1` with every condition of that policy
+kept. The options as presented and the coordinator's recommendation, which had no recorded
+architect or security review, are in the
+[roadmap](ROADMAP.md#decision-e02-ordinary-client-control).
 
 ## Repository and workspace
 
@@ -110,7 +122,7 @@ E02 stays PARTIAL.
   clone or reinitialization was not authorized by that state; the restoration is therefore
   disclosed for Product Owner confirmation. It changed no working file (four tracked files
   differed from `main`, none was missing) and is reversible by removing `.git`.
-- **Included in the handoff PR (unmerged), 64 files:** RFC candidates R01–R08 with cases
+- **Published on `main` by PR #5 (merged 2026-12-10), 64 files:** RFC candidates R01–R08 with cases
   and reviews, the invoice and credit-note requirements set, the G0 decision records, the
   transport sub-evidence policy and proposal, this state, the roadmap and two dated
   reconciliation notes. These existed only in the local working tree since 2026-10-15/18.
@@ -151,10 +163,12 @@ E02 stays PARTIAL.
 - **Volatile prerequisites.** The Android SDK fixture, the Amethyst benchmark APK and the
   export-helper build inputs live under `/tmp/nbdp-e02-*` (about 5 GiB) and have been lost
   once before. The Rust adapter binary formerly under `/tmp/nbdp-005-rust-target` is gone
-  and must be rebuilt before any canonical runner is used. Relay images
-  `nbdp-005-strfry:4cd3cf6` and `nbdp-005-rs-relay:b5c1f64` exist in the local Docker store.
-  The system disk was 99% used with about 5.2 GiB free when measured on 2026-12-08, below
-  the 8 GiB admission threshold the previous method required.
+  and must be rebuilt before any canonical runner is used. The relay images
+  `nbdp-005-strfry:4cd3cf6` and `nbdp-005-rs-relay:b5c1f64` were in the local Docker store
+  on 2026-12-08 and are absent on 2026-12-10, as are the Rust toolchain, the Cargo cache and
+  the Rust build image; all of them need network access to rebuild.
+  The system disk had about 5.2 GiB free on 2026-12-08 and about 38 GiB free (92% used)
+  when measured on 2026-12-10.
 
 ## Rules that remain in force
 
@@ -169,7 +183,9 @@ decision, no canonical experiment status and no blocker classification.
 
 | Work | Owner | Status / next action |
 | --- | --- | --- |
-| Handoff PR: stranded specification work and restored state | Coordinator | Branch `docs/rfc-core-and-handoff-20261208`, limited to the specification core by the Product Owner; review by the Product Owner, no automatic merge |
-| E02 ordinary-client control | Product Owner decision | Paused; choose an option in the roadmap |
-| E04 / E06 full matrices | Product Owner task selection | Possible under `transport-sub-evidence-v1` with its conditions kept; stalled since late October |
+| Handoff PR #5 | Product Owner | Merged 2026-12-10 |
+| E02 ordinary-client control | Parked | Product Owner selected option 1 on 2026-12-10; canonical E02 stays PARTIAL |
+| E04 full matrix | Coordinator, implementer, independent QA | Selected under option 1; see the roadmap for the next bounded steps |
+| E06 full matrix | After E04 work is planned | Selected under option 1; not started |
+| Invoice approval proposal: interim projection rule | Done as proposal text | Corrected 2026-12-10; independent QA and security ACCEPT after three rounds; open items in the [requirements index](requirements/README.md) |
 | Local evidence housekeeping | Product Owner decision | Publish, archive or delete the local-only sets listed above |
