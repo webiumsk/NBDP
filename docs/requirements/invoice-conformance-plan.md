@@ -2,7 +2,7 @@
 
 Date: 2026-10-17. **DRAFTING ONLY — NOT_EXECUTED.** No implementation, fixture generation, cryptographic operation, build, validator, storage fault or network request is authorized or executed by this package. These are proposed observations for later independent JS/Rust work, not adopted wire semantics, executable models, test results or production permission.
 
-The [20 local IC descriptions](invoice-conformance-descriptions.json) combine the reviewed [delivery encoding](invoice-delivery-wire-proposal.md), [durability contract](invoice-delivery-contract.md) and corrected [manual review proposal](invoice-approval-proposal.md). IC identifiers are local, not canonical E/Q identifiers. Twenty descriptions is a planning count only; all cases and the global status remain NOT_EXECUTED, actual results are null and the executed count is zero. Branches are separate conceptual schedules, not additional claimed runtime checks. No pooled coverage or inherited 67/48/140 counts apply.
+The [20 local IC descriptions](invoice-conformance-descriptions.json) combine the reviewed [delivery encoding](invoice-delivery-wire-proposal.md) and [durability contract](invoice-delivery-contract.md) with the [manual review proposal](invoice-approval-proposal.md) as corrected for the interim projection rule, independent review of the pinned bytes pending. IC identifiers are local, not canonical E/Q identifiers. Twenty descriptions is a planning count only; all cases and the global status remain NOT_EXECUTED, actual results are null and the executed count is zero. Branches are separate conceptual schedules, not additional claimed runtime checks. No pooled coverage or inherited 67/48/140 counts apply.
 
 ## Frozen drafting basis and symbolic material
 
@@ -10,7 +10,7 @@ The [20 local IC descriptions](invoice-conformance-descriptions.json) combine th
 | --- | ---: | --- |
 | `docs/requirements/invoice-delivery-wire-proposal.md` | 23819 | `6280d27c3def7c06994d9591aaacb6777300041c79ed262264bec3e93980dfd2` |
 | `docs/requirements/invoice-delivery-contract.md` | 21751 | `50e8fb505035bfdfb3c68c62013c066ce785465e643b71d18ae07614ae02485f` |
-| `docs/requirements/invoice-approval-proposal.md` | 16239 | `64c78f8bc1bca3c478b0ec3685140178da625104fd3c0085efe77fadc5df158d` |
+| `docs/requirements/invoice-approval-proposal.md` | 25250 | `58d9a70b76efafb0ac2f1625cc9362f030e3ae96512fc49d81f0377beaea14f7` |
 
 These hashes bind source documents, not invoice commitments or cryptographic vectors. The corpus contains only hypothetical symbolic originals, identities, graph nodes and fault facts. Tokens such as `<D>`, `<SUBJECT>` and P/R/H are deliberately not valid keys, hashes, signatures or wire inputs. No hash over hypothetical document bytes, encryption, signature, valid fixture, KAT or outcome evaluation has been produced. Real future vectors require a separate source/fixture review and execution release; no unresolved authority hypothesis is to be replaced by a fabricated token.
 
@@ -41,7 +41,7 @@ A later implementation gate must identify actual storage barriers/transactions b
 | Sender before durable intent, then after release before response recording (IC-07) | Recoverable original/D/F/ciphertext/descriptor binding, transaction outcome and finite attempt provenance. Precommit gives no queued/send release; post-release ambiguity stays the same operation. |
 | Blob write before durability, blob-first durability before metadata, and immediately before receive commit (IC-08) | Immutable blob handle and actual durability barrier; complete transaction journal for subject/comparison/receipt intent. Orphan bytes do not prove receive. |
 | Receive commit before signing/publication (IC-09) | Proven same-snapshot reference and full receive transaction, stable receipt claim/ID/domain, current release permission and saved receive-commit retry anchor. |
-| Review confirmation through commit (IC-11) | Frozen PRECLICK subject, policy, authority, session and qualified-head versions checked in one transaction or independently reviewed equivalent. Commit intent/private audit/canonical message/outbox together. |
+| Review confirmation through commit (IC-11) | Frozen PRECLICK subject, policy, authority, session and qualified-head versions, including hold-capable withheld nodes, checked in one transaction or independently reviewed equivalent. Commit intent/private audit/canonical message/outbox together. |
 | Review commit through signing/release (IC-11–IC-12) | POSTCOMMIT release read-set accounts for the decision’s own node insertion. Subsequent signing/return/release checks use it; external changes hold/reconfirm without rewriting the claim. Do not reapply parents=current-heads after inserting the new node. |
 | Later manual decision, restart and restore (IC-12/IC-18/IC-19) | Same decision identity/claim/audit and durable consumed slots. Technical receipt anchor is receive commit; later review notification anchor is its own manual-intent commit. Neither reuses the original delivery clock nor renews an exhausted stream automatically. |
 
