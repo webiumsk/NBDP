@@ -23,8 +23,8 @@
     {
       "name": "approval",
       "path": "docs/requirements/invoice-approval-proposal.md",
-      "bytes": 16239,
-      "sha256": "64c78f8bc1bca3c478b0ec3685140178da625104fd3c0085efe77fadc5df158d"
+      "bytes": 25250,
+      "sha256": "58d9a70b76efafb0ac2f1625cc9362f030e3ae96512fc49d81f0377beaea14f7"
     }
   ],
   "sourceClauseReferences": {
@@ -587,6 +587,7 @@
       "orderedConceptualSteps": [
         "Pause after explicit confirmation; change displayed subject/version or relevant heads before commitReview. The transaction compares the frozen pre-click subject, policy, authority, session and qualified-head versions.",
         "Separately revoke/alter required local review permission before commit, and compare an ordinary reviewer attempting a resolution.",
+        "Separately retain a hold-capable withheld node (ancestry-pending or indeterminate) for the displayed subject/action, or change the status of one already retained, after display and before commitReview, leaving the head set unchanged.",
         "For a proven committed intent, use its postcommit release read-set, accounting for its own node insertion. prepareSigning, acceptSignedReturn and releaseAttempt inspect external changes, returned author/ID/embedded-field substitution and current release permission; do not rerun parent equality against heads after inserting the decision itself."
       ],
       "expectedObservations": [
@@ -594,6 +595,7 @@
           "viewpoint": "localB",
           "observations": [
             "Changed subject/head/permission snapshots invalidate confirmation; require a fresh explicit review rather than transferring the click.",
+            "A hold-capable withheld node retained, or changing status, after display also invalidates confirmation although the heads are unchanged; a withheld node is never a parent.",
             "Known revoked or insufficient permissions hold admission/release. A substituted signing return holds publication despite any opaque signer success flag.",
             "Emitter resolution must cover all then-known heads at confirmation/commit; an omitted known head prevents local release.",
             "The decision’s own committed node insertion does not invalidate its release. External read-set changes hold/reconfirm without rewriting the frozen claim."
@@ -835,42 +837,55 @@
         "Aheads"
       ],
       "initialHypotheticalRetainedFacts": [
-        "Observer retains a structurally scoped resolution R referencing unavailable P; a separate branch retains H whose action qualification evidence is missing. Saved/local and remote nodes are labeled by provenance but not given different eligibility rules."
+        "Observer retains a structurally scoped resolution R referencing unavailable P, and in the same subject/action retained set an independent head H (empty parents) whose action qualification evidence is missing. Saved/local and remote nodes are labeled by provenance but not given different eligibility rules.",
+        "R’s declared outcome opposes H’s. R’s issuer authority and resolver permission and H’s issuer authority are initially absent: no evidence of them is retained and the authority history has no known gap. No other same-scope node is retained unless a step names it."
       ],
       "qualificationHypotheses": [
-        "H-OBSERVER applies only when all required authority/history evidence becomes available and qualified. No missing evidence is replaced by a timestamp or key possession."
+        "H-OBSERVER applies per node, only to the extent that node’s own required authority/history evidence is retained and qualified; the partial states in between are read under the approval proposal’s interim projection rule. No missing evidence is replaced by a timestamp or key possession.",
+        "Not described in this case: persistence of a hold across restart/restore (G-RESTORE), the node-bound counting rule (G-LIMITS), two retained hold-capable nodes of opposite outcome, and an indeterminate ordinary head or a revoked issuer, for which see IC-18."
       ],
       "orderedConceptualSteps": [
-        "Observe R before P and retain pending ancestry. Later obtain exactly referenced P plus qualified resolver/reviewer evidence.",
-        "Separately qualify late H with an opposing outcome; recompute saved/local and remote node eligibility under the same updated evidence/policy."
+        "Observe R before P and retain R as withheld with unmet ancestry. Later obtain exactly referenced P with its reviewer qualification, plus R’s issuer authority and resolver permission.",
+        "Separately qualify late H with an opposing outcome; recompute saved/local and remote node eligibility under the same updated evidence/policy.",
+        "Alternate schedule over the same nodes: qualify H, and R’s issuer authority and resolver permission, in either order while P stays unavailable; then retain P first without and then with its reviewer qualification. In both schedules read the subject/action view from the retained set at every interval, not only at the end.",
+        "Variants of the alternate schedule’s held interval, each read alone: R’s outcome equals H’s; an eligible head Q opposing H is also retained; a resolver-qualified child X with H’s outcome cites R; a freshness lapse or fork makes R’s qualification indeterminate; R’s issuer authority or resolver permission is instead removed outright by policy, for every node of R’s issuer."
       ],
       "expectedObservations": [
         {
           "viewpoint": "localB",
           "observations": [
-            "Missing-parent R is pending rather than positively interpreted; it is re-evaluated when its dependency becomes qualified.",
-            "Late eligible opposing H can reopen conflict without retroactively failing R merely for arrival order."
+            "Missing-parent R is withheld, neither head nor superseder, rather than positively interpreted; it is re-evaluated when its dependency becomes qualified.",
+            "First schedule: before P and any qualification nothing is eligible and the view is default pending; R and H, whose required qualification is absent, hold no view. After P with its qualification and R’s issuer authority and resolver permission, but before H’s issuer authority, the view is R’s outcome and H stays a retained unqualified assertion that holds no view.",
+            "Alternate schedule: once H is eligible and R is resolver-qualified, in either order, the view is pending with uncertainty naming R and its unmet ancestry, neither H’s outcome nor conflict; it stays so while P is unavailable and while P is retained without reviewer qualification. Before that, H eligible with R’s required qualification absent gives H’s outcome, and R resolver-qualified with no eligible head gives default pending with no hold.",
+            "Variants: R with H’s outcome holds no view and the view is H’s outcome. With eligible Q the view is conflict, not pending with uncertainty. Child X is itself ancestry-pending, supersedes nothing and leaves the view unchanged. R made indeterminate by a freshness lapse or fork leaves the view pending with uncertainty naming R; only outright removal of R’s issuer authority or resolver permission returns the view to H’s outcome.",
+            "Late eligible opposing H can reopen conflict without retroactively failing R merely for arrival order.",
+            "Both schedules end with eligible maximal heads R,H and conflict. Each interim view depends only on the retained set, policy and evaluation time, not on the order that produced it; a view displayed earlier stays in audit provenance without rewrite or automatic undo."
           ]
         },
         {
           "viewpoint": "remoteA_actionQualified",
           "observations": [
-            "The same complete graph and evidence yield the same qualified maximal heads across both provenances."
+            "The same complete graph and evidence yield the same qualified maximal heads across both provenances.",
+            "Under identical retained evidence, policy and evaluation time each interim set and variant yields the same view as at localB, also when two different histories reach the same set: pending with uncertainty only while hold-capable R opposes eligible H, never H’s outcome in that interval, and no hold from a node whose required qualification is absent."
           ]
         },
         {
           "viewpoint": "remoteA_issuerReported",
           "observations": [
-            "Until action qualification is available, retain endpoint assertion/pending dependency evidence without promoting it to business authority."
+            "Until action qualification is available, retain endpoint assertion/pending dependency evidence without promoting it to business authority.",
+            "In every interval A derives no approved/rejected/conflict view and no hold from these reports; R is retained as a B-reported resolution, its parent marked unavailable only until P is retained, and H as a B-reported outcome."
           ]
         }
       ],
       "forbiddenActions": [
-        "Permanently reject solely for initially missing parent, freeze an early approval, truncate ancestry or trust unqualified remote resolution."
+        "Permanently reject solely for initially missing parent, freeze an early approval, truncate ancestry or trust unqualified remote resolution.",
+        "Show H’s outcome while hold-capable R opposes it, treat retained P without reviewer qualification as met ancestry, let an invalid node or one whose required qualification is absent hold the view, latch the hold instead of recomputing it, or end it by timeout, freshness lapse, arrival order or discard."
       ],
       "unresolvedDependencies": [
         "G-AUTHORITY",
         "G-STORAGE",
+        "G-RESTORE",
+        "G-LIMITS",
         "G-RUNTIME"
       ]
     },
@@ -938,10 +953,11 @@
         "W4"
       ],
       "initialHypotheticalRetainedFacts": [
-        "An earlier authenticated decision/receipt and audit provenance are retained. A newer known revocation/fork or required-freshness uncertainty affects the authority evidence; an older backup lacks it."
+        "An earlier authenticated decision/receipt and audit provenance are retained. A newer known revocation/fork or required-freshness uncertainty affects the authority evidence; an older backup lacks it.",
+        "For the view, the same subject/action retained set also holds an eligible ordinary head of the opposite outcome from an unaffected issuer; before the event both decisions are eligible heads."
       ],
       "qualificationHypotheses": [
-        "H-OBSERVER must include the same explicit authority/history snapshot and policy at each comparison. Exact historical-validity treatment is supplied by that reviewed policy, not invented here. Restore completeness is not presumed."
+        "H-OBSERVER must include the same explicit authority/history snapshot and policy at each comparison. Exact historical-validity treatment is supplied by that reviewed policy, not invented here; the interim hold on indeterminate nodes is not that decision. Restore completeness is not presumed."
       ],
       "orderedConceptualSteps": [
         "Present a new/backdated decision and release request under known revoked or uncertain permission.",
@@ -953,13 +969,14 @@
           "viewpoint": "localB",
           "observations": [
             "Affected new admission/release is held; cached roles or backdating cannot bypass known revocation/forks/required freshness.",
-            "Recomputation retains provenance and follows the same explicit policy for saved and remote nodes; earlier effects are not automatically reversed. Incomplete restore stays uncertain."
+            "Recomputation retains provenance and follows the same explicit policy for saved and remote nodes; earlier effects are not automatically reversed. Incomplete restore stays uncertain.",
+            "With the unaffected opposite-outcome head retained, the view is conflict before the event and afterwards pending with uncertainty naming the affected issuer’s decision, which is indeterminate, not absent, whatever its timestamp or arrival order; it is neither the unaffected head’s outcome nor conflict. A new/backdated decision by that issuer is indeterminate in the same way while its admission/release stays held."
           ]
         },
         {
           "viewpoint": "remoteA_actionQualified",
           "observations": [
-            "Action-qualified projection is recomputed only from nodes eligible under the same explicit current evidence/policy, without freezing old permissions."
+            "Action-qualified projection is recomputed from nodes eligible under the same explicit current evidence/policy, without freezing old permissions; an affected issuer’s opposing node is hold-capable and holds the view pending with uncertainty under the approval proposal’s interim projection rule, as at localB."
           ]
         },
         {
@@ -970,7 +987,8 @@
         }
       ],
       "forbiddenActions": [
-        "Invent a safe stale-authority window, erase revocation on restore, renew retry budgets or automatically undo/pay/post earlier business effects."
+        "Invent a safe stale-authority window, erase revocation on restore, renew retry budgets or automatically undo/pay/post earlier business effects.",
+        "Treat an affected issuer’s node as absent so that a positive view returns, or date a node by its timestamp or arrival order."
       ],
       "unresolvedDependencies": [
         "G-AUTHORITY",
